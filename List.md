@@ -145,5 +145,5 @@ for (int32_t i = 0; i < list->length - 1; i++) {
     ...
 }
 ```
-Will loop 4294967294 times if the length of the list is 0.\
+Will loop forever if the length of the list is 0.\
 [4]: Note that strict type checking is not done. If you try to find or remove an `int32_t` with value `5` it may find or remove a `uint32_t` with value `5`. Strict type checking is only enabled for strings, pointers, and lists-within-lists.
