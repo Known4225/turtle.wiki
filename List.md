@@ -85,6 +85,16 @@ list_append(newList, (unitype) 5.0, 'd'); // adds 5 to the list as an double
 list_append(newList, (unitype) 5.0, LIST_TYPE_DOUBLE); // adds 5 to the list as an double
 ```
 
+Print a list:
+```C
+list_print(newList);
+```
+
+Print a list to a file (note you'll need an [open file pointer](https://cplusplus.com/reference/cstdio/fopen/) - this function will not create a file):
+```C
+list_fprint_emb(fp, list);
+```
+
 Insert to list:
 ```C
 list_insert(newList, 5, (unitype) "hello", 's'); // insert the string "hello" at position 5 of the list
@@ -93,7 +103,12 @@ list_insert(newList, 5, (unitype) "hello", LIST_TYPE_STRING); // insert the stri
 
 Clear the list:
 ```C
-list_clear(newList); // deletes all items from the list
+list_clear(newList); // deletes all items from the list, but does not free it
+```
+
+Free a list:
+```C
+list_free(newList); // deletes and frees the list
 ```
 
 Delete an item from the list:
@@ -129,6 +144,11 @@ Find and remove first instance of an item in a list<sup>[[4]](#Appendix)</sup>:
 ```C
 list_remove(newList, (unitype) 256, 'i'); // removes the first instance of 256 in the list
 list_remove(newList, (unitype) 256, LIST_TYPE_INT32); // removes the first instance of 256 in the list
+```
+
+Sort the list in place:
+```C
+list_sort(newList);
 ```
 
 Copy one list to another - note the destination list must have been created with `list_init()`:
