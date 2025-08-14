@@ -27,3 +27,8 @@
 [Palette](https://github.com/Known4225/Palette) - A tool for creating color palettes
 
 <img width="768" height="433" alt="paletteNavy" src="https://github.com/user-attachments/assets/834be110-15c5-43de-9a7b-63451e1e91c0" />
+
+[VisualisingIMDb](https://github.com/Known4225/VisualisingIMDb) - Visualisation of which actors have been in movies together
+
+<img width="768" height="446" alt="SamuelLJackson" src="https://github.com/user-attachments/assets/84cafc24-134a-4945-a098-e1654693a2fe" />
+
