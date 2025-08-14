@@ -171,7 +171,7 @@ list_print_type(newList);
 ```
 
 # Appendix
-[0]: The list is not thread safe
+[0]: The list is not thread safe\
 [1]: Because casting to unions is not supported in [C89 or in C++](https://www.ibm.com/docs/en/xl-c-and-cpp-linux/16.1.1?topic=compatibility-cast-union-type), the list module, and therefore the entire turtle library, will not work with those standards.\
 [2]: Since the list is an array of unitypes, which are 8 bytes on most platforms, the total memory size of a list is roughly its `length * 9`\
 [3]: Be careful when doing arithmetic using the list length. For example this code:
