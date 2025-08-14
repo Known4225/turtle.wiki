@@ -35,3 +35,4 @@ This specific code will create a window with a 16 by 9 aspect ratio with a heigh
 In the window creating example, we initialised turtle with the GLFW window as well as the coordinate bounds `-320, -180, 320, 180`. This means that we've created a canvas with this coordinate system:
 
 [image]
+
