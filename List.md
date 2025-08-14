@@ -57,7 +57,7 @@ I recommend using these in list functions, but they are equivalent to the raw ch
 list_append(newList, (unitype) 0, LIST_TYPE_INT32); // adds 0 to the list as an integer
 ```
 
-To get items out of a list, use this:
+To get items out of a list, use
 ```C
 int32_t item = newList->data[0].i; // get the 0th item of the list as an integer
 ```
@@ -65,6 +65,11 @@ For these, you'll need to use the names of the unitype elements, or you can simp
 ```C
 int32_t item = (int32_t) newList->data[0]; // get the 0th item of the list as an integer
 ```
+To get the length of a list, use
+```C
+uint32_t listLength = newList->length;
+```
+Keep in mind that the length is a `uint32_t`, meaning the list has a maximum of `4294967295` items<sup>[[1]](#Appendix)</sup>.
 
 # Functions
 Create a list:
@@ -81,3 +86,10 @@ list_append(newList, (unitype) 5.0, LIST_TYPE_DOUBLE); // adds 5 to the list as 
 # Appendix
 [1]: Because casting to unions is not supported in [C89 or in C++](https://www.ibm.com/docs/en/xl-c-and-cpp-linux/16.1.1?topic=compatibility-cast-union-type), the list module, and therefore the entire turtle library, will not work with those standards.
 [2]: Since the list is an array of unitypes, which are 8 bytes on most platforms, the total memory size of a list is roughly its `length * 9`
+[3]: Be careful when doing arithmetic using the list length. For example this code:
+```C
+for (int32_t i = 0; i < list->length - 1; i++) {
+    ...
+}
+```
+Will loop 4294967294 times if the length of the list is 0.
