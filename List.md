@@ -84,7 +84,7 @@ Keep in mind that the length is a `uint32_t`, meaning the list has a maximum of 
 
 # All Functions
 Create a list:
-```
+```C
 list_t *newList = list_init(); // create a new list
 ```
 
@@ -163,6 +163,11 @@ list_sort(newList);
 Copy one list to another - note the destination list must have been created with `list_init()`:
 ```C
 list_copy(sourceList, destinationList);
+```
+
+Print the types of a list:
+```C
+list_print_type(newList);
 ```
 
 # Appendix
