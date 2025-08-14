@@ -69,7 +69,7 @@ To get the length of a list, use
 ```C
 uint32_t listLength = newList->length;
 ```
-Keep in mind that the length is a `uint32_t`, meaning the list has a maximum of `4294967295` items<sup>[[1]](#Appendix)</sup>.
+Keep in mind that the length is a `uint32_t`, meaning the list has a maximum of `4294967295` items<sup>[[3]](#Appendix)</sup>.
 
 # Functions
 Create a list:
