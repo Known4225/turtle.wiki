@@ -66,5 +66,18 @@ For these, you'll need to use the names of the unitype elements, or you can simp
 int32_t item = (int32_t) newList->data[0]; // get the 0th item of the list as an integer
 ```
 
+# Functions
+Create a list:
+```
+list_t *newList = list_init(); // create a new list
+```
+
+Append to list:
+```C
+list_append(newList, (unitype) 5.0, 'd'); // adds 5 to the list as an double
+list_append(newList, (unitype) 5.0, LIST_TYPE_DOUBLE); // adds 5 to the list as an double
+```
+
 # Appendix
 [1]: Because casting to unions is not supported in [C89 or in C++](https://www.ibm.com/docs/en/xl-c-and-cpp-linux/16.1.1?topic=compatibility-cast-union-type), the list module, and therefore the entire turtle library, will not work with those standards.
+[2]: Since the list is an array of unitypes, which are 8 bytes on most platforms, the total memory size of a list is roughly its `length * 9`
