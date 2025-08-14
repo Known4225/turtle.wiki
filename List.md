@@ -23,6 +23,8 @@ typedef union {
 ```
 Note that the list uses stdint types like `uint32_t` rather than the standard C types like `unsigned int`. This is because standard C int types can have different sizes on different platforms.
 
+# Basic Functionality
+
 A list is of type `list_t *` and is created with `list_init()`
 ```C
 list_t *newList = list_init(); // create a new list
@@ -71,7 +73,7 @@ uint32_t listLength = newList->length;
 ```
 Keep in mind that the length is a `uint32_t`, meaning the list has a maximum of `4294967295` items<sup>[[3]](#Appendix)</sup>.
 
-# Functions
+# All Functions
 Create a list:
 ```
 list_t *newList = list_init(); // create a new list
@@ -81,6 +83,51 @@ Append to list:
 ```C
 list_append(newList, (unitype) 5.0, 'd'); // adds 5 to the list as an double
 list_append(newList, (unitype) 5.0, LIST_TYPE_DOUBLE); // adds 5 to the list as an double
+```
+
+Insert to list:
+```C
+list_insert(newList, 5, (unitype) "hello", 's'); // insert the string "hello" at position 5 of the list
+list_insert(newList, 5, (unitype) "hello", LIST_TYPE_STRING); // insert the string "hello" at position 5 of the list
+```
+
+Clear the list:
+```C
+list_clear(newList); // deletes all items from the list
+```
+
+Delete an item from the list:
+```C
+list_delete(newList, 3); // deletes the 3rd item of the list
+```
+
+Delete the last item of the list:
+```C
+list_pop(newList); // deletes the last item of the list
+```
+
+Delete a range of items from the list:
+```C
+list_delete_range(newList, 2, 5); // deletes items 2, 3, and 4 from the list
+```
+
+Find the index of an item in the list:
+```C
+list_find(newList, (unitype) "hello", 's'); // return index of "hello" in the list
+list_find(newList, (unitype) "hello", LIST_TYPE_STRING); // return index of "hello" in the list
+list_index(newList, (unitype) "hello", 's'); // return index of "hello" in the list
+list_index(newList, (unitype) "hello", LIST_TYPE_STRING); // return index of "hello" in the list
+```
+
+Count how many instances of a particular item in a list:
+```C
+list_count(newList, (unitype) 10.0, 'd'); // return the number of times 10.0 is in the list
+list_count(newList, (unitype) 10.0, LIST_TYPE_DOUBLE); // return the number of times 10.0 is in the list
+```
+
+Copy one list to another - note the destination list must have been created with `list_init()`:
+```C
+list_copy(sourceList, destinationList);
 ```
 
 # Appendix
