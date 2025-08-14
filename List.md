@@ -21,13 +21,14 @@ typedef union {
     list_t *list;
 } unitype;
 ```
+Note that the list uses stdint types like `uint32_t` rather than the standard C types like `unsigned int`. This is because standard C int types can have different sizes on different platforms.
 
 A list is of type `list_t *` and is created with `list_init()`
 ```C
 list_t *newList = list_init(); // create a new list
 ```
 
-To add items to the list, use `list_append()`. You'll need to cast your item to a unitype as well as provide the type
+To add items to the list, use `list_append()`. You'll need to cast your item to a unitype as well as provide the type<sup>[[1]](#Appendix)</sup>
 ```C
 list_append(newList, (unitype) 0, 'i'); // adds 0 to the list as an integer
 ```
@@ -51,5 +52,19 @@ typedef enum {
     LIST_TYPE_LIST = 'r',
 } list_type_t;
 ```
+I recommend using these in list functions, but they are equivalent to the raw characters:
+```C
+list_append(newList, (unitype) 0, LIST_TYPE_INT32); // adds 0 to the list as an integer
+```
 
-I rec
+To get items out of a list, use this:
+```C
+int32_t item = newList->data[0].i; // get the 0th item of the list as an integer
+```
+For these, you'll need to use the names of the unitype elements, or you can simply cast your outputs to the desired type:
+```C
+int32_t item = (int32_t) newList->data[0]; // get the 0th item of the list as an integer
+```
+
+# Appendix
+[1]: Because casting to unions is not supported in [C89 or in C++](https://www.ibm.com/docs/en/xl-c-and-cpp-linux/16.1.1?topic=compatibility-cast-union-type), the list module, and therefore the entire turtle library, will not work with those standards.
