@@ -7,7 +7,7 @@
   - turtleTools
   - osTools
 
-## Applications
+# Projects using Turtle
 [EMPV](https://github.com/Severson-Group/EMPV)
 
 <img width="768" height="432" alt="EMPV" src="https://github.com/user-attachments/assets/9e148955-5ec8-4502-bcb9-597690e93792" />
