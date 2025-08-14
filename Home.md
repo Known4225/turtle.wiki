@@ -1,11 +1,11 @@
 # Turtle Libraries
 - Examples
 - Modules
-  - list
-  - turtle
-  - turtleText
-  - turtleTools
-  - osTools
+  - [list](https://github.com/Known4225/turtle/wiki/List)
+  - [turtle](https://github.com/Known4225/turtle/wiki/Turtle)
+  - [turtleText](https://github.com/Known4225/turtle/wiki/TurtleText)
+  - [turtle](https://github.com/Known4225/turtle/wiki/TurtleTools)
+  - [turtle](https://github.com/Known4225/turtle/wiki/OsTools)
 
 # Projects using Turtle
 [EMPV](https://github.com/Severson-Group/EMPV) - A live data plotter and analyser
