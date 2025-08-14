@@ -1,3 +1,12 @@
+```C
+typedef struct {
+    uint32_t length;
+    uint32_t realLength;
+    int8_t *type;
+    unitype *data;
+} list_t;
+```
+
 The list module or unitype list is a resizable array that can hold a variety of different types. It accomplishes this by using a union called `unitype` defined in [list.h](https://github.com/Known4225/turtle/blob/development/include/list.h):
 
 ```C
