@@ -111,18 +111,24 @@ Delete a range of items from the list:
 list_delete_range(newList, 2, 5); // deletes items 2, 3, and 4 from the list
 ```
 
-Find the index of an item in the list:
+Find the index of an item in the list<sup>[[4]](#Appendix)</sup>:
 ```C
-list_find(newList, (unitype) "hello", 's'); // return index of "hello" in the list
-list_find(newList, (unitype) "hello", LIST_TYPE_STRING); // return index of "hello" in the list
-list_index(newList, (unitype) "hello", 's'); // return index of "hello" in the list
-list_index(newList, (unitype) "hello", LIST_TYPE_STRING); // return index of "hello" in the list
+list_find(newList, (unitype) "hello", 's'); // return first index of "hello" in the list
+list_find(newList, (unitype) "hello", LIST_TYPE_STRING); // return first index of "hello" in the list
+list_index(newList, (unitype) "hello", 's'); // return first index of "hello" in the list
+list_index(newList, (unitype) "hello", LIST_TYPE_STRING); // return first index of "hello" in the list
 ```
 
 Count how many instances of a particular item in a list:
 ```C
 list_count(newList, (unitype) 10.0, 'd'); // return the number of times 10.0 is in the list
 list_count(newList, (unitype) 10.0, LIST_TYPE_DOUBLE); // return the number of times 10.0 is in the list
+```
+
+Find and remove first instance of an item in a list<sup>[[4]](#Appendix)</sup>:
+```C
+list_remove(newList, (unitype) 256, 'i'); // removes the first instance of 256 in the list
+list_remove(newList, (unitype) 256, LIST_TYPE_INT32); // removes the first instance of 256 in the list
 ```
 
 Copy one list to another - note the destination list must have been created with `list_init()`:
@@ -139,4 +145,5 @@ for (int32_t i = 0; i < list->length - 1; i++) {
     ...
 }
 ```
-Will loop 4294967294 times if the length of the list is 0.
+Will loop 4294967294 times if the length of the list is 0.\
+[4]: Note that strict type checking is not done. If you try to find or remove an `int32_t` with value `5` it may find or remove a `uint32_t` with value `5`. Strict type checking is only enabled for strings, pointers, and lists-within-lists.
