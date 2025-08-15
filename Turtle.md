@@ -138,3 +138,44 @@ glfwTerminate();
 
 <img width="768" height="446" alt="image" src="https://github.com/user-attachments/assets/f0b00c13-9d83-49d9-a17c-6a42cc604bd0" />
 
+Moving circle with arrow keys example:
+```C
+uint32_t tps = 60; // ticks per second (locked to fps in this case)
+uint64_t tick = 0; // count number of ticks since application started
+clock_t start, end;
+
+turtlePenColor(0, 0, 0); // set color to black
+turtlePenSize(50); // set size to 10
+double ballX = 0;
+double ballY = 0;
+double ballSpeed = 5.0;
+
+while (turtle.close == 0) {
+    start = clock();
+    if (turtleKeyPressed(GLFW_KEY_UP)) {
+        ballY += ballSpeed;
+    }
+    if (turtleKeyPressed(GLFW_KEY_DOWN)) {
+        ballY -= ballSpeed;
+    }
+    if (turtleKeyPressed(GLFW_KEY_RIGHT)) {
+        ballX += ballSpeed;
+    }
+    if (turtleKeyPressed(GLFW_KEY_LEFT)) {
+        ballX -= ballSpeed;
+    }
+    turtleClear(); // clear the screen
+    turtleGoto(ballX, ballY);
+    turtlePenDown();
+    turtlePenUp();
+    turtleUpdate(); // update the screen
+    end = clock();
+    while ((double) (end - start) / CLOCKS_PER_SEC < (1.0 / tps)) {
+        end = clock();
+    }
+    tick++;
+}
+turtleFree();
+glfwTerminate();
+```
+
