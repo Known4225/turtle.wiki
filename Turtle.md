@@ -204,7 +204,7 @@ turtleMainLoop();
 
 Initialise turtle:
 ```C
-void turtleInit(GLFWwindow* window, int32_t minX, int32_t minY, int32_t maxX, int32_t maxY);
+void turtleInit(GLFWwindow *window, int32_t minX, int32_t minY, int32_t maxX, int32_t maxY);
 ```
 
 Clear the screen:
