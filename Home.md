@@ -1,4 +1,9 @@
 # Turtle Libraries
+```C
+#define TURTLE_IMPLEMENTATION
+#include "turtle.h"
+```
+
 - Modules
   - [list](https://github.com/Known4225/turtle/wiki/List)
   - [turtle](https://github.com/Known4225/turtle/wiki/Turtle)
