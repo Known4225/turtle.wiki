@@ -51,5 +51,10 @@ turtlePenDown(); // start drawing
 turtleGoto(50, 50); // set the turtle's coordinates to 0, 0
 turtlePenUp(); // stop drawing
 turtleUpdate(); // update the screen
+turtleMainLoop(); // keep the window alive
 ```
+The size function, like all turtle functions, uses the coordinate system. So our path is 5 coordinates wide.
 
+<img width="768" height="447" alt="image" src="https://github.com/user-attachments/assets/601a4211-4298-4104-8e92-eeeca6eac625" />
+
+Believe it or not, you now have the ability to draw anything.
