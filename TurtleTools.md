@@ -1,0 +1,112 @@
+[Turtle Tools](https://github.com/Known4225/turtle/blob/development/include/turtleTools.h) builds on turtle and turtleText to create pre-built UI elements which would be tedious to implement manually. The library is developed on-demand in that whenever I need some kind of interface element for one of my projects, I add it to turtleTools. The current list of elements include:
+- Top ribbon (only one)
+- Exit popup (only one)
+- Buttons
+- Switches
+- Dials
+- Sliders
+- Scrollbars
+- Dropdowns
+- Textboxes
+
+# Initialising
+
+Unlike turtle and turtleText, turtleTools doesn't have to be explicitly initialised. Instead each of the different components must be individually initialised. Each element has different requirements for what it needs.
+
+# Ribbon
+The top ribbon is this set of dropdowns that are common in editors.
+
+<img width="298" height="253" alt="image" src="https://github.com/user-attachments/assets/0c240aba-d26d-4c9c-94af-a7ae542a5eae" />
+
+To activate this element, use `ribbonInit()`:
+
+```C
+ribbonInit("config/ribbonConfig.txt");
+```
+
+It requires a configuration file which looks like this:
+```
+File, New, Save, Save As..., Open
+Edit, Undo, Redo, Cut, Copy, Paste
+View, Change Theme, GLFW
+```
+Each row corresponds to a column in the ribbon, with name of the column being the first item of the row. There is only support for one dropdown layer (for example, some applications let you do File -> Preferences -> Key Settings. turtleTools ribbon does not support that extra sideways layer). If the ribbon configuration file is not found or `NULL` is passed in to `ribbonInit()`, then a default ribbon configuration will be used which is identical to the above example.
+
+In order to detect within the program when the user selects one of these options, there is an example function written in [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) called parseRibbonOutput:
+```C
+void parseRibbonOutput() {
+    if (ribbonRender.output[0] == 0) {
+        return;
+    }
+    ribbonRender.output[0] = 0;
+    if (ribbonRender.output[1] == 0) { // File
+        if (ribbonRender.output[2] == 1) { // New
+            printf("New\n");
+        }
+        if (ribbonRender.output[2] == 2) { // Save
+            if (strcmp(osToolsFileDialog.selectedFilename, "null") == 0) {
+                if (osToolsFileDialogPrompt(1, "") != -1) {
+                    printf("Saved to: %s\n", osToolsFileDialog.selectedFilename);
+                }
+            } else {
+                printf("Saved to: %s\n", osToolsFileDialog.selectedFilename);
+            }
+        }
+        if (ribbonRender.output[2] == 3) { // Save As...
+            if (osToolsFileDialogPrompt(1, "") != -1) {
+                printf("Saved to: %s\n", osToolsFileDialog.selectedFilename);
+            }
+        }
+        if (ribbonRender.output[2] == 4) { // Open
+            if (osToolsFileDialogPrompt(0, "") != -1) {
+                printf("Loaded data from: %s\n", osToolsFileDialog.selectedFilename);
+            }
+        }
+    }
+    if (ribbonRender.output[1] == 1) { // Edit
+        if (ribbonRender.output[2] == 1) { // Undo
+            printf("Undo\n");
+        }
+        if (ribbonRender.output[2] == 2) { // Redo
+            printf("Redo\n");
+        }
+        if (ribbonRender.output[2] == 3) { // Cut
+            osToolsClipboardSetText("test123");
+            printf("Cut \"test123\" to clipboard!\n");
+        }
+        if (ribbonRender.output[2] == 4) { // Copy
+            osToolsClipboardSetText("test345");
+            printf("Copied \"test345\" to clipboard!\n");
+        }
+        if (ribbonRender.output[2] == 5) { // Paste
+            osToolsClipboardGetText();
+            printf("Pasted \"%s\" from clipboard!\n", osToolsClipboard.text);
+        }
+    }
+    if (ribbonRender.output[1] == 2) { // View
+        if (ribbonRender.output[2] == 1) { // Change theme
+            printf("Change theme\n");
+            if (tt_theme == TT_THEME_DARK) {
+                turtleBgColor(36, 30, 32);
+                turtleToolsSetTheme(TT_THEME_COLT);
+            } else if (tt_theme == TT_THEME_COLT) {
+                turtleBgColor(212, 201, 190);
+                turtleToolsSetTheme(TT_THEME_NAVY);
+            } else if (tt_theme == TT_THEME_NAVY) {
+                turtleBgColor(255, 255, 255);
+                turtleToolsSetTheme(TT_THEME_LIGHT);
+            } else if (tt_theme == TT_THEME_LIGHT) {
+                turtleBgColor(30, 30, 30);
+                turtleToolsSetTheme(TT_THEME_DARK);
+            }
+        } 
+        if (ribbonRender.output[2] == 2) { // GLFW
+            printf("GLFW settings\n");
+        } 
+    }
+}
+```
+
+Use this code as a template to run arbitrary segments of code when the user clicks on different ribbon options.
+
+# Popup
