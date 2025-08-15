@@ -59,6 +59,50 @@ The size function, like all turtle functions, uses the coordinate system. So our
 
 Believe it or not, you now have the ability to draw anything.
 
+# Mouse and keyboard
+
+Turtle also supports mouse and keyboard input through a very simple interface. Call the function `turtleGetMouseCoords()` to get the mouse coordinates in variables `turtle.mouseX` and `turtle.mouseY`.
+
+```C
+while (turtle.close == 0) {
+    turtleGetMouseCoords();
+    printf("%lf %lf\n", turtle.mouseX, turtle.mouseY);
+    turtleUpdate();
+}
+```
+
+You can also ask if a mouse or keyboard button is being pressed using the `turtleMouseDown()` and `turtleKeyPressed()`. These functions return a `1` if the button is being pressed and a `0` if they aren't. The `turtleKeyPressed()` function uses the [GLFW key macros](https://www.glfw.org/docs/3.3/group__keys.html).
+
+```C
+while (turtle.close == 0) {
+    if (turtleMouseDown()) {
+        printf("Left mouse pressed\n");
+    }
+    if (turtleKeyPressed(GLFW_KEY_SPACE)) {
+        printf("Space key pressed\n");
+    }
+    turtleUpdate();
+}
+```
+
+There are additional functions for right mouse button `turtleMouseRight()` and middle mouse button `turtleMouseMiddle()`. You can also use detect the scroll wheel `turtleMouseWheel()`, note that `turtleMouseWheel()` returns the scroll wheel's difference from the **last** time you called it. That means if you call this function twice in a row it will always return 0 on the second call. To get around this, store the value of this function in a variable every tick.
+
+```C
+while (turtle.close == 0) {
+    if (turtleMouseRight()) {
+        printf("Right mouse pressed\n");
+    }
+    if (turtleMouseMiddle()) {
+        printf("Middle mouse pressed\n");
+    }
+    double wheel = turtleMouseWheel();
+    if (wheel != 0) {
+        printf("%lf\n", wheel);
+    }
+    turtleUpdate();
+}
+```
+
 # Examples
 
 See [turtle examples]() for a more complete list.
