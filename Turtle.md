@@ -105,7 +105,7 @@ while (turtle.close == 0) {
 
 # Examples
 
-See [turtle examples]() for a more complete list.
+See [turtle examples](https://github.com/Known4225/turtle/wiki/Examples#turtle-examples) for a more complete list.
 
 ## Drawing with mouse example:
 ```C
