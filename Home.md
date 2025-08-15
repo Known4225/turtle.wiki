@@ -8,27 +8,21 @@
   - [turtle](https://github.com/Known4225/turtle/wiki/OsTools)
 
 # Projects using Turtle
-[EMPV](https://github.com/Severson-Group/EMPV) - A live data plotter and analyser
 
-<img width="768" height="432" alt="EMPV" src="https://github.com/user-attachments/assets/9e148955-5ec8-4502-bcb9-597690e93792" />
+| <img width="768" height="432" alt="EMPV" src="https://github.com/user-attachments/assets/9e148955-5ec8-4502-bcb9-597690e93792" /> <br> [EMPV](https://github.com/Severson-Group/EMPV) - A live data plotter and analyser |
+|:--:|
 
-[logicgates](https://github.com/Known4225/Logic-Gates-OpenGL) - Simulation tool for basic logic gates
+| <img width="768" height="577" alt="logicgates" src="https://github.com/user-attachments/assets/84e5d61b-6cee-454f-96ce-63a8c563622d" /> <br> [logicgates](https://github.com/Known4225/Logic-Gates-OpenGL) - Simulation tool for basic logic gates |
+|:--:|
 
-<img width="768" height="577" alt="logicgates" src="https://github.com/user-attachments/assets/84e5d61b-6cee-454f-96ce-63a8c563622d" />
+| <img width="768" height="1204" alt="Heapsort" src="https://github.com/user-attachments/assets/dd6d39af-bb80-4fef-90a3-b67aa5b8cbdd" /> <br> [Visualising Algorithms](https://github.com/Known4225/VisualisingAlgorithms) - Various Algorithm visualisations |
+|:--:|
 
-[Visualising Algorithms](https://github.com/Known4225/VisualisingAlgorithms) - Various Algorithm visualisations
+| <img width="768" height="604" alt="nerwork" src="https://github.com/user-attachments/assets/a3afe038-e2ff-42db-aa35-3f14a1086d33" /> <br> [Nerwork](https://github.com/Known4225/nerwork-OpenGL) - Neural network using the MNIST dataset |
+|:--:|
 
-<img width="768" height="1204" alt="Heapsort" src="https://github.com/user-attachments/assets/dd6d39af-bb80-4fef-90a3-b67aa5b8cbdd" />
+| <img width="768" height="433" alt="paletteNavy" src="https://github.com/user-attachments/assets/834be110-15c5-43de-9a7b-63451e1e91c0" /> <br> [Palette](https://github.com/Known4225/Palette) - A tool for creating color palettes
+|:--:|
 
-[Nerwork](https://github.com/Known4225/nerwork-OpenGL) - Neural network using the MNIST dataset
-
-<img width="768" height="604" alt="nerwork" src="https://github.com/user-attachments/assets/a3afe038-e2ff-42db-aa35-3f14a1086d33" />
-
-[Palette](https://github.com/Known4225/Palette) - A tool for creating color palettes
-
-<img width="768" height="433" alt="paletteNavy" src="https://github.com/user-attachments/assets/834be110-15c5-43de-9a7b-63451e1e91c0" />
-
-[VisualisingIMDb](https://github.com/Known4225/VisualisingIMDb) - Visualisation of which actors have been in movies together
-
-<img width="768" height="446" alt="SamuelLJackson" src="https://github.com/user-attachments/assets/84cafc24-134a-4945-a098-e1654693a2fe" />
-
+| <img width="768" height="446" alt="SamuelLJackson" src="https://github.com/user-attachments/assets/84cafc24-134a-4945-a098-e1654693a2fe" /> <br> [VisualisingIMDb](https://github.com/Known4225/VisualisingIMDb) - Visualisation of which actors have been in movies together
+|:--:|
