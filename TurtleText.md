@@ -90,3 +90,5 @@ turtleMainLoop();
 
 <img width="435" height="86" alt="image" src="https://github.com/user-attachments/assets/fe229b40-0c33-4222-9b52-d6037d37dc2b" />
 
+# Variants
+
