@@ -24,7 +24,7 @@ There are two main functions of turtleText. `turtleTextWriteString` and `turtleT
 # Writing Text
 
 Lets write to the screen:
-```
+```C
 turtleTextWriteString("Hello World", 0, 0, 20, 50); // write "Hello World" to the center of the screen with a size of 20
 ```
 The arguments of this function are the 
@@ -91,4 +91,25 @@ turtleMainLoop();
 <img width="435" height="86" alt="image" src="https://github.com/user-attachments/assets/fe229b40-0c33-4222-9b52-d6037d37dc2b" />
 
 # Variants
+
+A unicode variant of writing text called `turtleTextWriteUnicode()` exists to allow non-ASCII characters to be written.
+```C
+turtleTextWriteUnicode(u8"çöp", 0, 0, 20, 50);
+```
+I used to think that u8 meant UTF-8 but it turns out it just means uint8_t. But hey it still works and I can just keep pretending that it means UTF-8.
+
+There is also a formatted variant of both the turtleTextWriteString and turtleTextWriteUnicode functions which works like printf. The string argument has moved to the back of the function so keep that in mind.
+
+```C
+int32_t iter = 10;
+turtleTextWriteStringf(0, 0, 20, 50, "iter %d", iter);
+```
+
+And there's a unicode version
+```C
+int32_t microseconds = 1500;
+turtleTextWriteUnicodef(0, 0, 20, 50, u8"%dμs", microseconds);
+```
+
+# All Functions
 
