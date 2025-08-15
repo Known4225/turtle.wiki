@@ -110,3 +110,25 @@ void parseRibbonOutput() {
 Use this code as a template to run arbitrary segments of code when the user clicks on different ribbon options.
 
 # Popup
+
+The turtleTools popup element is not a general purpose popup (those can be easily constructed using existing turtleTools elements), but is instead a special popup that automatically activates when the user presses the [X] to close the window. The popup also requires a special file to initialise as well as coordinate bounds (minX, minY, maxX, maxY).
+
+```C
+popupInit("config/popupConfig.txt", -70, -20, 70, 20);
+```
+
+popupConfig.txt:
+```
+Are you sure you want to close?
+Cancel
+Close
+```
+
+You can have an arbitrary number of options - I typically use three with this configuration for editors that have saving features:
+```
+Warning: Unsaved changes
+Save
+Cancel
+Close
+```
+
