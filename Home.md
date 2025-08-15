@@ -1,5 +1,5 @@
 # Turtle Libraries
-- Examples
+- [Examples](https://github.com/Known4225/turtle/wiki/Examples)
 - Modules
   - [list](https://github.com/Known4225/turtle/wiki/List)
   - [turtle](https://github.com/Known4225/turtle/wiki/Turtle)
