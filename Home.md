@@ -4,8 +4,8 @@
   - [list](https://github.com/Known4225/turtle/wiki/List)
   - [turtle](https://github.com/Known4225/turtle/wiki/Turtle)
   - [turtleText](https://github.com/Known4225/turtle/wiki/TurtleText)
-  - [turtle](https://github.com/Known4225/turtle/wiki/TurtleTools)
-  - [turtle](https://github.com/Known4225/turtle/wiki/OsTools)
+  - [turtleTools](https://github.com/Known4225/turtle/wiki/TurtleTools)
+  - [osTools](https://github.com/Known4225/turtle/wiki/OsTools)
 
 # Projects using Turtle
 
