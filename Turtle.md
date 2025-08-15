@@ -180,3 +180,82 @@ glfwTerminate();
 ```
 
 <img width="768" height="447" alt="image" src="https://github.com/user-attachments/assets/38b1bedf-119c-40ba-94ac-77640cb9f071" />
+
+# Alternate drawing modes
+
+As a convenience feature, I have added the ability to directly draw simple filled shapes to the screen. These come in the form of `turtleTriangle()`, `turtleRectangle()`, `turtleCircle()`, and `turtleQuad()`.
+
+```C
+turtlePenColor(0, 255, 255);
+turtleTriangle(-20, 20, -180, 20, -100, 140);
+turtlePenColor(255, 0, 255);
+turtleRectangle(20, 20, 140, 140);
+turtlePenColor(255, 255, 0);
+turtleCircle(-100, -80, 80);
+turtlePenColor(0, 0, 0);
+turtleQuad(10, -10, 140, -20, 140, -120, 20, -140);
+turtleMainLoop();
+```
+
+<img width="768" height="447" alt="image" src="https://github.com/user-attachments/assets/bdc48205-fcb7-4cfe-991c-ad228b245818" />
+
+
+# All Functions
+
+Initialise turtle:
+```C
+void turtleInit(GLFWwindow* window, int32_t minX, int32_t minY, int32_t maxX, int32_t maxY);
+```
+
+Clear the screen:
+```C
+void turtleClear();
+```
+
+Set the background color:
+```C
+void turtleBgColor(double r, double g, double b);
+```
+
+Set the pen size:
+
+Set the pen color:
+
+Set the pen color with transparency:
+
+Set the turtle position:
+
+Start drawing:
+
+Stop drawing:
+
+Set the pen shape ("circle", "square", "triangle", "none", or "connected"):
+
+Get the mouse coordinates:
+
+Detect left mouse button:
+
+Detect right mouse button:
+
+Detect middle mouse button:
+
+Detect scroll wheel:
+
+Detect key:
+
+Set world coordinates:
+
+Place circle:
+
+Place rectangle:
+
+Place triangle:
+
+Set the circle precision:
+
+Update the screen:
+
+Keep window alive until closed:
+
+Free all turtle data:
+
