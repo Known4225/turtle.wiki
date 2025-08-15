@@ -1,4 +1,4 @@
-[TurtleText](https://github.com/Known4225/turtle/blob/development/include/turtleTools.h) is an extension to turtle that adds a simple way to write text to the screen. It turns out that text rendering in graphics can get [quite complicated](https://learnopengl.com/In-Practice/Text-Rendering) but keep in mind that turtleText comes with many limitations including:
+[TurtleText](https://github.com/Known4225/turtle/blob/development/include/turtleText.h) is an extension to turtle that adds a simple way to write text to the screen. It turns out that text rendering in graphics can get [quite complicated](https://learnopengl.com/In-Practice/Text-Rendering) but keep in mind that turtleText comes with many limitations including:
 - Simplified font format incompatible with standard font file formats
 - Only 430 characters currently supported across the latin, cyrillic, and greek alphabets as well as numbers and some symbols
 - No support for variable stroke-width within a character, this makes creating a font like Times New Roman impossible
