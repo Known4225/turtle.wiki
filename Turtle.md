@@ -36,3 +36,20 @@ In the window creating example, we initialised turtle with the GLFW window as we
 
 [image]
 
+All turtle functions will use this coordinate system, and it won't change if the window is resized. If you want to create a typical openGL coordinate system with `(-1, -1)` at the top left and `(1, 1)` at the bottom right, initialise turtle with `turtleInit(window, -1, 1, 1, -1);`. For the rest of the examples, I'll be using this 640x360 coordinate canvas with `(0, 0)` as the center.
+
+# Drawing
+
+Turtle's drawing system comes in two main forms. We'll discuss the default path-based way to draw first. Just like [python turtle](https://docs.python.org/3/library/turtle.html), the turtle module functions like a physical object that moves around and leaves a trail behind it. You can't see the actual turtle - it's not a real entity, but you can control where it goes and leaves a path.
+
+First we'll set the path color and size, and then we'll draw a line from `(0, 0)` to `(50, 50)`
+```C
+turtlePenColor(255, 0, 0); // set pen color to red
+turtlePenSize(5); // set pen size to 5
+turtleGoto(0, 0); // set the turtle's coordinates to 0, 0
+turtlePenDown(); // start drawing
+turtleGoto(50, 50); // set the turtle's coordinates to 0, 0
+turtlePenUp(); // stop drawing
+turtleUpdate(); // update the screen
+```
+
