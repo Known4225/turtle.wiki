@@ -107,7 +107,7 @@ while (turtle.close == 0) {
 
 See [turtle examples]() for a more complete list.
 
-Drawing with mouse example:
+## Drawing with mouse example:
 ```C
 uint32_t tps = 60; // ticks per second (locked to fps in this case)
 uint64_t tick = 0; // count number of ticks since application started
@@ -138,7 +138,7 @@ glfwTerminate();
 
 <img width="768" height="446" alt="image" src="https://github.com/user-attachments/assets/f0b00c13-9d83-49d9-a17c-6a42cc604bd0" />
 
-Moving circle with arrow keys example:
+## Moving circle with arrow keys example:
 ```C
 uint32_t tps = 60; // ticks per second (locked to fps in this case)
 uint64_t tick = 0; // count number of ticks since application started
@@ -179,3 +179,4 @@ turtleFree();
 glfwTerminate();
 ```
 
+<img width="768" height="447" alt="image" src="https://github.com/user-attachments/assets/38b1bedf-119c-40ba-94ac-77640cb9f071" />
