@@ -36,11 +36,3 @@
 
 | <img width="768" height="446" alt="SamuelLJackson" src="https://github.com/user-attachments/assets/84cafc24-134a-4945-a098-e1654693a2fe" /> <br> [VisualisingIMDb](https://github.com/Known4225/VisualisingIMDb) - Visualisation of which actors have been in movies together
 |:--:|
-
-# Philosophy
-
-I'm going to keep updating this library as my use cases expand. And when I do that it might break existing things or change behaviours, but here's the thing. If you don't need the new features, don't update the library. When I build a new project I always just use the newest version of this library that I have available, and there's no need to go back to those projects and update this library within them. They still work, and they'll work for a long time. There are no external dependencies, all of the binaries are statically linked, and all of the applications are portable.
-
-There will always be bugs to fix and features to add, but if you use this library, there is no need or pressure to continuously update to the latest version. If your code works once, it'll work forever.
-
-It won't actually work forever because hardware will eventually consume us all but it's a nice sentiment. I'm curious to see if in 30 years I can still run logicgates on a new windows 14 laptop.
