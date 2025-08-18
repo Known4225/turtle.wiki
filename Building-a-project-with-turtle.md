@@ -96,4 +96,4 @@ Changes to the turtle.c code will have to be recompiled to reflect changes in th
 
 ## Library vs Source
 
-You can also build the project without building the library by removing the `-lturtle` flag from the project compilation command.
+You can also build the project without building the library by removing the `-lturtle` flag from the project compilation command. If you do this you'll have to include the line `#define TURTLE_IMPLEMENTATION` above where you `#include "turtle.h"`. It will also cause the compilation to take longer, which is why using the library is the default method of building a project.
