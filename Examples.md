@@ -1,4 +1,4 @@
-This page contains the full source code for examples using turtle's features. See this page to learn how to build and run a project.
+This page contains the full source code for examples using turtle's features. See [this](https://github.com/Known4225/turtle/wiki/Building-a-project-with-turtle) page to learn how to build and run a project.
 
 - [List examples](#list-examples)
 - [Turtle examples](#turtle-examples)
