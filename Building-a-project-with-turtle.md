@@ -53,6 +53,8 @@ turtle uses OpenGL 3.3 Core profile with the glad loader. Binaries for this vers
 
 ## GLFW
 
+If you happen to be on an x86-64 CPU, then the existing binary inside the [Linux folder](https://github.com/Known4225/turtle/tree/main/Linux) in the repository may already work out of the box.
+
 turtle uses [glfw version 3.3.8](https://github.com/glfw/glfw/releases/tag/3.3.8) (though it may work with newer versions but I have not tested them). GLFW provides [build instructions](https://www.glfw.org/docs/3.3/compile.html#:~:text=GLFW%20uses%20CMake%20to%20generate,download%20CMake%20from%20their%20site). Here are the steps I took:
 - Download `glfw-3.3.8.zip` from the [releases page](https://github.com/glfw/glfw/releases/tag/3.3.8)
 - Unzip the zip file and open a terminal in the `glfw-3.3.8` folder (the one with the `README.md` in it)
@@ -60,3 +62,22 @@ turtle uses [glfw version 3.3.8](https://github.com/glfw/glfw/releases/tag/3.3.8
 - Run this command `cmake -S . -B build`
 - Run this command `build/make`
 - The output will be `glfw-3.3.8/src/libglfw3.a`, take that file and put it in the [Linux folder](https://github.com/Known4225/turtle/tree/main/Linux) in the repository
+
+## Example Project
+
+Now we'll build the [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) example project from the turtle repository. This can be done using the `makefile` or directly from the command line
+
+The command to build the project on linux is:
+```
+$ gcc turtle.c -L./Linux -lturtle -lglfw3 -lm -lX11 -lglad -lGL -lGLU -DOS_LINUX -O3 -o turtle.o
+```
+This command will not print anything if it succeeds
+
+Then you can run the project with
+```
+$ ./turtle.o
+```
+
+You should see a window appear:
+
+<img width="768" height="444" alt="image" src="https://github.com/user-attachments/assets/5f27eb0e-e03a-472d-9a0a-04b8cd123aee" />
