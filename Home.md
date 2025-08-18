@@ -4,7 +4,7 @@
 #include "turtle.h"
 ```
 
-How to build a project with turtle.
+See this page to learn how to build a project with turtle.
 
 - Modules
   - [list](https://github.com/Known4225/turtle/wiki/List)
