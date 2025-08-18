@@ -65,13 +65,21 @@ turtle uses [glfw version 3.3.8](https://github.com/glfw/glfw/releases/tag/3.3.8
 
 ## Example Project
 
-Now we'll build the [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) example project from the turtle repository. This can be done using the `makefile` or directly from the command line
+Now we'll build the [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) example project from the turtle repository. This can be done using the [Makefile](https://github.com/Known4225/turtle/blob/main/Makefile) or directly from the command line.
 
-The command to build the project on linux is:
+The first thing to do is build the static turtle library. This is done by using:
+```
+$ cp turtle.h turtlelib.c
+$ gcc turtlelib.c -c -L./Linux -lglfw3 -lm -lX11 -lglad -lGL -lGLU -DTURTLE_IMPLEMENTATION -DOS_LINUX -O3 -o Linux/libturtle.a
+$ rm turtlelib.c
+```
+Alternatively, use `make lib` to automate these three commands. You'll also get some warnings when compiling, I just ignore them.
+
+Then build the example project with:
 ```
 $ gcc turtle.c -L./Linux -lturtle -lglfw3 -lm -lX11 -lglad -lGL -lGLU -DOS_LINUX -O3 -o turtle.o
 ```
-This command will not print anything if it succeeds
+This command will not print anything if it succeeds. You can also automate this command with `make rel` (make release).
 
 Then you can run the project with
 ```
@@ -81,3 +89,11 @@ $ ./turtle.o
 You should see a window appear:
 
 <img width="768" height="444" alt="image" src="https://github.com/user-attachments/assets/5f27eb0e-e03a-472d-9a0a-04b8cd123aee" />
+
+## Editing the Project
+
+Changes to the turtle.c code will have to be recompiled to reflect changes in the application using `make rel`. But you won't have to recompile the library (`make lib`) unless you edit the `turtle.h` file.
+
+## Library vs Source
+
+You can also build the project without building the library by removing the `-lturtle` flag from the project compilation command.
