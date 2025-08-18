@@ -55,3 +55,8 @@ turtle uses OpenGL 3.3 Core profile with the glad loader. Binaries for this vers
 
 turtle uses [glfw version 3.3.8](https://github.com/glfw/glfw/releases/tag/3.3.8) (though it may work with newer versions but I have not tested them). GLFW provides [build instructions](https://www.glfw.org/docs/3.3/compile.html#:~:text=GLFW%20uses%20CMake%20to%20generate,download%20CMake%20from%20their%20site). Here are the steps I took:
 - Download `glfw-3.3.8.zip` from the [releases page](https://github.com/glfw/glfw/releases/tag/3.3.8)
+- Unzip the zip file and open a terminal in the `glfw-3.3.8` folder (the one with the `README.md` in it)
+- Install these packages `sudo apt install xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols extra-cmake-modules cmake`
+- Run this command `cmake -S . -B build`
+- Run this command `build/make`
+- The output will be `glfw-3.3.8/src/libglfw3.a`, take that file and put it in the [Linux folder](https://github.com/Known4225/turtle/tree/main/Linux) in the repository
