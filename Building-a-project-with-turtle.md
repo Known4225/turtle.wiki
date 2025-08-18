@@ -37,5 +37,21 @@ Any version will work.
 
 One thing that you'll need for linux is to install all of the required packages for all of the libraries used by turtle.
 - math (libm, `<math.h>`, couldn't find a source)
-- X11 (`sudo apt-get install libx11-dev`)
-- 
+- X11 (`sudo apt install libx11-dev`)
+- GL (`sudo apt install libgl1-mesa-dev`)
+- GLU (`sudo apt install libglu1-mesa-dev`)
+- glad (special instructions below)
+- glfw (special instructions below)
+
+## Glad
+
+If you happen to be on an x86-64 CPU, then the existing binary inside the [Linux folder](https://github.com/Known4225/turtle/tree/main/Linux) in the repository may already work out of the box.
+
+turtle uses OpenGL 3.3 Core profile with the glad loader. Binaries for this version are available using the [glad web interface](https://glad.dav1d.de/#profile=core&language=c&specification=gl&loader=on&api=gl%3D3.3).
+
+[finish instructions when the glad website updates their SSL certificate]
+
+## GLFW
+
+turtle uses [glfw version 3.3.8](https://github.com/glfw/glfw/releases/tag/3.3.8) (though it may work with newer versions but I have not tested them). GLFW provides [build instructions](https://www.glfw.org/docs/3.3/compile.html#:~:text=GLFW%20uses%20CMake%20to%20generate,download%20CMake%20from%20their%20site). Here are the steps I took:
+- Download `glfw-3.3.8.zip` from the [releases page](https://github.com/glfw/glfw/releases/tag/3.3.8)
