@@ -39,7 +39,7 @@ int main(int argc, char *argv[]) {
 # Turtle Examples
 
 ## Drawing with Mouse:
-```
+```C
 #define TURTLE_IMPLEMENTATION
 #include "turtle.h"
 #include <time.h>
