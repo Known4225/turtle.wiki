@@ -1,3 +1,5 @@
+This page contains the full source code for examples using turtle's features. See this page to learn how to build and run a project.
+
 - [List examples](#list-examples)
 - [Turtle examples](#turtle-examples)
 - [TurtleText examples](#turtletext-examples)
