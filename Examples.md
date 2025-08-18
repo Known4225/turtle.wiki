@@ -6,7 +6,7 @@
 
 # List Examples
 
-Generating prime numbers:
+## Generating prime numbers:
 ```C
 #define TURTLE_IMPLEMENTATION
 #include "turtle.h"
@@ -38,6 +38,130 @@ int main(int argc, char *argv[]) {
 
 # Turtle Examples
 
+## Drawing with Mouse:
+```
+#define TURTLE_IMPLEMENTATION
+#include "turtle.h"
+#include <time.h>
+
+int main(int argc, char *argv[]) {
+    /* Initialise glfw */
+    if (!glfwInit()) {
+        return -1;
+    }
+    glfwWindowHint(GLFW_SAMPLES, 4); // MSAA (Anti-Aliasing) with 4 samples (must be done before window is created)
+
+    /* Create a windowed mode window and its OpenGL context */
+    const GLFWvidmode *monitorSize = glfwGetVideoMode(glfwGetPrimaryMonitor());
+    int32_t windowHeight = monitorSize -> height;
+    GLFWwindow *window = glfwCreateWindow(windowHeight * 16 / 9, windowHeight, "turtle demo", NULL, NULL);
+    if (!window) {
+        glfwTerminate();
+        return -1;
+    }
+    glfwMakeContextCurrent(window);
+    glfwSetWindowSizeLimits(window, windowHeight * 16 / 9 * 0.4, windowHeight * 0.4, windowHeight * 16 / 9, windowHeight);
+
+    /* initialise turtle */
+    turtleInit(window, -320, -180, 320, 180);
+    glfwSetWindowSize(window, windowHeight * 16 / 9 * 0.85, monitorSize -> height * 0.85); // doing it this way ensures the window spawns in the top left of the monitor and fixes resizing limits
+
+    uint32_t tps = 60; // ticks per second (locked to fps in this case)
+    uint64_t tick = 0; // count number of ticks since application started
+    clock_t start, end;
+
+    turtlePenColor(0, 0, 0); // set color to black
+    turtlePenSize(10); // set size to 10
+
+    while (turtle.close == 0) {
+        start = clock();
+        turtleGetMouseCoords();
+        turtleGoto(turtle.mouseX, turtle.mouseY);
+        if (turtleMouseDown()) {
+            turtlePenDown();
+        } else {
+            turtlePenUp();
+        }
+        turtleUpdate(); // update the screen
+        end = clock();
+        while ((double) (end - start) / CLOCKS_PER_SEC < (1.0 / tps)) {
+            end = clock();
+        }
+        tick++;
+    }
+    turtleFree();
+    glfwTerminate();
+}
+```
+
+# Moving circle with arrow keys:
+
+```C
+#define TURTLE_IMPLEMENTATION
+#include "turtle.h"
+#include <time.h>
+
+int main(int argc, char *argv[]) {
+    /* Initialise glfw */
+    if (!glfwInit()) {
+        return -1;
+    }
+    glfwWindowHint(GLFW_SAMPLES, 4); // MSAA (Anti-Aliasing) with 4 samples (must be done before window is created)
+
+    /* Create a windowed mode window and its OpenGL context */
+    const GLFWvidmode *monitorSize = glfwGetVideoMode(glfwGetPrimaryMonitor());
+    int32_t windowHeight = monitorSize -> height;
+    GLFWwindow *window = glfwCreateWindow(windowHeight * 16 / 9, windowHeight, "turtle demo", NULL, NULL);
+    if (!window) {
+        glfwTerminate();
+        return -1;
+    }
+    glfwMakeContextCurrent(window);
+    glfwSetWindowSizeLimits(window, windowHeight * 16 / 9 * 0.4, windowHeight * 0.4, windowHeight * 16 / 9, windowHeight);
+
+    /* initialise turtle */
+    turtleInit(window, -320, -180, 320, 180);
+    glfwSetWindowSize(window, windowHeight * 16 / 9 * 0.85, monitorSize -> height * 0.85); // doing it this way ensures the window spawns in the top left of the monitor and fixes resizing limits
+
+    uint32_t tps = 60; // ticks per second (locked to fps in this case)
+    uint64_t tick = 0; // count number of ticks since application started
+    clock_t start, end;
+
+    turtlePenColor(0, 0, 0); // set color to black
+    turtlePenSize(50); // set size to 10
+    double ballX = 0;
+    double ballY = 0;
+    double ballSpeed = 5.0;
+
+    while (turtle.close == 0) {
+        start = clock();
+        if (turtleKeyPressed(GLFW_KEY_UP)) {
+            ballY += ballSpeed;
+        }
+        if (turtleKeyPressed(GLFW_KEY_DOWN)) {
+            ballY -= ballSpeed;
+        }
+        if (turtleKeyPressed(GLFW_KEY_RIGHT)) {
+            ballX += ballSpeed;
+        }
+        if (turtleKeyPressed(GLFW_KEY_LEFT)) {
+            ballX -= ballSpeed;
+        }
+        turtleClear(); // clear the screen
+        turtleGoto(ballX, ballY);
+        turtlePenDown();
+        turtlePenUp();
+        turtleUpdate(); // update the screen
+        end = clock();
+        while ((double) (end - start) / CLOCKS_PER_SEC < (1.0 / tps)) {
+            end = clock();
+        }
+        tick++;
+    }
+    turtleFree();
+    glfwTerminate();
+}
+```
 
 # TurtleText Examples
 
