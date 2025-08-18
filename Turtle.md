@@ -108,6 +108,7 @@ while (turtle.close == 0) {
 See [turtle examples](https://github.com/Known4225/turtle/wiki/Examples#turtle-examples) for a more complete list.
 
 ## Drawing with mouse example:
+See the full source code [here](https://github.com/Known4225/turtle/wiki/Examples#drawing-with-mouse).
 ```C
 uint32_t tps = 60; // ticks per second (locked to fps in this case)
 uint64_t tick = 0; // count number of ticks since application started
@@ -139,6 +140,7 @@ glfwTerminate();
 <img width="768" height="446" alt="image" src="https://github.com/user-attachments/assets/f0b00c13-9d83-49d9-a17c-6a42cc604bd0" />
 
 ## Moving circle with arrow keys example:
+See the full source code [here](https://github.com/Known4225/turtle/wiki/Examples#moving-circle-with-arrow-keys).
 ```C
 uint32_t tps = 60; // ticks per second (locked to fps in this case)
 uint64_t tick = 0; // count number of ticks since application started
