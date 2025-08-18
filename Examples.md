@@ -8,7 +8,7 @@
 
 Generating prime numbers:
 ```C
-#define UNITYPE_LIST_IMPLEMENTATION
+#define TURTLE_IMPLEMENTATION
 #include "turtle.h"
 
 int main(int argc, char *argv[]) {
