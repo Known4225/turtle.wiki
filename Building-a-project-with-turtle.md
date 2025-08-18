@@ -1,6 +1,6 @@
 Turtle libraries are supported for windows and linux only. I unfortunately don't own a mac.
-- Building for Windows
-- Building for Linux
+- [Building for Windows](#building-for-windows)
+- [Building for Linux](#building-for-linux)
 
 # Building for Windows
 
@@ -19,7 +19,35 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
 Your version may vary, any version should work.
 
-We'll use
+Binaries for windows on x86-64 are included in the [Windows folder](https://github.com/Known4225/turtle/tree/main/Windows). For 32-bit windows and ARM windows, roughly follow the [glad](#glad) and [glfw](#glfw) instructions to create the necessary glad and glfw binaries.
+
+## Example Project
+
+Now we'll build the [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) example project from the turtle repository. This can be done using the [Makefile](https://github.com/Known4225/turtle/blob/main/Makefile) or directly from the command line.
+
+This command will build the example project:
+```
+> gcc turtle.c -L./Windows -lturtle -lglfw3 -lopengl32 -lgdi32 -lglad -lole32 -luuid -lwsock32 -lWs2_32 -DOS_WINDOWS -O3 -o turtle.exe
+```
+You can instead type `make winrel` to automate this process.
+
+You can now run `turtle.exe`, you should see this window appear:
+
+<img width="768" height="447" alt="image" src="https://github.com/user-attachments/assets/5b0b874b-d479-4fb8-bdc4-75991a22fcb7" />
+
+## Building the Library
+
+You probably won't need to build the library unless you edit the turtle.h file, but it can be done with these three commands:
+```
+> cp turtle.h turtlelib.c
+> gcc turtlelib.c -c -L./Windows -lglfw3 -lopengl32 -lgdi32 -lglad -lole32 -luuid -lwsock32 -lWs2_32 -DTURTLE_IMPLEMENTATION -DOS_WINDOWS -O3 -o Windows/turtle.lib
+> rm turtlelib.c
+```
+You can automate this process with `make winlib`
+
+## Library vs Source
+
+You can also build the project without building the library by removing the `-lturtle` flag from the project compilation command. If you do this you'll have to include the line `#define TURTLE_IMPLEMENTATION` above where you `#include "turtle.h"`. It will also cause the compilation to take longer, which is why using the library is the default method of building a project.
 
 # Building for Linux
 
