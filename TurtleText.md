@@ -96,6 +96,9 @@ A unicode variant of writing text called `turtleTextWriteUnicode()` exists to al
 ```C
 turtleTextWriteUnicode(u8"çöp", 0, 0, 20, 50);
 ```
+
+<img width="133" height="86" alt="image" src="https://github.com/user-attachments/assets/eb8cdd3d-c6c3-4b0b-b0df-f06984f9c318" />
+
 I used to think that u8 meant UTF-8 but it turns out it just means uint8_t. But hey it still works and I can just keep pretending that it means UTF-8.
 
 There is also a formatted variant of both the turtleTextWriteString and turtleTextWriteUnicode functions which works like printf. The string argument has moved to the back of the function so keep that in mind.
