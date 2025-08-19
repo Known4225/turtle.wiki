@@ -19,7 +19,7 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
 Your version may vary, any version should work.
 
-Binaries for windows on x86-64 are included in the [Windows folder](https://github.com/Known4225/turtle/tree/main/Windows). For 32-bit windows and ARM windows, roughly follow the [glad](#glad) and [glfw](#glfw) instructions to create the necessary glad and glfw binaries.
+Binaries for the glad and glfw libraries for windows on x86-64 are included in the [Windows folder](https://github.com/Known4225/turtle/tree/main/Windows). If you have a 32-bit windows or ARM windows machine, roughly follow the [glad](#glad) and [glfw](#glfw) linux instructions to create the necessary glad and glfw binaries.
 
 ## Example Project
 
