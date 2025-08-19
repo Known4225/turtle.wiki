@@ -30,6 +30,8 @@ while (turtle.popupClose == 0) {
 }
 ```
 
+See the [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) included example for more details on how turtleTools is used.
+
 # Ribbon
 The top ribbon is this set of dropdowns that are common in editors.
 
@@ -150,6 +152,25 @@ Save
 Cancel
 Close
 ```
+
+Like the ribbon, the popup has a parsing function to call arbitrary code when the options are selected. See [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) for the example.
+```C
+void parsePopupOutput(GLFWwindow *window) {
+    if (popup.output[0] == 0) {
+        return;
+    }
+    popup.output[0] = 0; // untoggle
+    if (popup.output[1] == 0) { // cancel
+        turtle.close = 0;
+        glfwSetWindowShouldClose(window, 0);
+    }
+    if (popup.output[1] == 1) { // close
+        turtle.popupClose = 1;
+    }
+}
+```
+
+One more thing to note: when creating your main loop, using `while (turtle.close)` will break out of the loop when the [X] is clicked. If you want the popup to intercept this break, use `while (turtle.popupClose)` and then bind one of your popup buttons to toggle `turtle.popupClose` to 1, like in the example above.
 
 # Button
 
