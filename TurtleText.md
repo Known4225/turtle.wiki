@@ -26,6 +26,9 @@ Lets write to the screen:
 ```C
 turtleTextWriteString("Hello World", 0, 0, 20, 50); // write "Hello World" to the center of the screen with a size of 20
 ```
+
+<img width="418" height="71" alt="image" src="https://github.com/user-attachments/assets/2b5150a6-0386-4951-90ff-532cb4af2fd7" />
+
 The arguments of this function are the 
 - string, a null terminated C string
 - X, coordinate
