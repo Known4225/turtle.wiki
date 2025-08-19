@@ -37,7 +37,7 @@ You can now run `turtle.exe`, you should see this window appear:
 
 ## Building the Library
 
-You probably won't need to build the library unless you edit the turtle.h file, but it can be done with these three commands:
+You probably won't need to build the library unless you edit the [turtle.h](https://github.com/Known4225/turtle/blob/main/turtle.h) file, but it can be done with these three commands:
 ```
 > cp turtle.h turtlelib.c
 > gcc turtlelib.c -c -L./Windows -lglfw3 -lopengl32 -lgdi32 -lglad -lole32 -luuid -lwsock32 -lWs2_32 -DTURTLE_IMPLEMENTATION -DOS_WINDOWS -O3 -o Windows/turtle.lib
