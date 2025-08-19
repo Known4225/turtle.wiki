@@ -1,13 +1,13 @@
 [Turtle Tools](https://github.com/Known4225/turtle/blob/development/include/turtleTools.h) builds on turtle and turtleText to create pre-built UI elements which would be tedious to implement manually. The library is developed on-demand in that whenever I need some kind of interface element for one of my projects, I add it to turtleTools. The current list of elements include:
-- Top ribbon (only one)
-- Exit popup (only one)
-- Buttons
-- Switches
-- Dials
-- Sliders
-- Scrollbars
-- Dropdowns
-- Textboxes
+- [Top ribbon](#ribbon) (only one)
+- [Exit popup](#popup) (only one)
+- [Buttons](#button)
+- [Switches](#switch)
+- [Dials](#dial)
+- [Sliders](#slider)
+- [Scrollbars](#scrollbar)
+- [Dropdowns](#dropdown)
+- [Textboxes](#textbox)
 
 # Initialising
 
