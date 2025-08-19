@@ -111,7 +111,7 @@ Use this code as a template to run arbitrary segments of code when the user clic
 
 # Popup
 
-<img width="408" height="125" alt="image" src="https://github.com/user-attachments/assets/709b9edb-e6ee-43a3-a0ca-31499eb95738" />
+<img width="403" height="120" alt="image" src="https://github.com/user-attachments/assets/37a6902b-5ad8-40ff-8db2-25eedba0abd6" />
 
 The turtleTools popup element is not a general purpose popup (those can be easily constructed using existing turtleTools elements), but is instead a special popup that automatically activates when the user presses the [X] to close the window. The popup also requires a special file to initialise as well as coordinate bounds (minX, minY, maxX, maxY).
 
