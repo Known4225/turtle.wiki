@@ -187,4 +187,60 @@ int8_t buttonVar = 0;
 tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
 ```
 
-T
+To use the button, check the button variable every cycle in the main loop. The variable's value will be `1` when the button is being pressed and `0` otherwise. A typical application of a button is to run a function when it's clicked but not continuously if it's held down. The turtleTools button has a simple solution for both use cases of one-time presses and continuous functions. If you want to run a function only one time, simply use code like this:
+```C
+if (buttonVar) {
+    printf("button clicked\n");
+    buttonVar = 0;
+}
+```
+
+If you want to run a function continuously as the button is pressed, use code like this:
+```C
+if (buttonVar) {
+    yposition += 5;
+}
+```
+
+In general, writing to the buttonVar won't allow you to "phantom" click the button (the button won't change appearance if you set the buttonVar to 1 while the button isn't being clicked). Rather, the mechanism is that the variable is "pulled down" continuously if the button isn't clicked, and when you click the button it is "set high" and "left floating" - so it can be set back low if desired.
+
+## Additional Button Options
+
+There are four distinct button shapes that any given button can morph between. Those shapes are:
+```C
+typedef enum {
+    TT_BUTTON_SHAPE_RECTANGLE = 0,
+    TT_BUTTON_SHAPE_ROUNDED_RECTANGLE = 1,
+    TT_BUTTON_SHAPE_CIRCLE = 2,
+    TT_BUTTON_SHAPE_TEXT = 3,
+} tt_button_shape_t;
+```
+When you create a button, it defaults to `TT_BUTTON_SHAPE_RECTANGLE`. To change the button shape, set the `shape` field of the button to a new form:
+```C
+int8_t buttonVar = 0;
+tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+button -> shape = TT_BUTTON_SHAPE_ROUNDED_RECTANGLE;
+```
+
+You can also disable or hide the button without deleting it by setting the button's `enabled` field:
+
+Disable the functionality of the button:
+```C
+int8_t buttonVar = 0;
+tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+button -> enabled = TT_ELEMENT_NO_MOUSE;
+```
+
+Hide the button:
+```C
+int8_t buttonVar = 0;
+tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+button -> enabled = TT_ELEMENT_HIDE;
+```
+
+To delete a button, use `buttonFree()`:
+```C
+int8_t buttonVar = 0;
+tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+buttonFree(button);
+```
