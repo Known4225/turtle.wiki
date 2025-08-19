@@ -48,9 +48,9 @@ turtlePenUp();
 turtleMainLoop();
 ```
 
-<img width="436" height="86" alt="image" src="https://github.com/user-attachments/assets/d8258a45-161a-41ad-be5e-f8e3b66967b5" />
+<img width="420" height="77" alt="image" src="https://github.com/user-attachments/assets/f37bfd0b-3d13-49b1-9e32-ebdd40ef50e1" />
 
-Note that the height that the text is drawn at is centered-ish at the specified height. This is true for any alignment:
+Note that the height that the text is drawn at is centered at the specified height. This is true for any alignment:
 ```C
 turtlePenColor(0, 0, 0);
 turtleTextWriteString("Hello World", 0, 0, 20, 0);
@@ -62,9 +62,7 @@ turtlePenUp();
 turtleMainLoop();
 ```
 
-<img width="423" height="82" alt="image" src="https://github.com/user-attachments/assets/5a7acf87-ebf8-4f85-abbe-5e2a10134296" />
-
-The coordinates of this text range from -9 to 11 rather than from -10 to 10. This is just how it is.
+<img width="418" height="70" alt="image" src="https://github.com/user-attachments/assets/40cb22ab-5ca8-4bb1-815c-cc10798007e5" />
 
 The other core feature of turtleText is getting the length, in coordinates, of the a string of text. All you need for this function is the string and the size.
 
