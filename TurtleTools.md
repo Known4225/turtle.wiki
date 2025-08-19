@@ -13,6 +13,23 @@
 
 Unlike turtle and turtleText, turtleTools doesn't have to be explicitly initialised. Instead each of the different components must be individually initialised. Each element has different requirements for what it needs.
 
+# Updating
+
+turtleTools also has its own update function which must be called before `turtleUpdate()`. `turtleToolsUpdate()` will update all of the buttons, switches, and textboxes on the screen every tick. You'll also need to clear the screen at the start of the loop for this module to work correctly. So the basic loop will look like this:
+```C
+while (turtle.popupClose == 0) {
+    start = clock();
+    turtleClear(); // clear the screen
+    ...
+    turtleToolsUpdate(); // update turtleTools
+    turtleUpdate(); // update the screen
+    end = clock();
+    while ((double) (end - start) / CLOCKS_PER_SEC < (1.0 / tps)) {
+        end = clock();
+    }
+}
+```
+
 # Ribbon
 The top ribbon is this set of dropdowns that are common in editors.
 
@@ -134,3 +151,19 @@ Cancel
 Close
 ```
 
+# Button
+
+The turtleTools button is a basic button module.
+
+Creating a button requires the following parameters:
+- A label (string)
+- A variable, which is used as the output of the button
+- X coordinate
+- Y coordinate
+- Size (in coordinates)
+```C
+int8_t buttonVar = 0;
+tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+```
+
+T
