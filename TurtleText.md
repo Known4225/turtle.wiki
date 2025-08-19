@@ -76,14 +76,14 @@ This is useful for sizing elements dynamically as text changes
 turtlePenColor(0, 0, 0);
 turtleTextWriteString("Hello World", 0, 0, 20, 50);
 double renderLength = turtleTextGetStringLength("Hello World", 20);
-turtleGoto(-renderLength / 2 - 2, -10);
+turtleGoto(-renderLength / 2 - 2, -11);
 turtlePenSize(1);
 turtlePenColor(255, 0, 0);
 turtlePenDown();
-turtleGoto(renderLength / 2 + 2, -10);
-turtleGoto(renderLength / 2 + 2, 12);
-turtleGoto(-renderLength / 2 - 2, 12);
-turtleGoto(-renderLength / 2 - 2, -10);
+turtleGoto(renderLength / 2 + 2, -11);
+turtleGoto(renderLength / 2 + 2, 11);
+turtleGoto(-renderLength / 2 - 2, 11);
+turtleGoto(-renderLength / 2 - 2, -11);
 turtlePenUp();
 turtleMainLoop();
 ```
