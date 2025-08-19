@@ -185,7 +185,7 @@ glfwTerminate();
 
 # Alternate drawing modes
 
-As a convenience feature, I have added the ability to directly draw simple filled shapes to the screen. These come in the form of `turtleTriangle()`, `turtleRectangle()`, `turtleCircle()`, and `turtleQuad()`.
+As a convenience feature, I have added the ability to directly draw simple filled shapes to the screen. These come in the form of `turtleTriangle()`, `turtleRectangle()`, `turtleCircle()`, and `turtleQuad()`. Note that triangles, rectangles, and quads require direct coordinates to all of their points (rather than width and height). Rectangle is a special form of quad that only requires the two corner points (and assumes that the sides of the rectangle align with the X/Y axis). And circle requires an X, Y and radius parameter.
 
 ```C
 turtlePenColor(0, 255, 255);
