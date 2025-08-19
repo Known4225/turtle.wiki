@@ -15,10 +15,11 @@ Unlike turtle and turtleText, turtleTools doesn't have to be explicitly initiali
 
 # Updating
 
-turtleTools also has its own update function which must be called before `turtleUpdate()`. `turtleToolsUpdate()` will update all of the buttons, switches, and textboxes on the screen every tick. You'll also need to clear the screen at the start of the loop for this module to work correctly. So the basic loop will look like this:
+turtleTools also has its own update function which must be called before `turtleUpdate()`. `turtleToolsUpdate()` will update all of the buttons, switches, and textboxes on the screen every tick. You'll also need to get the mouse coordinates and clear the screen at the start of the loop for this module to work correctly. So the basic loop will look like this:
 ```C
 while (turtle.popupClose == 0) {
     start = clock();
+    turtleGetMouseCoords(); // required for mouse functionality of turtleTools
     turtleClear(); // clear the screen
     ...
     turtleToolsUpdate(); // update turtleTools
@@ -31,6 +32,10 @@ while (turtle.popupClose == 0) {
 ```
 
 See the [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) included example for more details on how turtleTools is used.
+
+# Themes
+
+turtleTools has themes! (write later)
 
 # Ribbon
 The top ribbon is this set of dropdowns that are common in editors.
@@ -243,4 +248,38 @@ To delete a button, use `buttonFree()`:
 int8_t buttonVar = 0;
 tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
 buttonFree(button);
+```
+
+## Additional Button Outputs
+
+The button's output can also be read from the button's `status` field. The button's `status` is `0` when it is idle, `-1` if the mouse is hovering over the button, `2` for one tick when the button is pressed, and `1` when the button is held down.
+
+```C
+int8_t buttonVar = 0;
+tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+if (button -> status == 0) {
+    // button is idle
+}
+if (button -> status == -1) {
+    // mouse is touching button
+}
+if (button -> status == 2) {
+    // button just got clicked
+}
+if (button -> status == 1) {
+    // button is being held down
+}
+```
+
+## Color
+
+The default colors of an element is defined by the turtleTools theme. It will change if the theme is changed.
+
+If you want to change the color of a specific button, you'll need to copy the RGB values into the button's `color` field and set the `color.colorOverride` flag.
+
+```C
+int8_t buttonVar = 0;
+tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+button -> color.colorOverride = 1; // enable color override
+
 ```
