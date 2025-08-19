@@ -108,11 +108,15 @@ int32_t iter = 10;
 turtleTextWriteStringf(0, 0, 20, 50, "iter %d", iter);
 ```
 
+<img width="242" height="73" alt="image" src="https://github.com/user-attachments/assets/00acbc3d-10ed-470c-a34b-0d135731afe5" />
+
 And there's a unicode version
 ```C
 int32_t microseconds = 1500;
 turtleTextWriteUnicodef(0, 0, 20, 50, u8"%dμs", microseconds);
 ```
+
+<img width="248" height="88" alt="image" src="https://github.com/user-attachments/assets/9ef14218-21cc-4e0a-b549-2e2b44d34fa5" />
 
 # All Functions
 
