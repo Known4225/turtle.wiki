@@ -75,11 +75,11 @@ One thing that you'll need for linux is to install all of the required packages 
 
 If you happen to be on an x86-64 CPU, then the existing binary inside the [Linux folder](https://github.com/Known4225/turtle/tree/main/Linux) in the repository may already work out of the box.
 
-turtle uses OpenGL 3.3 Core profile with the glad loader. Binaries for this version are available using the [glad web interface](https://glad.dav1d.de/#profile=core&language=c&specification=gl&loader=on&api=gl%3D3.3).
+turtle uses OpenGL 3.3 Core profile with the glad loader. Code for this version is available using the [glad web interface](https://glad.dav1d.de/#profile=core&language=c&specification=gl&loader=on&api=gl%3D3.3).
 - From [this link](https://glad.dav1d.de/#profile=core&language=c&specification=gl&loader=on&api=gl%3D3.3), click `Generate` at the bottom of the page and download the `glad.zip` folder.
 - Unzip the folder and open a terminal in the `src` folder
 - Run this command `gcc -c glad.c -I../include -O3 -o libglad.a`, this will generate a file in this folder `libglad.a`
-- Take the `libglad.a` folder and put it in the [Linux folder](https://github.com/Known4225/turtle/tree/main/Linux) in the repository
+- Take the `libglad.a` file and put it in the [Linux folder](https://github.com/Known4225/turtle/tree/main/Linux) in the repository.
 
 ## GLFW
 
