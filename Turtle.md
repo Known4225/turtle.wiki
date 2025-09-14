@@ -103,6 +103,37 @@ while (turtle.close == 0) {
 }
 ```
 
+# Textures
+
+Turtle has some support for loading and displaying images, but texture features have to be explicitly enabled. If you're building with the library, you just have to swap out the `-lturtle` flag with `-lturtletextures`.
+
+```
+> gcc turtle.c -L./Windows -lturtletextures -lglfw3 -lopengl32 -lgdi32 -lglad -lole32 -luuid -lwsock32 -lWs2_32 -DOS_WINDOWS -O3 -o turtle.exe
+```
+
+If you're building from source instead, add `#define TURTLE_ENABLE_TEXTURES` next to the `#define TURTLE_IMPLEMENTATION` line in your code.
+
+To load and display a texture, use the functions `turtleTextureLoad()` and `turtleTexture()`
+
+```C
+turtle_texture_t empvImage = turtleTextureLoad("images/EMPV.png");
+turtleTexture(empvImage, 0, 0, 100, 100, 0, 255, 255, 255);
+```
+
+The `turtleTextureLoad` function uses [`stb_image`](https://github.com/nothings/stb) under the hood. This means that all image formats supported by `stb_image` should work.
+
+The `turtleTexture` function creates a rectangle image to map the texture on to. The texture will stretch to fit the dimensions of the rectangle. You can also rotate the texture with the `rot` parameter. The `color` parameters (r, g, and b) should be set to `255` to display the image normally. I'm honestly probably going to remove them because who wants to only render the red parts of an image.
+
+You can also free a texture using `turtleTextureUnload()`
+
+```
+turtleTextureUnload(empvImage);
+```
+
+This will effectively free the image and disable the handle. You cannot render a texture that has been unloaded.
+
+The `turtle_texture_t` struct include the image's original width and height in pixels as well as an id that is used as a handle for turtle's texture functions.
+
 # Examples
 
 See [turtle examples](https://github.com/Known4225/turtle/wiki/Examples#turtle-examples) for a more complete list.
