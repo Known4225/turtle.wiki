@@ -137,10 +137,10 @@ Use this code as a template to run arbitrary segments of code when the user clic
 
 <img width="403" height="120" alt="image" src="https://github.com/user-attachments/assets/37a6902b-5ad8-40ff-8db2-25eedba0abd6" />
 
-The turtleTools popup element is not a general purpose popup (those can be easily constructed using existing turtleTools elements), but is instead a special popup that automatically activates when the user presses the [X] to close the window. The popup also requires a special file to initialise as well as coordinate bounds (minX, minY, maxX, maxY).
+The turtleTools popup element is not a general purpose popup (those can be easily constructed using existing turtleTools elements), but is instead a special popup that automatically activates when the user presses the [X] to close the window. The popup also requires a configuration file to initialise.
 
 ```C
-popupInit("config/popupConfig.txt", -70, -20, 70, 20);
+popupInit("config/popupConfig.txt");
 ```
 
 popupConfig.txt:
