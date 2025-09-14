@@ -117,7 +117,16 @@ To load and display a texture, use the functions `turtleTextureLoad()` and `turt
 
 ```C
 turtle_texture_t empvImage = turtleTextureLoad("images/EMPV.png");
-turtleTexture(empvImage, 0, 0, 100, 100, 0, 255, 255, 255);
+while (turtle.close == 0) {
+    turtleClear(); // clear the screen
+    turtleTexture(empvImage, -144, -81, 144, 81, 0, 255, 255, 255); // draw texture
+    turtleUpdate(); // update the screen
+    end = clock();
+    while ((double) (end - start) / CLOCKS_PER_SEC < (1.0 / tps)) {
+        end = clock();
+    }
+    tick++;
+}
 ```
 
 <img width="768" height="446" alt="image" src="https://github.com/user-attachments/assets/c96c2cc1-c9fe-44e9-96f6-a710a03bf302" />
