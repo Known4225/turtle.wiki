@@ -10,7 +10,7 @@ This page contains the full source code for examples using turtle's features. Se
 
 ## Generating prime numbers:
 ```C
-#define TURTLE_IMPLEMENTATION
+#define TURTLE_IMPLEMENTATION // you can exclude this line if compiling with -lturtle
 #include "turtle.h"
 
 int main(int argc, char *argv[]) {
@@ -42,7 +42,7 @@ int main(int argc, char *argv[]) {
 
 ## Drawing with Mouse:
 ```C
-#define TURTLE_IMPLEMENTATION
+#define TURTLE_IMPLEMENTATION // you can exclude this line if compiling with -lturtle
 #include "turtle.h"
 #include <time.h>
 
@@ -99,7 +99,7 @@ int main(int argc, char *argv[]) {
 # Moving circle with arrow keys:
 
 ```C
-#define TURTLE_IMPLEMENTATION
+#define TURTLE_IMPLEMENTATION // you can exclude this line if compiling with -lturtle
 #include "turtle.h"
 #include <time.h>
 
