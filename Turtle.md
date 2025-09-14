@@ -133,7 +133,7 @@ while (turtle.close == 0) {
 
 The `turtleTextureLoad` function uses [`stb_image`](https://github.com/nothings/stb) under the hood. This means that all image formats supported by `stb_image` should work.
 
-The `turtleTexture` function creates a rectangle image to map the texture on to. The texture will stretch to fit the dimensions of the rectangle. You can also rotate the texture with the `rot` parameter. The `color` parameters (r, g, and b) should be set to `255` to display the image normally. I'm honestly probably going to remove them because who wants to only render the red parts of an image.
+The `turtleTexture` function creates a rectangle image to map the texture on to. The texture will stretch to fit the dimensions of the rectangle. You can also rotate the texture with the `rot` parameter (0 is not rotated, angle is in degrees using a bearing system). The `color` parameters (r, g, and b) should be set to `255` to display the image normally. I'm honestly probably going to remove them because who wants to only render the red parts of an image.
 
 You can also free a texture using `turtleTextureUnload()`
 
