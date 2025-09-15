@@ -2,15 +2,15 @@ The [osTools](https://github.com/Known4225/turtle/blob/development/include/osToo
 
 # Functions
 - [File Dialog](#file-dialog)
-- Clipboard
-- Cursor
-- File Utilities
-  - Listing Files
-  - Creating and Deleting Files and Folders
-  - Memory Mapped Files
-  - CSV Parser
-- Serial COM (windows only)
-- TCP Sockets (windows only)
+- [Clipboard](#clipboard)
+- [Cursor](#cursor)
+- [File Utilities](#file-utilities)
+  - [Listing Files](#listing-files)
+  - [Creating and Deleting Files and Folders](#creating-and-deleting-files-and-folders)
+  - [Memory Mapped Files](#memory-mapped-files)
+  - [CSV Parser](#csv-parser)
+- [Serial COM](#serial-com) (windows only)
+- [TCP Sockets](#tcp-sockets) (windows only)
 
 # File Dialog
 
