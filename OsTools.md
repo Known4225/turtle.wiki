@@ -148,6 +148,31 @@ if (roberto != NULL) {
 
 ## CSV Parser
 
+osTools has a simple CSV parser that converts a CSV file to a list. It's not quite as advanced as excel's parser, but quotes should work though escape characters do not. Your mileage may vary.
+
+There are a few different options for loading CSVs, depending on what type you want the data to be and whether it's organised by row or by column.
+
+`osToolsLoadCSVString()` loads a CSV file where every entry is a string in the list. You can choose between `OSTOOLS_CSV_ROW` and `OSTOOLS_CSV_COLUMN` where the returned list of lists has every list be a row of the CSV or a column.
+
+`osToolsLoadCSVDouble()` works the same way except that only headers of the CSV are strings and the rest of the elements are doubles.
+
+`osToolsLoadCSVInt()` where all elements except the headers are integers.
+
+```C
+list_t *rowLike = osToolsLoadCSVString("config/test.csv", OSTOOLS_CSV_ROW);
+list_t *columnLike = osToolsLoadCSVString("config/test.csv", OSTOOLS_CSV_COLUMN);
+if (rowLike != NULL) {
+    list_print(rowLike);
+}
+if (columnLike != NULL) {
+    list_print(columnLike);
+}
+```
+
 # Serial COM
 
+Serial COM support only works on windows for now. This allows you to send and receive messages over UART COM port, this is useful for communicating with embedded systems.
+
 # TCP Sockets
+
+osTools for windows also supports a limited form of TCP/IP sockets, also intended for embedded applications (as in, using the library to connect to an embedded server or client). There is no TLS security features and these features have not been tested with general purpose web connections, maybe someday.
