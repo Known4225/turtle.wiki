@@ -76,13 +76,51 @@ if (osToolsFileDialogOpen(OSTOOLS_FILE_DIALOG_MULTIPLE_SELECT, OSTOOLS_FILE_DIAL
 
 # Clipboard
 
+Clipboard functionality was originally done using OS specific implementation, before I realised that [GLFW](https://www.glfw.org/docs/3.0/group__clipboard.html) already provides this abstraction. The functions are now nothing more than GLFW function wrappers.
+
+```C
+osToolsClipboardSetText("test345");
+printf("Copied \"test345\" to clipboard!\n");
+osToolsClipboardGetText();
+printf("Pasted \"%s\" from clipboard!\n", osToolsClipboard.text);
+```
+
 # Cursor
+
+Cursor functionality is also provided by [GLFW](https://www.glfw.org/docs/3.3/group__shapes.html) but with three additional cursors.
+
+```C
+/* choose between
+GLFW_ARROW_CURSOR
+GLFW_IBEAM_CURSOR
+GLFW_CROSSHAIR_CURSOR
+GLFW_HAND_CURSOR
+GLFW_HRESIZE_CURSOR
+GLFW_VRESIZE_CURSOR
+GLFW_DLESIZE_CURSOR
+GLFW_DRESIZE_CURSOR
+GLFW_MOVE_CURSOR
+cursors */
+osToolsSetCursor(GLFW_IBEAM_CURSOR);
+```
+
+You can also use `osToolsHideAndLockCursor()` and `osToolsShowCursor()`.
 
 # File Utilities
 
+There are a number of different functions to query, modify, and read files
+
 ## Executable Filepath
 
+You can retrieve the filepath of the executable (where the program is stored on the computer, not where it was run from) by using `osToolsFileDialog.executableFilepath`. This is useful for referencing files that are at relative locations to the executable even when the program is run from another path (such as when you associate a filetype with an application and then double click a file of that type in windows).
+
 ## Listing Files
+
+You can list all of the files and folders that is in a specific directory using `osToolsListFiles()`. Keep in mind that this function returns a list where every even index is a string containing a filename (not the fullpath, just the name) and odd indices is an integer of the size of the previous file in bytes (so index 0 is a name and index 1 is the size of index 0).
+
+You can also list all the folders in a directory using `osToolsListFolders()`. This returns a list of just names, there are no sizes.
+
+And lastly, you can list all files and folders using `osToolsListFilesAndFolders()`. In this case, files will have a size and folders will have a size of -1.
 
 ## Creating and Deleting Files and Folders
 
