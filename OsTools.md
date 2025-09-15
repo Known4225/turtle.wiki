@@ -41,7 +41,7 @@ list_append(extensions, (unitype) "md", 's');
 osToolsFileDialogSave(OSTOOLS_FILE_DIALOG_FILE, "", extensions);
 ```
 
-The return value of the function is `0` for a successful selection and `-1` if the file dialog was closed or cancelled by the user. The output of the user's selection is available as `osToolsFileDialog.selectedFilenames -> data[0].s`.
+The return value of the function is `0` for a successful selection and `-1` if the file dialog was closed or cancelled by the user. The full filepath of the user's selection is available as `osToolsFileDialog.selectedFilenames -> data[0].s`.
 
 ```C
 if (osToolsFileDialogSave(OSTOOLS_FILE_DIALOG_FILE, "", NULL) != -1) {
@@ -65,7 +65,14 @@ osToolsFileDialogAddGlobalExtension("json"); // add json to extension restrictio
 osToolsFileDialogOpen(OSTOOLS_FILE_DIALOG_MULTIPLE_SELECT, OSTOOLS_FILE_DIALOG_FILE, "", NULL)
 ```
 
+The return value of the function is `0` for a successful selection and `-1` if the file dialog was closed or cancelled by the user. The full filepath of the user's selection is available as `osToolsFileDialog.selectedFilenames -> data[0].s`, and if multiple files are allowed and selected, they are in subsequent indices of the `osToolsFileDialog.selectedFilenames` list.
 
+```C
+if (osToolsFileDialogOpen(OSTOOLS_FILE_DIALOG_MULTIPLE_SELECT, OSTOOLS_FILE_DIALOG_FILE, "", NULL) != -1) {
+    printf("Loaded data from: ");
+    list_print(osToolsFileDialog.selectedFilenames);
+}
+```
 
 # Clipboard
 
