@@ -25,7 +25,41 @@ See the [turtle article](https://github.com/Known4225/turtle/wiki/Turtle#creatin
 
 # File Dialog
 
-The original function of the osTools module was to summon OS specific file dialog prompts that allow a user to select a file or folder and communicate the filepath to the program. To
+The original function of the osTools module was to summon OS specific file dialog prompts that allow a user to select a file or folder and communicate the filepath to the program. To invoke a file dialog, use `osToolsFileDialogSave()` or `osToolsFileDialogOpen()`.
+
+## Save
+
+`osToolsFileDialogSave()` takes in three arguments. `OSTOOLS_FILE_DIALOG_FILE` or `OSTOOLS_FILE_DIALOG_FOLDER`, a `prename` string which autofills a default filename, and a list of extensions, which can be `NULL`.
+
+```C
+osToolsFileDialogSave(OSTOOLS_FILE_DIALOG_FILE, "", NULL);
+list_t *extensions = list_init();
+list_append(extensions, (unitype) "txt", 's');
+list_append(extensions, (unitype) "csv", 's');
+list_append(extensions, (unitype) "json", 's');
+list_append(extensions, (unitype) "md", 's');
+osToolsFileDialogSave(OSTOOLS_FILE_DIALOG_FILE, "", extensions);
+```
+
+The return value of the function is 0 for a successful selection and 1 if the file dialog was closed or cancelled by the user. The output of the user's selection is available as `osToolsFileDialog.selectedFilenames -> data[0].s`.
+
+If the extensions argument is `NULL`, then a global extension list will be used which can be populated by using `osToolsFileDialogAddGlobalExtension()`:
+
+```C
+osToolsFileDialogAddGlobalExtension("txt"); // add txt to extension restrictions
+osToolsFileDialogAddGlobalExtension("csv"); // add csv to extension restrictions
+osToolsFileDialogAddGlobalExtension("json"); // add json to extension restrictions
+```
+
+## Open
+
+`osToolsFileDialogOpen()` takes the same arguments as `osToolsFileDialogSave()` with one added to the front, which is either `OSTOOLS_FILE_DIALOG_SINGLE_SELECT` or `OSTOOLS_FILE_DIALOG_MULTIPLE_SELECT`, which can allow the user to select multiple files to open at once.
+
+```C
+osToolsFileDialogOpen(OSTOOLS_FILE_DIALOG_MULTIPLE_SELECT, OSTOOLS_FILE_DIALOG_FILE, "", NULL)
+```
+
+
 
 # Clipboard
 
