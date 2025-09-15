@@ -41,7 +41,13 @@ list_append(extensions, (unitype) "md", 's');
 osToolsFileDialogSave(OSTOOLS_FILE_DIALOG_FILE, "", extensions);
 ```
 
-The return value of the function is 0 for a successful selection and 1 if the file dialog was closed or cancelled by the user. The output of the user's selection is available as `osToolsFileDialog.selectedFilenames -> data[0].s`.
+The return value of the function is `0` for a successful selection and `-1` if the file dialog was closed or cancelled by the user. The output of the user's selection is available as `osToolsFileDialog.selectedFilenames -> data[0].s`.
+
+```C
+if (osToolsFileDialogSave(OSTOOLS_FILE_DIALOG_FILE, "", NULL) != -1) {
+    printf("Saved to: %s\n", osToolsFileDialog.selectedFilenames -> data[0].s);
+}
+```
 
 If the extensions argument is `NULL`, then a global extension list will be used which can be populated by using `osToolsFileDialogAddGlobalExtension()`:
 
