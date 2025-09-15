@@ -70,15 +70,15 @@ list_append(newList, (unitype) 0, LIST_TYPE_INT32); // adds 0 to the list as an 
 
 To get items out of a list, use
 ```C
-int32_t item = newList->data[0].i; // get the 0th item of the list as an integer
+int32_t item = newList -> data[0].i; // get the 0th item of the list as an integer
 ```
 For these, you'll need to use the names of the unitype elements, or you can simply cast your outputs to the desired type:
 ```C
-int32_t item = (int32_t) newList->data[0]; // get the 0th item of the list as an integer
+int32_t item = (int32_t) newList -> data[0]; // get the 0th item of the list as an integer
 ```
 To get the length of a list, use
 ```C
-uint32_t listLength = newList->length;
+uint32_t listLength = newList -> length;
 ```
 Keep in mind that the length is a `uint32_t`, meaning the list has a maximum of `4294967295` items<sup>[[3]](#Appendix)</sup>.
 
@@ -176,7 +176,7 @@ list_print_type(newList);
 [2]: Since the list is an array of unitypes, which are 8 bytes on most platforms, the total memory size of a list is roughly its `length * 9`\
 [3]: Be careful when doing arithmetic using the list length. For example this code:
 ```C
-for (int32_t i = 0; i < list->length - 1; i++) {
+for (int32_t i = 0; i < list -> length - 1; i++) {
     ...
 }
 ```
