@@ -133,6 +133,21 @@ void parseRibbonOutput() {
 
 Use this code as a template to run arbitrary segments of code when the user clicks on different ribbon options.
 
+## Alternate initialisation
+
+If the configuration file is not found, the program will use a default ribbon configuration which is identical to the `ribbonConfig.txt` example.
+
+For more portable executables that don't rely on extra configuration files, the ribbon can also be initialised with a list from within the program
+```C
+list_t *ribbonConfig = list_init();
+list_append(ribbonConfig, (unitype) "File, New, Save, Save As..., Open", 's');
+list_append(ribbonConfig, (unitype) "Edit, Undo, Redo, Cut, Copy, Paste", 's');
+list_append(ribbonConfig, (unitype) "View, Change Theme, GLFW", 's');
+ribbonInitList(ribbonConfig);
+```
+
+The list must contain only strings, each item in the list substitutes a line in a configuration file.
+
 # Popup
 
 <img width="403" height="120" alt="image" src="https://github.com/user-attachments/assets/37a6902b-5ad8-40ff-8db2-25eedba0abd6" />
@@ -176,6 +191,21 @@ void parsePopupOutput(GLFWwindow *window) {
 ```
 
 One more thing to note: when creating your main loop, using `while (turtle.close)` will break out of the loop when the [X] is clicked. If you want the popup to intercept this break, use `while (turtle.popupClose)` and then bind one of your popup buttons to toggle `turtle.popupClose` to 1, like in the example above.
+
+## Alternate initialisation
+
+If the configuration file is not found, the program will use a default popup configuration which is identical to the `popupConfig.txt` example.
+
+For more portable executables that don't rely on extra configuration files, the popup can also be initialised with a list from within the program
+```C
+list_t *popupConfig = list_init();
+list_append(popupConfig, (unitype) "Are you sure you want to close?", 's');
+list_append(popupConfig, (unitype) "Cancel", 's');
+list_append(popupConfig, (unitype) "Close", 's');
+popupInitList(popupConfig);
+```
+
+The list must contain only strings, each item in the list substitutes a line in a configuration file.
 
 # Button
 
