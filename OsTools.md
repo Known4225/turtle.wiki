@@ -1,7 +1,7 @@
 The [osTools](https://github.com/Known4225/turtle/blob/development/include/osTools.h) module is orthogonal to the capabilities of the turtle graphics engine. That means that you don't have to initialise turtle for this module to work although it does require a GLFW window for clipboard and cursor functions.
 
 # Functions
-- File Dialog
+- [File Dialog](#file-dialog)
 - Clipboard
 - Cursor
 - File Utilities
