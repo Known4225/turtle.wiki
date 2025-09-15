@@ -136,7 +136,7 @@ Files can be unmapped by passing the original mapped pointer to `osToolsUnmapFil
 
 ```C
 uint32_t robertoSize;
-uint8_t roberto = osToolsMapFile("config/roberto.tgl", &robertoSize);
+uint8_t *roberto = osToolsMapFile("config/roberto.tgl", &robertoSize);
 if (roberto != NULL) {
     for (uint32_t i = 0; i < robertoSize; i++) {
         printf("%X ", roberto[i]);
