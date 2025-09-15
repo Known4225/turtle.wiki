@@ -17,7 +17,7 @@ See the [turtle article](https://github.com/Known4225/turtle/wiki/Turtle#creatin
 - [File Utilities](#file-utilities)
   - [Executable Filepath](#executable-filepath)
   - [Listing Files](#listing-files)
-  - [Creating and Deleting Files and Folders](#creating-and-deleting-files-and-folders)
+  - [Creating and Deleting Folders](#creating-and-deleting-folders)
   - [Memory Mapped Files](#memory-mapped-files)
   - [CSV Parser](#csv-parser)
 - [Serial COM](#serial-com) (windows only)
@@ -122,9 +122,29 @@ You can also list all the folders in a directory using `osToolsListFolders()`. T
 
 And lastly, you can list all files and folders using `osToolsListFilesAndFolders()`. In this case, files will have a size and folders will have a size of -1.
 
-## Creating and Deleting Files and Folders
+These lists can be free'd with `list_free()`
+
+## Creating and Deleting Folders
+
+You can use `osToolsCreateFolder()` and `osToolsDeleteFolder()` to create and delete folders.
 
 ## Memory Mapped Files
+
+You can convert the raw bytes of a file to a C array in memory by memory mapping a file. This is done with `osToolsMapFile()` where you pass in a filename and a pointer to a `uint32_t` which will write the size of the file in bytes to the memory pointed to by the pointer. This function will return a heap allocated uint8_t array to memory containing the bytes of the file and will return NULL if the operation failed.
+
+Files can be unmapped by passing the original mapped pointer to `osToolsUnmapFile()`. This function will return `0` on success and `-1` on failure. Note that any changes to the memory will be saved to the disk when this function is called.
+
+```C
+uint32_t robertoSize;
+uint8_t roberto = osToolsMapFile("config/roberto.tgl", &robertoSize);
+if (roberto != NULL) {
+    for (uint32_t i = 0; i < robertoSize; i++) {
+        printf("%X ", roberto[i]);
+    }
+    puts("");
+    osToolsUnmapFile(roberto);
+}
+```
 
 ## CSV Parser
 
