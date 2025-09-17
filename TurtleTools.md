@@ -218,7 +218,7 @@ The turtleTools button comes in four forms:
 The button is always center-aligned, and there is currently no way to change this.
 
 Creating a button requires the following parameters:
-- A label (string)
+- A label (string) (can be NULL for no label)
 - A variable of type `int8_t`, which is used as the output of the button
 - X coordinate (center)
 - Y coordinate (center)
@@ -331,7 +331,7 @@ The turtleTools switch comes in four forms:
 Default switch is center-aligned. The other forms are left-aligned. There is not currently a way to change this.
 
 Creating a switch requires the following parameters:
-- A label (string)
+- A label (string) (can be NULL for no label)
 - A variable of type `int8_t`, which is used as the output of the button
 - X coordinate
 - Y coordinate
@@ -367,11 +367,11 @@ There is only one style for the dial.
 | <img width="82" height="108" alt="image" src="https://github.com/user-attachments/assets/eb83972e-ee03-4638-8ca5-60fd1e47efcc" /> |
 
 Creating a dial requires the following parameters:
-- A label (string)
+- A label (string) (can be NULL for no label)
 - A variable of type `double`, which is used as the output of the button
 - A scaling scheme, either `TT_DIAL_LINEAR`, `TT_DIAL_LOG`, or `TT_DIAL_EXP`
-- X coordinate
-- Y coordinate
+- X coordinate (center)
+- Y coordinate (center)
 - Size (in coordinates)
 - Lower bound (minimum value of the variable)
 - Upper bound (maximum value of the variable)
