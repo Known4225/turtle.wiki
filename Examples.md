@@ -230,6 +230,94 @@ int main(int argc, char *argv[]) {
 }
 ```
 
+## Dialog Box
+
+```C
+#define TURTLE_IMPLEMENTATION // exclude this line if compiling with -lturtle
+#include "turtle.h"
+#include <time.h>
+
+int main(int argc, char *argv[]) {
+    /* Initialise glfw */
+    if (!glfwInit()) {
+        return -1;
+    }
+    glfwWindowHint(GLFW_SAMPLES, 4); // MSAA (Anti-Aliasing) with 4 samples (must be done before window is created)
+
+    /* Create a windowed mode window and its OpenGL context */
+    const GLFWvidmode *monitorSize = glfwGetVideoMode(glfwGetPrimaryMonitor());
+    int32_t windowHeight = monitorSize -> height;
+    GLFWwindow *window = glfwCreateWindow(windowHeight * 16 / 9, windowHeight, "turtle demo", NULL, NULL);
+    if (!window) {
+        glfwTerminate();
+        return -1;
+    }
+    glfwMakeContextCurrent(window);
+    glfwSetWindowSizeLimits(window, windowHeight * 16 / 9 * 0.4, windowHeight * 0.4, windowHeight * 16 / 9, windowHeight);
+
+    /* initialise turtle */
+    turtleInit(window, -320, -180, 320, 180);
+    glfwSetWindowSize(window, windowHeight * 16 / 9 * 0.85, monitorSize -> height * 0.85); // doing it this way ensures the window spawns in the top left of the monitor and fixes resizing limits
+    /* initialise turtleText */
+    turtleTextInit("config/roberto.tgl");
+
+    uint32_t tps = 60; // ticks per second (locked to fps in this case)
+    uint64_t tick = 0; // count number of ticks since application started
+    clock_t start, end;
+
+    char dialog[][128] = {
+        "Hey it's nice to meet you",
+        "This world is imperfect.",
+        "What",
+        "If only I could wipe away the impurities,",
+        "Is anybody else listening to this",
+        "and make it as beautiful as me!",
+        "14 hours of gameplay later",
+        "Lysanderoth! You were behind all this?",
+        "Yes it was I. My machinations lay undetected for years for I am a master of deception",
+    };
+    int32_t dialogLength = sizeof(dialog) / 128;
+    int32_t dialogIndex = 0;
+    int32_t mouseFlag = 0;
+
+    while (turtle.close == 0) {
+        start = clock();
+        turtleClear(); // clear the screen
+        turtlePenColor(60, 60, 60);
+        turtleRectangle(-320, -110, 320, -180);
+        if (dialogIndex == 0 || dialogIndex == 2 || dialogIndex == 4) {
+            turtlePenColor(140, 140, 255);
+        } else if (dialogIndex == 6) {
+            turtlePenColor(160, 160, 160);
+        } else if (dialogIndex == 7) {
+            turtlePenColor(255, 40, 140);
+        } else {
+            turtlePenColor(255, 80, 80);
+        }
+        turtleTextWriteString(dialog[dialogIndex], -305, -130, 12, 0);
+        if (turtleMouseDown()) {
+            if (mouseFlag == 0) {
+                dialogIndex++;
+                mouseFlag = 1;
+                if (dialogIndex >= dialogLength) {
+                    dialogIndex = 0;
+                }
+            }
+        } else {
+            mouseFlag = 0;
+        }
+        turtleUpdate(); // update the screen
+        end = clock();
+        while ((double) (end - start) / CLOCKS_PER_SEC < (1.0 / tps)) {
+            end = clock();
+        }
+        tick++;
+    }
+    turtleFree();
+    glfwTerminate();
+}
+```
+
 # TurtleTools Examples
 
 # OsTools Examples
