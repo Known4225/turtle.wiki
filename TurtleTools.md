@@ -219,7 +219,7 @@ The button is always center-aligned, and there is currently no way to change thi
 
 Creating a button requires the following parameters:
 - A label (string) (can be NULL for no label)
-- A variable of type `int8_t`, which is used as the output of the button
+- A pointer to a variable of type `int8_t`, which is used as the output of the button
 - X coordinate (center)
 - Y coordinate (center)
 - Size (in coordinates)
@@ -332,7 +332,7 @@ Default switch is center-aligned. The other forms are left-aligned. There is not
 
 Creating a switch requires the following parameters:
 - A label (string) (can be NULL for no label)
-- A variable of type `int8_t`, which is used as the output of the switch
+- A pointer to a variable of type `int8_t`, which is used as the output of the switch
 - X coordinate
 - Y coordinate
 - Size (in coordinates)
@@ -368,7 +368,7 @@ There is only one style for the dial.
 
 Creating a dial requires the following parameters:
 - A label (string) (can be NULL for no label)
-- A variable of type `double`, which is used as the output of the dial
+- A pointer to a variable of type `double`, which is used as the output of the dial
 - A scaling scheme, either `TT_DIAL_LINEAR`, `TT_DIAL_LOG`, or `TT_DIAL_EXP`
 - X coordinate (center)
 - Y coordinate (center)
@@ -405,7 +405,7 @@ The slider comes in two main forms: horizontal and vertical
 
 Creating a slider requires the following parameters:
 - A label (string) (can be NULL for no label)
-- A variable of type `double`, which is used as the output of the slider
+- A pointer to a variable of type `double`, which is used as the output of the slider
 - A slider type of either `TT_SLIDER_HORIZONTAL` or `TT_SLIDER_VERTICAL`
 - An alignment of either `TT_SLIDER_ALIGN_LEFT`, `TT_SLIDER_ALIGN_CENTER`, or `TT_SLIDER_ALIGN_RIGHT`
 - X coordinate
@@ -433,7 +433,7 @@ The scrollbar can be though of as a special type of slider where the slider dot 
 | <img width="798.5" height="18.5" alt="image" src="https://github.com/user-attachments/assets/c3fe5da4-f446-406b-9e1e-ccee7cae4d13" /> | <img width="17.5" height="471" alt="image" src="https://github.com/user-attachments/assets/04a3305c-52f3-4f39-8d5a-f0c6767c9b6d" /> |
 
 Creating a scrollbar requires the following parameters:
-- A variable of type `double`, which is used as the output of the scrollbar
+- A pointer to a variable of type `double`, which is used as the output of the scrollbar
 - X coordinate
 - Y coordinate
 - Size (in coordinates)
@@ -448,7 +448,38 @@ There's probably some formula to determine the `Bar Percentage` for typical scro
 
 By default the scrollbar doesn't do anything except change the value of the output variable. You are responsible for turning that value into a scrolling mechanic. The scrollbar also does not by default interact with the scroll wheel. See the [turtle.c example](https://github.com/Known4225/turtle/blob/main/turtle.c) for code on how to make a working scrolling mechanic with scrollbar and scroll wheel integration.
 
+# Dropdown
+
+The dropdown has only one style
+
+| Default |
+| ------- |
+| <img width="176" height="300" alt="image" src="https://github.com/user-attachments/assets/1a2985b3-a097-40a1-a714-382c7bf15aea" /> |
+
+Creating a dropdown requires the following parameters:
+- A label (string) (can be NULL for no label)
+- A list of options (a [list](https://github.com/Known4225/turtle/wiki/List) of all strings)
+- A pointer to a variable of type `int32_t`, which is used as the output of the scrollbar
+- An alignment of either `TT_DROPDOWN_ALIGN_LEFT`, `TT_DROPDOWN_ALIGN_CENTER`, or `TT_DROPDOWN_ALIGN_RIGHT`
+- X coordinate
+- Y coordinate
+- Size (in coordinates)
+```C
+list_t *sources = list_init();
+int32_t sourceIndex = 0;
+list_append(sources, (unitype) "None", 's');
+list_append(sources, (unitype) "SP932", 's');
+list_append(sources, (unitype) "SP932U", 's');
+list_append(sources, (unitype) "SP928", 's');
+list_append(sources, (unitype) "SP1203", 's');
+list_append(sources, (unitype) "SP-1550M", 's');
+dropdownInit("Source", sources, &sourceIndex, TT_DROPDOWN_ALIGN_LEFT, 0, 0, 10);
+```
+
+The dropdown
+
 # TODO
+- occlusion
 - rename button shape field to style for consistency
 - give button and switch alignment fields
 - give slider exponential scaling feature
