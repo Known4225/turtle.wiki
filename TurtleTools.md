@@ -215,11 +215,13 @@ The turtleTools button comes in four forms:
 | ------- | ----------------- | ------ | ---- |
 | <img width="96" height="43" alt="image" src="https://github.com/user-attachments/assets/a6735477-47f6-4a55-b395-feb84316760e" /> | <img width="249" height="47" alt="image" src="https://github.com/user-attachments/assets/16f47780-7942-4171-b946-d508083ff7c4" /> | <img width="178" height="180" alt="image" src="https://github.com/user-attachments/assets/d1a97505-9bd3-43ff-851f-b69198a6ffd7" /> | <img width="154.5" height="31" alt="image" src="https://github.com/user-attachments/assets/949c88c3-546c-4116-af0e-13a660de99bd" /> |
 
+The button is always center-aligned, and there is currently no way to change this.
+
 Creating a button requires the following parameters:
 - A label (string)
 - A variable of type `int8_t`, which is used as the output of the button
-- X coordinate
-- Y coordinate
+- X coordinate (center)
+- Y coordinate (center)
 - Size (in coordinates)
 ```C
 int8_t buttonVar = 0;
@@ -325,6 +327,8 @@ The turtleTools switch comes in four forms:
 | Default | Sideswipe | Checkbox | Xbox |
 | ------- | --------- | -------- | ---- |
 | <img width="117" height="87" alt="image" src="https://github.com/user-attachments/assets/41843fe1-c4cc-44e0-9772-d42e665f89fe" /> | <img width="281" height="52" alt="image" src="https://github.com/user-attachments/assets/15f337d7-fbd7-4a21-b01f-fe93617c17ea" /> | <img width="202" height="41" alt="image" src="https://github.com/user-attachments/assets/efe72f7b-4fc3-4570-956f-c03a5b4764dd" /> | <img width="130" height="40" alt="image" src="https://github.com/user-attachments/assets/18e12b8b-0b26-43ff-a468-04ac6750f478" /> |
+
+Default switch is center-aligned. The other forms are left-aligned. There is not currently a way to change this.
 
 Creating a switch requires the following parameters:
 - A label (string)
