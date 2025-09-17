@@ -318,8 +318,8 @@ button -> color.colorOverride = 1; // enable color override
 
 The turtleTools switch comes in four forms:
 
-| Default | Sideswipe |Checkbox | Xbox |
-| ------- | --------- | ------- | ---- |
+| Default | Sideswipe | Checkbox | Xbox |
+| ------- | --------- | -------- | ---- |
 | <img width="117" height="87" alt="image" src="https://github.com/user-attachments/assets/41843fe1-c4cc-44e0-9772-d42e665f89fe" /> | <img width="281" height="52" alt="image" src="https://github.com/user-attachments/assets/15f337d7-fbd7-4a21-b01f-fe93617c17ea" /> | <img width="202" height="41" alt="image" src="https://github.com/user-attachments/assets/efe72f7b-4fc3-4570-956f-c03a5b4764dd" /> | <img width="130" height="40" alt="image" src="https://github.com/user-attachments/assets/18e12b8b-0b26-43ff-a468-04ac6750f478" /> |
 
 Creating a button requires the following parameters:
@@ -329,6 +329,17 @@ Creating a button requires the following parameters:
 - Y coordinate
 - Size (in coordinates)
 ```C
-int8_t buttonVar = 0;
-tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+int8_t switchVar = 0;
+tt_switch_t *switch = switchInit("Switch", &switchVar, 0, 30, 10);
+```
+
+This will create a switch of the default style. To change the style to sideswipe, checkbox, or xbox, edit the switch's `style` field.
+```C
+int8_t sideswipe = 0, checkbox = 1, xbox = 1;
+tt_switch_t *switch_sideswipe = switchInit("Side Swipe", &sideswipe, 5, 15, 10);
+tt_switch_t *switch_checkbox = switchInit("Checkbox", &checkbox, 0, 0, 10);
+tt_switch_t *switch_xbox = switchInit("Xbox", &xbox, 0, -15, 10);
+switch_sideswipe -> style = TT_SWITCH_STYLE_SIDESWIPE_LEFT;
+switch_checkbox -> style = TT_SWITCH_STYLE_CHECKBOX;
+switch_xbox -> style = TT_SWITCH_STYLE_XBOX;
 ```
