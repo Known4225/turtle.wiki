@@ -395,7 +395,13 @@ Despite the dial's minimum and maximum values being of the `double` type, the di
 turtleTextWriteStringf(dial -> x + dial -> size + 3, dial -> y, dial -> size / 2.5, 0, "%.2lf", *(dialp -> variable) / 1000);
 ```
 
+# Slider
 
+The slider comes in two main forms: horizontal and vertical
+
+| Horizontal | Vertical |
+| ---------- | -------- |
+| <img width="182" height="103" alt="image" src="https://github.com/user-attachments/assets/8f4d500b-cde3-423b-a48a-a3dca87aa3bc" /> | <img width="133" height="247" alt="image" src="https://github.com/user-attachments/assets/466fcc6a-a7e9-40b8-a74d-e3bbf125449b" /> |
 
 # TODO
 - rename button shape field to style for consistency
