@@ -351,3 +351,9 @@ switch_sideswipe -> style = TT_SWITCH_STYLE_SIDESWIPE_LEFT;
 switch_checkbox -> style = TT_SWITCH_STYLE_CHECKBOX;
 switch_xbox -> style = TT_SWITCH_STYLE_XBOX;
 ```
+
+The value of the int8 pointed to by the variable determines whether the switch appears flipped on initialisation. A value of `0` will cause the switch to be initialised with the switch to the left, and a non-zero value will cause the switch to be initialised with the switch to the right.
+
+When the switch is clicked, the variable toggles between `0` and `1`, which correspond to left and right states of the switch. The variable can be read to determine the state of the switch. Additionally, the variable can be set to change the state of the switch.
+
+Additionally, setting the value of the variable to `0` in the program by any means will toggle the switch to the left, and setting the value to a non-zero number will toggle the switch to the right.
