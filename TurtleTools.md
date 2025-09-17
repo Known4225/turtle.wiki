@@ -430,7 +430,7 @@ The scrollbar can be though of as a special type of slider where the slider dot 
 
 | Horizontal | Vertical |
 | ---------- | -------- |
-| <img width="1597" height="38" alt="image" src="https://github.com/user-attachments/assets/c3fe5da4-f446-406b-9e1e-ccee7cae4d13" /> | <img width="35" height="942" alt="image" src="https://github.com/user-attachments/assets/04a3305c-52f3-4f39-8d5a-f0c6767c9b6d" /> |
+| <img width="1198" height="29" alt="image" src="https://github.com/user-attachments/assets/c3fe5da4-f446-406b-9e1e-ccee7cae4d13" /> | <img width="26" height="706" alt="image" src="https://github.com/user-attachments/assets/04a3305c-52f3-4f39-8d5a-f0c6767c9b6d" /> |
 
 Creating a scrollbar requires the following parameters:
 - A variable of type `double`, which is used as the output of the scrollbar
