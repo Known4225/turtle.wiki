@@ -459,7 +459,7 @@ The dropdown has only one style
 Creating a dropdown requires the following parameters:
 - A label (string) (can be NULL for no label)
 - A list of options (a [list](https://github.com/Known4225/turtle/wiki/List) of all strings)
-- A pointer to a variable of type `int32_t`, which is used as the output of the scrollbar
+- A pointer to a variable of type `int32_t`, which is used as the output of the dropdown
 - An alignment of either `TT_DROPDOWN_ALIGN_LEFT`, `TT_DROPDOWN_ALIGN_CENTER`, or `TT_DROPDOWN_ALIGN_RIGHT`
 - X coordinate
 - Y coordinate
@@ -476,7 +476,30 @@ list_append(sources, (unitype) "SP-1550M", 's');
 dropdownInit("Source", sources, &sourceIndex, TT_DROPDOWN_ALIGN_LEFT, 0, 0, 10);
 ```
 
-The dropdown
+The dropdown allows the user to pick between the strings in the list parameter. The output of the user's selection is an index of the list in the variable parameter. The variable parameter can also be changed by the code to change which item of the dropdown is displayed.
+
+# Textbox
+
+The textbox comes in one style
+
+| Default |
+| ------- |
+| <img width="290" height="62" alt="image" src="https://github.com/user-attachments/assets/8191364e-b7bf-4ba8-b2da-5ce021879b70" /> |
+
+Creating a dropdown requires the following parameters:
+- A label (string) (can be NULL for no label)
+- A maximum number of characters allowed in the textbox
+- X coordinate
+- Y coordinate
+- Size (in coordinates)
+- Length (in coordinates)
+```C
+tt_textbox_t *textbox = textboxInit("Textbox", 128, -50, -110, 10, 100);
+```
+
+To access the text from the textbox, read from the character array `textbox -> text`.
+
+The textbox does not yet support highlighting, copy pasting, or cursor changing. I plan to add highlighting but the others are not planned as they would require [osTools](https://github.com/Known4225/turtle/wiki/OsTools) integration with turtleTools and I would like to keep those modules separate.
 
 # TODO
 - occlusion
