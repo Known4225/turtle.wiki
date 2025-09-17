@@ -209,11 +209,15 @@ The list must contain only strings, each item in the list substitutes a line in 
 
 # Button
 
-The turtleTools button is a basic button module.
+The turtleTools button comes in four forms:
+
+| Default | Rounded Rectangle | Circle | Text |
+| ------- | ----------------- | ------ | ---- |
+| <img width="117" height="87" alt="image" src="https://github.com/user-attachments/assets/41843fe1-c4cc-44e0-9772-d42e665f89fe" /> | <img width="281" height="52" alt="image" src="https://github.com/user-attachments/assets/15f337d7-fbd7-4a21-b01f-fe93617c17ea" /> | <img width="202" height="41" alt="image" src="https://github.com/user-attachments/assets/efe72f7b-4fc3-4570-956f-c03a5b4764dd" /> | <img width="130" height="40" alt="image" src="https://github.com/user-attachments/assets/18e12b8b-0b26-43ff-a468-04ac6750f478" /> |
 
 Creating a button requires the following parameters:
 - A label (string)
-- A variable, which is used as the output of the button
+- A variable of type `int8_t`, which is used as the output of the button
 - X coordinate
 - Y coordinate
 - Size (in coordinates)
@@ -322,9 +326,9 @@ The turtleTools switch comes in four forms:
 | ------- | --------- | -------- | ---- |
 | <img width="117" height="87" alt="image" src="https://github.com/user-attachments/assets/41843fe1-c4cc-44e0-9772-d42e665f89fe" /> | <img width="281" height="52" alt="image" src="https://github.com/user-attachments/assets/15f337d7-fbd7-4a21-b01f-fe93617c17ea" /> | <img width="202" height="41" alt="image" src="https://github.com/user-attachments/assets/efe72f7b-4fc3-4570-956f-c03a5b4764dd" /> | <img width="130" height="40" alt="image" src="https://github.com/user-attachments/assets/18e12b8b-0b26-43ff-a468-04ac6750f478" /> |
 
-Creating a button requires the following parameters:
+Creating a switch requires the following parameters:
 - A label (string)
-- A variable, which is used as the output of the button
+- A variable of type `int8_t`, which is used as the output of the button
 - X coordinate
 - Y coordinate
 - Size (in coordinates)
