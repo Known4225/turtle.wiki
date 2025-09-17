@@ -1,6 +1,6 @@
 [TurtleText](https://github.com/Known4225/turtle/blob/development/include/turtleText.h) is an extension to turtle that adds a simple way to write text to the screen. It turns out that text rendering in graphics can get [quite complicated](https://learnopengl.com/In-Practice/Text-Rendering) but keep in mind that turtleText comes with many limitations including:
 - Simplified font format incompatible with standard font file formats
-- Only 430 characters currently supported across the latin, cyrillic, and greek alphabets as well as numbers and some symbols
+- Only 430 characters currently supported across the latin, cyrillic, and greek alphabets as well as numbers and some symbols (not a hard limit, but a limit of how many characters that I have personally created)
 - No support for variable stroke-width within a character, this makes creating a font like Times New Roman impossible
 - Font builder tool still in development ([legacy tool](https://turbowarp.org/765971484/fullscreen?hqpen) is built in scratch)
 - The C language isn't super good at handling unicode in general
