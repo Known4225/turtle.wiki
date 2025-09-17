@@ -3,7 +3,7 @@
 - Only 430 characters currently supported across the latin, cyrillic, and greek alphabets as well as numbers and some symbols (not a hard limit, but a limit of how many characters that I have personally created)
 - No support for variable stroke-width within a character, this makes creating a font like Times New Roman impossible
 - Font builder tool still in development ([legacy tool](https://turbowarp.org/765971484/fullscreen?hqpen) is built in scratch)
-- The C language isn't super good at handling unicode in general
+- The C language isn't super good at [handling unicode](https://www.cprogramming.com/tutorial/unicode.html) in general
 
 That said, for simple applications and tools, this library has proved sufficient.
 
