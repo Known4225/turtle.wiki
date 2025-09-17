@@ -366,6 +366,27 @@ There is only one style for the dial.
 | ------- |
 | <img width="82" height="108" alt="image" src="https://github.com/user-attachments/assets/eb83972e-ee03-4638-8ca5-60fd1e47efcc" /> |
 
+Creating a dial requires the following parameters:
+- A label (string)
+- A variable of type `double`, which is used as the output of the button
+- A scaling scheme, either `TT_DIAL_LINEAR`, `TT_DIAL_LOG`, or `TT_DIAL_EXP`
+- X coordinate
+- Y coordinate
+- Size (in coordinates)
+- Lower bound
+- Upper bound
+- Render Factor (scales the output variable for the display of the value of the dial)
+```C
+double dialVar = 0.0;
+dialInit("Dial", &dialVar, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, 1);
+```
+
+The dial reflects the value of the variable parameter. If you change the value through code, the dial will update to reflect the new value. The value of the variable is also changed by the user interacting with the dial itself.
+
+The dial has a full 360 degree range, where the minimum and maximum positions are at the top of the dial. This cannot be changed currently.
+
+The scaling scheme of the dial determines the change in the variable to dial theta function. Linear scaling has a constant theta to value ratio, exponential scaling has a lower theta to value near zero and a higher one near the max, and logarithmic scaling has a higher theta to value near zero and a lower one near the max.
+
 # TODO
 - rename button shape field to style for consistency
 - give button and switch alignment fields
