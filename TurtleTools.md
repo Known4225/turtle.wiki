@@ -320,7 +320,7 @@ The turtleTools switch comes in four forms:
 
 | Default | Sideswipe |Checkbox | Xbox |
 | ------- | --------- | ------- | ---- |
-| <img width="117" height="90" alt="image" src="https://github.com/user-attachments/assets/9410b5a1-cac8-4b44-9ed5-19bc25dd6699" /> | <img width="281" height="52" alt="image" src="https://github.com/user-attachments/assets/15f337d7-fbd7-4a21-b01f-fe93617c17ea" /> | <img width="202" height="41" alt="image" src="https://github.com/user-attachments/assets/efe72f7b-4fc3-4570-956f-c03a5b4764dd" /> | <img width="130" height="40" alt="image" src="https://github.com/user-attachments/assets/18e12b8b-0b26-43ff-a468-04ac6750f478" /> |
+| <img width="117" height="87" alt="image" src="https://github.com/user-attachments/assets/41843fe1-c4cc-44e0-9772-d42e665f89fe" /> | <img width="281" height="52" alt="image" src="https://github.com/user-attachments/assets/15f337d7-fbd7-4a21-b01f-fe93617c17ea" /> | <img width="202" height="41" alt="image" src="https://github.com/user-attachments/assets/efe72f7b-4fc3-4570-956f-c03a5b4764dd" /> | <img width="130" height="40" alt="image" src="https://github.com/user-attachments/assets/18e12b8b-0b26-43ff-a468-04ac6750f478" /> |
 
 Creating a button requires the following parameters:
 - A label (string)
