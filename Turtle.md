@@ -261,45 +261,113 @@ Set the background color:
 void turtleBgColor(double r, double g, double b);
 ```
 
-Set the pen size:
+Set the pen size (coordinates):
+```C
+void turtlePenSize(double size);
+```
 
-Set the pen color:
+Set the pen color (0-255 scale):
+```C
+void turtlePenColor(double r, double g, double b);
+```
 
-Set the pen color with transparency:
+Set the pen color with transparency (0 is no transparency, 255 is fully transparent):
+```C
+void turtlePenColorAlpha(double r, double g, double b, double a);
+```
 
-Set the turtle position:
+Set the turtle position (coordinates):
+```C
+void turtleGoto(double x, double y);
+```
 
 Start drawing:
+```C
+void turtlePenDown();
+```
 
 Stop drawing:
+```C
+void turtlePenUp();
+```
 
 Set the pen shape ("circle", "square", "triangle", "none", or "connected"):
+```C
+void turtlePenShape(char *selection);
+```
 
-Get the mouse coordinates:
+Get the mouse coordinates (returns to `turtle.mouseX` and `turtle.mouseY`):
+```C
+void turtleGetMouseCoords();
+```
 
-Detect left mouse button:
+Detect left mouse button (returns `0` if not clicked, returns non-zero if clicked):
+```C
+int8_t turtleMouseDown();
+```
 
 Detect right mouse button:
+```C
+int8_t turtleMouseRight();
+```
 
 Detect middle mouse button:
+```C
+int8_t turtleMouseMiddle();
+```
 
-Detect scroll wheel:
+Detect scroll wheel (returns change since last call):
+```C
+double turtleMouseWheel();
+```
 
-Detect key:
+Detect key (using [GLFW key macros](https://www.glfw.org/docs/3.3/group__keys.html)):
+```C
+int8_t turtleKeyPressed(int32_t key);
+```
 
-Set world coordinates:
+Set world coordinates (not recommended to change coordinates while a program is running):
+```C
+void turtleSetWorldCoordinates(double leftX, double bottomY, double rightX, double topY);
+```
 
 Place circle:
-
-Place rectangle:
+```C
+void turtleCircle(double x, double y, double radius);
+```
 
 Place triangle:
+```C
+void turtleTriangle(double x1, double y1, double x2, double y2, double x3, double y3);
+```
 
-Set the circle precision:
+Place rectangle:
+```C
+void turtleRectangle(double x1, double y1, double x2, double y2);
+```
+
+Place quadrilateral:
+```C
+void turtleQuad(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4);
+```
+
+Set the circle precision (how many sides a circle with diameter in coordinates equal to the mathematical constant `e`, sides of a rendered circle scales with the logarithm of the diameter):
+```C
+void turtlePenPrez(double prez);
+```
 
 Update the screen:
+```C
+void turtleUpdate();
+```
 
 Keep window alive until closed:
+```C
+void turtleMainLoop();
+```
 
 Free all turtle data:
+```C
+void turtleFree();
+```
 
