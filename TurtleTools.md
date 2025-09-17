@@ -357,3 +357,18 @@ The value of the `int8_t` pointed to by the `variable` parameter determines whet
 When the switch is clicked, the variable toggles between `0` and `1`, which correspond to left and right states of the switch. The variable can be read to determine the state of the switch. Additionally, the variable can be set to change the state of the switch.
 
 Additionally, setting the value of the variable to `0` in the program by any means will toggle the switch to the left, and setting the value to a non-zero number will toggle the switch to the right.
+
+# Dial
+
+There is only one style for the dial.
+
+| Default |
+| ------- |
+| <img width="82" height="108" alt="image" src="https://github.com/user-attachments/assets/eb83972e-ee03-4638-8ca5-60fd1e47efcc" /> |
+
+# TODO
+- rename button shape field to style for consistency
+- give button and switch alignment fields
+- give slider exponential scaling feature
+- fix dial bug with dialY - mouseY being zero
+- make dial actually transparent
