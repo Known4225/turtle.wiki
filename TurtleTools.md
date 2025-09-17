@@ -332,7 +332,7 @@ Default switch is center-aligned. The other forms are left-aligned. There is not
 
 Creating a switch requires the following parameters:
 - A label (string) (can be NULL for no label)
-- A variable of type `int8_t`, which is used as the output of the button
+- A variable of type `int8_t`, which is used as the output of the switch
 - X coordinate
 - Y coordinate
 - Size (in coordinates)
@@ -368,7 +368,7 @@ There is only one style for the dial.
 
 Creating a dial requires the following parameters:
 - A label (string) (can be NULL for no label)
-- A variable of type `double`, which is used as the output of the button
+- A variable of type `double`, which is used as the output of the dial
 - A scaling scheme, either `TT_DIAL_LINEAR`, `TT_DIAL_LOG`, or `TT_DIAL_EXP`
 - X coordinate (center)
 - Y coordinate (center)
@@ -403,9 +403,55 @@ The slider comes in two main forms: horizontal and vertical
 | ---------- | -------- |
 | <img width="182" height="103" alt="image" src="https://github.com/user-attachments/assets/8f4d500b-cde3-423b-a48a-a3dca87aa3bc" /> | <img width="133" height="247" alt="image" src="https://github.com/user-attachments/assets/466fcc6a-a7e9-40b8-a74d-e3bbf125449b" /> |
 
+Creating a slider requires the following parameters:
+- A label (string) (can be NULL for no label)
+- A variable of type `double`, which is used as the output of the slider
+- A slider type of either `TT_SLIDER_HORIZONTAL` or `TT_SLIDER_VERTICAL`
+- An alignment of either `TT_SLIDER_ALIGN_LEFT`, `TT_SLIDER_ALIGN_CENTER`, or `TT_SLIDER_ALIGN_RIGHT`
+- X coordinate
+- Y coordinate
+- Size (in coordinates)
+- Length (in coordinates)
+- Lower bound (minimum value of the variable)
+- Upper bound (maximum value of the variable)
+- Render Factor (scales the output variable for the display of the value of the slider)
+```C
+double sliderVar = 0.0;
+sliderInit("Slider", &sliderVar, TT_SLIDER_HORIZONTAL, TT_SLIDER_ALIGN_CENTER, 0, 0, 10, 50, 0, 255, 1);
+```
+
+The slider works very similarly to the [dial](#dial). The value of the variable determines where along the length of the slider the dot resides. The slider also always rounds its variable to the nearest whole number and only displays whole numbers. Displaying of the numbers can be deactivated by setting the `Render Factor` parameter to `0`.
+
+The slider can also be right clicked to reset the value to the value given to it on initialisation.
+
+# Scrollbar
+
+The scrollbar can be though of as a special type of slider where the slider dot is replaced with a bar. The scrollbar variable also always ranges from `0` to `100`.
+
+| Horizontal | Vertical |
+| ---------- | -------- |
+| <img width="1597" height="38" alt="image" src="https://github.com/user-attachments/assets/c3fe5da4-f446-406b-9e1e-ccee7cae4d13" /> | <img width="35" height="942" alt="image" src="https://github.com/user-attachments/assets/04a3305c-52f3-4f39-8d5a-f0c6767c9b6d" /> |
+
+Creating a scrollbar requires the following parameters:
+- A variable of type `double`, which is used as the output of the scrollbar
+- X coordinate
+- Y coordinate
+- Size (in coordinates)
+- Length (in coordinates)
+- Bar Percentage (a value between 0 and 100 which determines the percentage of the total length taken by the scrollbar bar)
+```C
+double scrollbarVarY = 0.0;
+scrollbarInit(&scrollbarVarY, TT_SCROLLBAR_VERTICAL, 310, 0, 10, 320, 33);
+```
+
+There's probably some formula to determine the `Bar Percentage` for typical scrollbars, but I don't know what it is so it's just a user-set parameter.
+
+By default the scrollbar doesn't do anything except change the value of the output variable. You are responsible for turning that value into a scrolling mechanic. The scrollbar also does not by default interact with the scroll wheel. See the [turtle.c example](https://github.com/Known4225/turtle/blob/main/turtle.c) for code on how to make a working scrolling mechanic with scrollbar and scroll wheel integration.
+
 # TODO
 - rename button shape field to style for consistency
 - give button and switch alignment fields
 - give slider exponential scaling feature
 - fix dial bug with dialY - mouseY being zero
 - make dial actually transparent
+- exponential and log scale sliders
