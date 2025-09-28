@@ -59,15 +59,15 @@ Each row corresponds to a column in the ribbon, with name of the column being th
 In order to detect within the program when the user selects one of these options, there is an example function written in [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) called parseRibbonOutput:
 ```C
 void parseRibbonOutput() {
-    if (ribbonRender.output[0] == 0) {
+    if (tt_ribbon.output[0] == 0) {
         return;
     }
-    ribbonRender.output[0] = 0;
-    if (ribbonRender.output[1] == 0) { // File
-        if (ribbonRender.output[2] == 1) { // New
+    tt_ribbon.output[0] = 0;
+    if (tt_ribbon.output[1] == 0) { // File
+        if (tt_ribbon.output[2] == 1) { // New
             printf("New\n");
         }
-        if (ribbonRender.output[2] == 2) { // Save
+        if (tt_ribbon.output[2] == 2) { // Save
             if (strcmp(osToolsFileDialog.selectedFilename, "null") == 0) {
                 if (osToolsFileDialogPrompt(1, "") != -1) {
                     printf("Saved to: %s\n", osToolsFileDialog.selectedFilename);
@@ -76,39 +76,39 @@ void parseRibbonOutput() {
                 printf("Saved to: %s\n", osToolsFileDialog.selectedFilename);
             }
         }
-        if (ribbonRender.output[2] == 3) { // Save As...
+        if (tt_ribbon.output[2] == 3) { // Save As...
             if (osToolsFileDialogPrompt(1, "") != -1) {
                 printf("Saved to: %s\n", osToolsFileDialog.selectedFilename);
             }
         }
-        if (ribbonRender.output[2] == 4) { // Open
+        if (tt_ribbon.output[2] == 4) { // Open
             if (osToolsFileDialogPrompt(0, "") != -1) {
                 printf("Loaded data from: %s\n", osToolsFileDialog.selectedFilename);
             }
         }
     }
-    if (ribbonRender.output[1] == 1) { // Edit
-        if (ribbonRender.output[2] == 1) { // Undo
+    if (tt_ribbon.output[1] == 1) { // Edit
+        if (tt_ribbon.output[2] == 1) { // Undo
             printf("Undo\n");
         }
-        if (ribbonRender.output[2] == 2) { // Redo
+        if (tt_ribbon.output[2] == 2) { // Redo
             printf("Redo\n");
         }
-        if (ribbonRender.output[2] == 3) { // Cut
+        if (tt_ribbon.output[2] == 3) { // Cut
             osToolsClipboardSetText("test123");
             printf("Cut \"test123\" to clipboard!\n");
         }
-        if (ribbonRender.output[2] == 4) { // Copy
+        if (tt_ribbon.output[2] == 4) { // Copy
             osToolsClipboardSetText("test345");
             printf("Copied \"test345\" to clipboard!\n");
         }
-        if (ribbonRender.output[2] == 5) { // Paste
+        if (tt_ribbon.output[2] == 5) { // Paste
             osToolsClipboardGetText();
             printf("Pasted \"%s\" from clipboard!\n", osToolsClipboard.text);
         }
     }
-    if (ribbonRender.output[1] == 2) { // View
-        if (ribbonRender.output[2] == 1) { // Change theme
+    if (tt_ribbon.output[1] == 2) { // View
+        if (tt_ribbon.output[2] == 1) { // Change theme
             printf("Change theme\n");
             if (tt_theme == TT_THEME_DARK) {
                 turtleBgColor(36, 30, 32);
@@ -124,7 +124,7 @@ void parseRibbonOutput() {
                 turtleToolsSetTheme(TT_THEME_DARK);
             }
         } 
-        if (ribbonRender.output[2] == 2) { // GLFW
+        if (tt_ribbon.output[2] == 2) { // GLFW
             printf("GLFW settings\n");
         } 
     }
@@ -176,15 +176,15 @@ Close
 Like the ribbon, the popup has a parsing function to call arbitrary code when the options are selected. See [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) for the example.
 ```C
 void parsePopupOutput(GLFWwindow *window) {
-    if (popup.output[0] == 0) {
+    if (tt_popup.output[0] == 0) {
         return;
     }
-    popup.output[0] = 0; // untoggle
-    if (popup.output[1] == 0) { // cancel
+    tt_popup.output[0] = 0; // untoggle
+    if (tt_popup.output[1] == 0) { // cancel
         turtle.close = 0;
         glfwSetWindowShouldClose(window, 0);
     }
-    if (popup.output[1] == 1) { // close
+    if (tt_popup.output[1] == 1) { // close
         turtle.popupClose = 1;
     }
 }
