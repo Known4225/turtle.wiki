@@ -118,5 +118,25 @@ turtleTextWriteUnicodef(0, 0, 20, 50, u8"%dμs", microseconds);
 
 <img width="248" height="88" alt="image" src="https://github.com/user-attachments/assets/9ef14218-21cc-4e0a-b549-2e2b44d34fa5" />
 
+All of these versions also have a separate function that allows rotation:
+
+```C
+/* Write a string to the screen (with rotation) */
+void turtleTextWriteStringRotated(const char *str, double x, double y, double size, double align, double rotate);
+
+/* Write a formatted string to the screen (with rotation) */
+void turtleTextWriteStringfRotated(double x, double y, double size, double align, double rotate, const char *str, ...);
+
+/* Write a utf8-string to the screen (with rotation) */
+void turtleTextWriteUnicodeRotated(const unsigned char *str, double x, double y, double size, double align, double rotate);
+
+/* Write a formatted utf8-string to the screen (with rotation) */
+void turtleTextWriteUnicodefRotated(double x, double y, double size, double align, double rotate, const unsigned char *str, ...);
+```
+
+Note that this rotation is a bearing angle in degrees, with `0` being not rotated, `90` being rotated clockwise by 90 degrees, and etc.
+
+If you simply want all the features all the time, feel free to use the `turtleTextWriteUnicodefRotated()` function exclusively. The limited options provide minor performance benefits for applications that don't need rotation, unicode, or special formatting.
+
 # All Functions
 
