@@ -500,12 +500,3 @@ tt_textbox_t *textbox = textboxInit("Textbox", 128, -50, -110, 10, 100);
 To access the text from the textbox, read from the character array `textbox -> text`, which is a standard null-terminated C string.
 
 The textbox does not yet support highlighting, copy pasting, or cursor changing. I plan to add highlighting but the others are not planned as they would require [osTools](https://github.com/Known4225/turtle/wiki/OsTools) integration with turtleTools and I would like to keep those modules separate.
-
-# TODO
-- occlusion
-- rename button shape field to style for consistency
-- give button and switch alignment fields
-- give slider exponential scaling feature
-- fix dial bug with dialY - mouseY being zero
-- make dial actually transparent
-- exponential and log scale sliders
