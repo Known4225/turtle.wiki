@@ -526,7 +526,7 @@ Creating a dropdown requires the following parameters:
 - Size (in coordinates)
 ```C
 list_t *sources = list_init();
-int32_t sourceIndex = -1;
+int32_t sourceIndex = 0;
 list_append(sources, (unitype) "None", 's');
 list_append(sources, (unitype) "SP932", 's');
 list_append(sources, (unitype) "SP932U", 's');
