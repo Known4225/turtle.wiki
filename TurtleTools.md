@@ -6,6 +6,7 @@
 - [Dials](#dial)
 - [Sliders](#slider)
 - [Scrollbars](#scrollbar)
+- [Contexts](#context)
 - [Dropdowns](#dropdown)
 - [Textboxes](#textbox)
 
@@ -448,6 +449,56 @@ There's probably some formula to determine the `Bar Percentage` for typical scro
 
 By default the scrollbar doesn't do anything except change the value of the output variable. You are responsible for turning that value into a scrolling mechanic. The scrollbar also does not by default interact with the scroll wheel. See the [turtle.c example](https://github.com/Known4225/turtle/blob/main/turtle.c) for code on how to make a working scrolling mechanic with scrollbar and scroll wheel integration.
 
+# Context
+
+The context menu is a unique element. It works like a static standalone dropdown and it's typically used as a menu that pops up by right clicking a space or element.
+
+Creating a context requires the following parameters:
+- A list of options (a [list](https://github.com/Known4225/turtle/wiki/List) of all strings)
+- A pointer to a variable of type `int32_t`, which is used as the output of the context
+- X coordinate
+- Y coordinate
+- size (in coordinates)
+
+```C
+list_t *contextOptions = list_init();
+list_append(contextOptions, (unitype) "Button", 's');
+list_append(contextOptions, (unitype) "Switch", 's');
+list_append(contextOptions, (unitype) "Dial", 's');
+list_append(contextOptions, (unitype) "Slider", 's');
+list_append(contextOptions, (unitype) "Scrollbar", 's');
+list_append(contextOptions, (unitype) "Context", 's');
+list_append(contextOptions, (unitype) "Dropdown", 's');
+list_append(contextOptions, (unitype) "Textbox", 's');
+int32_t contextVar = -1;
+tt_context_t *context = contextInit(contextOptions, &contextVar, 0, 0, 10);
+context -> enabled = TT_ELEMENT_HIDE;
+...
+// in main loop
+if (turtleMouseRight()) {
+    if (keys[1] == 0) {
+        keys[1] = 1;
+        context -> enabled = TT_ELEMENT_ENABLED;
+        context -> x = turtle.mouseX;
+        context -> y = turtle.mouseY;
+    }
+} else {
+    keys[1] = 0;
+}
+if (contextVar >= 0) {
+    if (contextVar == 0) {
+        // "Button" selected
+    }
+    if (contextVar == 0) {
+        // "Switch" selected
+    }
+    ...
+    contextVar = -1;
+}
+```
+
+See [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) for an example of how a right click context is implemented.
+
 # Dropdown
 
 The dropdown has only one style
@@ -466,7 +517,7 @@ Creating a dropdown requires the following parameters:
 - Size (in coordinates)
 ```C
 list_t *sources = list_init();
-int32_t sourceIndex = 0;
+int32_t sourceIndex = -1;
 list_append(sources, (unitype) "None", 's');
 list_append(sources, (unitype) "SP932", 's');
 list_append(sources, (unitype) "SP932U", 's');
