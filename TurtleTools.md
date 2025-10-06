@@ -38,7 +38,7 @@ See the [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) inclu
 
 turtleTools has themes! (write later)
 
-## Color
+# Color
 
 The default colors of an element is defined by the turtleTools theme. It will change if the theme is changed.
 
