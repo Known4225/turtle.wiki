@@ -312,14 +312,23 @@ if (button -> status == 1) {
 
 The default colors of an element is defined by the turtleTools theme. It will change if the theme is changed.
 
-If you want to change the color of a specific button, you'll need to copy the RGB values into the button's `color` field and set the `color.colorOverride` flag.
+To change the colors of an element, override the color indices in the element's `color` field. A table of default colors can be found in [turtleTools.c](https://github.com/Known4225/turtle/blob/development/src/turtleTools.c):
 
 ```C
-int8_t buttonVar = 0;
-tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
-button -> color.colorOverride = 1; // enable color override
-// TODO
+int32_t tt_color_default[] = {
+    /*       button                         switch                            dial                           slider                          scrollbar                      context                       dropdown                     textbox  */
+    TT_COLOR_TEXT_ALTERNATE,       TT_COLOR_TEXT_BASE,             TT_COLOR_TEXT_BASE,             TT_COLOR_TEXT_BASE,             0,                              TT_COLOR_TEXT_ALTERNATE,      TT_COLOR_TEXT_BASE,           TT_COLOR_TEXT_ALTERNATE,
+    TT_COLOR_COMPONENT,            TT_COLOR_TEXT_ALTERNATE,        TT_COLOR_BACKGROUND_COMPLEMENT, TT_COLOR_COMPONENT_BASE,        TT_COLOR_COMPONENT_BASE,        TT_COLOR_COMPONENT_BASE,      TT_COLOR_TEXT_ALTERNATE,      TT_COLOR_COMPONENT_BASE,
+    TT_COLOR_COMPONENT_HIGHLIGHT,  TT_COLOR_COMPONENT_BASE,        TT_COLOR_BACKGROUND_BASE,       TT_COLOR_BACKGROUND_ALTERNATE,  TT_COLOR_COMPONENT_COMPLEMENT,  TT_COLOR_COMPONENT_HIGHLIGHT, TT_COLOR_COMPONENT_BASE,      TT_COLOR_TEXT_HIGHLIGHT,
+    TT_COLOR_TEXT_BASE,            TT_COLOR_COMPONENT_HIGHLIGHT,   0,                              0,                              TT_COLOR_BACKGROUND_ALTERNATE,  0,                            TT_COLOR_COMPONENT_HIGHLIGHT, TT_COLOR_TEXT_ALTERNATE,
+    TT_COLOR_COMPONENT_COMPLEMENT, TT_COLOR_BACKGROUND_ALTERNATE,  0,                              0,                              TT_COLOR_BACKGROUND_HIGHLIGHT,  0,                            TT_COLOR_COMPONENT_HIGHLIGHT, TT_COLOR_BLUE,
+    0,                             TT_COLOR_TERTIARY_BASE,         0,                              0,                              0,                              0,                            TT_COLOR_TEXT_ALTERNATE,      0,
+    0,                             0,                              0,                              0,                              0,                              0,                            0,                            0,
+    0,                             0,                              0,                              0,                              0,                              0,                            0,                            0,
+};
 ```
+
+FINISH THIS SECTION
 
 # Switch
 
