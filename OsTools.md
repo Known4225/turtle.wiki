@@ -173,6 +173,19 @@ if (columnLike != NULL) {
 
 Serial COM support only works on windows for now. This allows you to send and receive messages over UART COM port, this is useful for communicating with embedded systems.
 
+Use these functions to send and receive data through COM ports
+
+```C
+osToolsComOpen("COM3", OSTOOLS_BAUD_115200, 100); // name, baud rate, timeout (ms)
+uint8_t buffer[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+osToolsComSend("COM3", buffer, 8); // send buffer through COM3
+uint8_t receiveBuffer[8];
+osToolsComReceive("COM3", receiveBuffer, 8); // receive buffer through COM3
+osToolsComClose("COM3");
+```
+
+A function `osToolsListComPorts()` also exists to list all detected COM ports. This function returns a list of strings containing the names of the com ports (`[COM3, COM5, COM19, COM22, ...]`). Find an example in [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c)
+
 # TCP Sockets
 
 osTools for windows also supports a limited form of TCP/IP sockets, also intended for embedded applications (as in, using the library to connect to an embedded server or client). There is no TLS security features and these features have not been tested with general purpose web connections, maybe someday.
