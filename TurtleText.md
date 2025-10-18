@@ -99,8 +99,6 @@ turtleTextWriteUnicode(u8"çöp", 0, 0, 20, 50);
 
 <img width="133" height="86" alt="image" src="https://github.com/user-attachments/assets/eb8cdd3d-c6c3-4b0b-b0df-f06984f9c318" />
 
-I used to think that u8 meant UTF-8 but it turns out it just means uint8_t. But hey it still works and I can just keep pretending that it means UTF-8.
-
 There is also a formatted variant of both the turtleTextWriteString and turtleTextWriteUnicode functions which works like printf. The string argument has moved to the back of the function so keep that in mind.
 
 ```C
@@ -128,10 +126,10 @@ void turtleTextWriteStringRotated(const char *str, double x, double y, double si
 void turtleTextWriteStringfRotated(double x, double y, double size, double align, double rotate, const char *str, ...);
 
 /* Write a utf8-string to the screen (with rotation) */
-void turtleTextWriteUnicodeRotated(const unsigned char *str, double x, double y, double size, double align, double rotate);
+void turtleTextWriteUnicodeRotated(const char *str, double x, double y, double size, double align, double rotate);
 
 /* Write a formatted utf8-string to the screen (with rotation) */
-void turtleTextWriteUnicodefRotated(double x, double y, double size, double align, double rotate, const unsigned char *str, ...);
+void turtleTextWriteUnicodefRotated(double x, double y, double size, double align, double rotate, const char *str, ...);
 ```
 
 Note that this rotation is a bearing angle in degrees, with `0` being not rotated, `90` being rotated clockwise by 90 degrees, and etc.
