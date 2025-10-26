@@ -36,7 +36,7 @@ In the window creating example, we initialised turtle with the GLFW window as we
 
 <img width="768" height="432" alt="image" src="https://github.com/user-attachments/assets/a5bd4e98-5f14-47e5-a81d-3fb0fc4babc7" />
 
-All turtle functions will use this coordinate system, and it won't change if the window is resized. If you want to create a typical openGL coordinate system with `(-1, -1)` at the top left and `(1, 1)` at the bottom right, initialise turtle with `turtleInit(window, -1, 1, 1, -1);`. For the rest of the examples, I'll be using this 640x360 coordinate canvas with `(0, 0)` as the center.
+All turtle functions will use this coordinate system, and it won't change if the window is resized. If you want to create a typical coordinate system with `(-1, -1)` at the top left and `(1, 1)` at the bottom right, initialise turtle with `turtleInit(window, -1, 1, 1, -1);`. For the rest of the examples, I'll be using this 640x360 coordinate canvas with `(0, 0)` as the center.
 
 # Drawing
 
