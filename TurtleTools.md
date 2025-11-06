@@ -548,13 +548,14 @@ The textbox comes in one style
 
 Creating a dropdown requires the following parameters:
 - A label (string) (can be NULL for no label)
+- A buffer for the text (can be NULL for automatic malloc), must exceed maximum number of characters
 - A maximum number of characters allowed in the textbox
 - X coordinate
 - Y coordinate
 - Size (in coordinates)
 - Length (in coordinates)
 ```C
-tt_textbox_t *textbox = textboxInit("Textbox", 128, -50, -110, 10, 100);
+tt_textbox_t *textbox = textboxInit("Textbox", NULL, 128, -50, -110, 10, 100);
 ```
 
 To access the text from the textbox, read from the character array `textbox -> text`, which is a standard null-terminated C string.
