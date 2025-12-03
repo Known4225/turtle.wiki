@@ -21,7 +21,8 @@ See the [turtle article](https://github.com/Known4225/turtle/wiki/Turtle#creatin
   - [Memory Mapped Files](#memory-mapped-files)
   - [CSV Parser](#csv-parser)
 - [Serial COM](#serial-com) (windows only)
-- [TCP Sockets](#tcp-sockets) (windows only)
+- [TCP Sockets](#tcp-sockets)
+- [Camera](#camera) (windows only)
 
 # File Dialog
 
@@ -188,7 +189,7 @@ A function `osToolsListComPorts()` also exists to list all detected COM ports. T
 
 # TCP Sockets
 
-osTools for windows also supports a limited form of TCP/IP sockets, also intended for embedded applications (as in, using the library to connect to an embedded server or client). There is no TLS security features and these features have not been tested with general purpose web connections, maybe someday.
+osTools also supports a limited form of TCP/IP sockets (on both windows and linux), also intended for embedded applications (as in, using the library to connect to an embedded server or client). There is no TLS security features and these features have not been tested with general purpose web connections, maybe someday.
 
 TODO
 
