@@ -189,3 +189,11 @@ A function `osToolsListComPorts()` also exists to list all detected COM ports. T
 # TCP Sockets
 
 osTools for windows also supports a limited form of TCP/IP sockets, also intended for embedded applications (as in, using the library to connect to an embedded server or client). There is no TLS security features and these features have not been tested with general purpose web connections, maybe someday.
+
+TODO
+
+# Camera
+
+osTools for window also includes some in experimental camera support.
+
+TODO
