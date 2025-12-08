@@ -8,6 +8,8 @@ To initialise osTools, pass the `argv[0]` from your main function (which contain
 osToolsInit(argv[0], window);
 ```
 
+All osTools utilities require the module to be initialised prior to use.
+
 See the [turtle article](https://github.com/Known4225/turtle/wiki/Turtle#creating-a-window) for window creating instructions.
 
 # Functions
