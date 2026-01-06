@@ -119,11 +119,11 @@ You can retrieve the filepath of the executable (where the program is stored on 
 
 ## Listing Files
 
-You can list all of the files and folders that is in a specific directory using `osToolsListFiles()`. Keep in mind that this function returns a list where every even index is a string containing a filename (not the fullpath, just the name) and odd indices is an integer of the size of the previous file in bytes (so index 0 is a name and index 1 is the size of index 0).
+You can list all of the files and folders that is in a specific directory using `osToolsFileList()`. Keep in mind that this function returns a list where every even index is a string containing a filename (not the fullpath, just the name) and odd indices is an integer of the size of the previous file in bytes (so index 0 is a name and index 1 is the size of index 0).
 
-You can also list all the folders in a directory using `osToolsListFolders()`. This returns a list of just names, there are no sizes.
+You can also list all the folders in a directory using `osToolsFolderList()`. This returns a list of just names, there are no sizes.
 
-And lastly, you can list all files and folders using `osToolsListFilesAndFolders()`. In this case, files will have a size and folders will have a size of -1.
+And lastly, you can list all files and folders using `osToolsFileAndFolderList()`. In this case, files will have a size and folders will have a size of -1.
 
 These lists can be free'd with `list_free()`
 
@@ -133,19 +133,19 @@ You can use `osToolsCreateFolder()` and `osToolsDeleteFolder()` to create and de
 
 ## Memory Mapped Files
 
-You can convert the raw bytes of a file to a C array in memory by memory mapping a file. This is done with `osToolsMapFile()` where you pass in a filename and a pointer to a `uint32_t` which will write the size of the file in bytes to the memory pointed to by the pointer. This function will return a heap allocated uint8_t array to memory containing the bytes of the file and will return NULL if the operation failed.
+You can convert the raw bytes of a file to a C array in memory by memory mapping a file. This is done with `osToolsFileMap()` where you pass in a filename and a pointer to a `uint32_t` which will write the size of the file in bytes to the memory pointed to by the pointer. This function will return a heap allocated uint8_t array to memory containing the bytes of the file and will return NULL if the operation failed.
 
-Files can be unmapped by passing the original mapped pointer to `osToolsUnmapFile()`. This function will return `0` on success and `-1` on failure. Note that any changes to the memory will be saved to the disk when this function is called.
+Files can be unmapped by passing the original mapped pointer to `osToolsFileUnmap()`. This function will return `0` on success and `-1` on failure. Note that any changes to the memory will be saved to the disk when this function is called.
 
 ```C
 uint32_t robertoSize;
-uint8_t *roberto = osToolsMapFile("config/roberto.tgl", &robertoSize);
+uint8_t *roberto = osToolsFileMap("config/roberto.tgl", &robertoSize);
 if (roberto != NULL) {
     for (uint32_t i = 0; i < robertoSize; i++) {
         printf("%X ", roberto[i]);
     }
     puts("");
-    osToolsUnmapFile(roberto);
+    osToolsFileUnmap(roberto);
 }
 ```
 
