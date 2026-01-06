@@ -225,6 +225,6 @@ osTools does not support DNS lookup.
 
 # Camera
 
-osTools for window also includes some in experimental camera support.
+osTools for window also includes camera support for USB cameras.
 
-TODO
+
