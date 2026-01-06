@@ -195,7 +195,7 @@ osTools also supports a limited form of TCP/IP sockets (on both windows and linu
 
 The socket layer is lightly abstracted from the original berkeley sockets interface. Each socket is given a user-defined name (null-terminated string), which is used to reference the socket using the osTools socket functions. Here's an example of a TCP client:
 
-```
+```C
 osToolsClientSocketCreate("Client1", OSTOOLS_PROTOCOL_TCP, "127.0.0.1", "6000", 10000); // name, protocol, server address, port, timeout (ms)
 osToolsSocketSend("Client1", (uint8_t *) "Hello World\r\n", strlen("Hello World\r\n")); // send buffer through TCP
 uint8_t *buffer = calloc(128, 1);
@@ -204,6 +204,22 @@ printf("Received: %s\n", buffer);
 free(buffer);
 osToolsSocketDestroy("Client1");
 ```
+
+Here's a simple example of a TCP server:
+```C
+osToolsServerSocketCreate("Server1", OSTOOLS_PROTOCOL_TCP, "6000"); // host a TCP server on port 6000
+while (1) {
+    osToolsServerSocketListen("Server1", "Client1"); // listen on server, when connection is received create a new socket called "Client1"
+    osToolsSocketSend("Client1", (uint8_t *) "Hello World\r\n", strlen("Hello World\r\n"));
+    uint8_t *buffer = calloc(128, 1);
+    osToolsSocketReceive("Client1", buffer, 128, 1000);
+    printf("Received: %s\n", buffer);
+    free(buffer);
+    osToolsSocketDestroy("Client1");
+}
+```
+
+Note that the listen function blocks until a client connects (no timeout).
 
 TODO
 
