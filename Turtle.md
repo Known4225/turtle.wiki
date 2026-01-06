@@ -143,8 +143,6 @@ turtleTextureUnload(empvImage);
 
 This will effectively free the image and disable the handle. You cannot render a texture that has been unloaded.
 
-The `turtle_texture_t` struct include the image's original width and height in pixels as well as an id that is used as a handle for turtle's texture functions.
-
 # Examples
 
 See [turtle examples](https://github.com/Known4225/turtle/wiki/Examples#turtle-examples) for a more complete list.
