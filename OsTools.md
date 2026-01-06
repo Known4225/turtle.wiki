@@ -174,7 +174,7 @@ if (columnLike != NULL) {
 
 # Serial COM
 
-Serial COM support only works on windows for now. This allows you to send and receive messages over UART COM port, this is useful for communicating with embedded systems.
+Serial COM support only works on windows. This allows you to send and receive messages over UART COM port, this is useful for communicating with embedded systems.
 
 Use these functions to send and receive data through COM ports
 
@@ -221,7 +221,7 @@ while (1) {
 
 Note that the listen function blocks until a client connects (no timeout).
 
-TODO
+osTools does not support DNS lookup.
 
 # Camera
 
