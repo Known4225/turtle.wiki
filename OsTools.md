@@ -183,7 +183,7 @@ osToolsComOpen("COM3", OSTOOLS_BAUD_115200, 100); // name, baud rate, timeout (m
 uint8_t buffer[8] = {0, 1, 2, 3, 4, 5, 6, 7};
 osToolsComSend("COM3", buffer, 8); // send buffer through COM3
 uint8_t receiveBuffer[8];
-osToolsComReceive("COM3", receiveBuffer, 8); // receive buffer through COM3
+osToolsComReceive("COM3", receiveBuffer, 8, 100); // receive buffer through COM3 (last argument is timeout in ms)
 osToolsComClose("COM3");
 ```
 
@@ -191,7 +191,19 @@ A function `osToolsListComPorts()` also exists to list all detected COM ports. T
 
 # TCP Sockets
 
-osTools also supports a limited form of TCP/IP sockets (on both windows and linux), also intended for embedded applications (as in, using the library to connect to an embedded server or client). There is no TLS security features and these features have not been tested with general purpose web connections, maybe someday.
+osTools also supports a limited form of TCP/IP sockets (on both windows and linux), also intended for embedded applications (as in, using the library to connect to an embedded server or client). These features have not been tested with general purpose web connections.
+
+The socket layer is lightly abstracted from the original berkeley sockets interface. Each socket is given a user-defined name (null-terminated string), which is used to reference the socket using the osTools socket functions. Here's an example of a TCP client:
+
+```
+osToolsClientSocketCreate("Client1", OSTOOLS_PROTOCOL_TCP, "127.0.0.1", "6000", 10000); // name, protocol, server address, port, timeout (ms)
+osToolsSocketSend("Client1", (uint8_t *) "Hello World\r\n", strlen("Hello World\r\n")); // send buffer through TCP
+uint8_t *buffer = calloc(128, 1);
+osToolsSocketReceive("Client1", buffer, 128, 10000); // receive buffer through TCP (last argument is timeout in ms)
+printf("Received: %s\n", buffer);
+free(buffer);
+osToolsSocketDestroy("Client1");
+```
 
 TODO
 
