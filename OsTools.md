@@ -22,7 +22,7 @@ See the [turtle article](https://github.com/Known4225/turtle/wiki/Turtle#creatin
   - [Creating and Deleting Folders](#creating-and-deleting-folders)
   - [Memory Mapped Files](#memory-mapped-files)
   - [CSV Parser](#csv-parser)
-- [Serial COM](#serial-com) (windows only)
+- [Serial Ports](#serial-ports) (windows only)
 - [TCP Sockets](#tcp-sockets)
 - [Camera](#camera) (windows only)
 
