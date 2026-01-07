@@ -172,22 +172,22 @@ if (columnLike != NULL) {
 }
 ```
 
-# Serial COM
+# Serial Ports
 
-Serial COM support only works on windows. This allows you to send and receive messages over UART COM port, this is useful for communicating with embedded systems.
+Serial Port support only works on windows. This allows you to send and receive messages over UART, this is useful for communicating with embedded systems.
 
-Use these functions to send and receive data through COM ports
+Use these functions to send and receive data through serial ports
 
 ```C
-osToolsComOpen("COM3", OSTOOLS_BAUD_115200, 100); // name, baud rate, timeout (ms)
+osToolsSerialOpen("COM3", OSTOOLS_BAUD_115200, 100); // name, baud rate, timeout (ms)
 uint8_t buffer[8] = {0, 1, 2, 3, 4, 5, 6, 7};
-osToolsComSend("COM3", buffer, 8); // send buffer through COM3
+osToolsSerialSend("COM3", buffer, 8); // send buffer through COM3
 uint8_t receiveBuffer[8];
-osToolsComReceive("COM3", receiveBuffer, 8, 100); // receive buffer through COM3 (last argument is timeout in ms)
-osToolsComClose("COM3");
+osToolsSerialReceive("COM3", receiveBuffer, 8, 100); // receive buffer through COM3 (last argument is timeout in ms)
+osToolsSerialClose("COM3");
 ```
 
-A function `osToolsListComPorts()` also exists to list all detected COM ports. This function returns a list of strings containing the names of the com ports (`[COM3, COM5, COM19, COM22, ...]`). Find an example in [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c)
+A function `osToolsListSerialPorts()` also exists to list all detected serial ports. This function returns a list of strings containing the names of the serial ports (`[COM3, COM5, COM19, COM22, ...]`). Find an example in [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c)
 
 # TCP Sockets
 
