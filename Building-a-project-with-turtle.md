@@ -45,7 +45,7 @@ You probably won't need to build the library unless you edit the [turtle.h](http
 ```
 You can automate this process with `make winlib`
 
-You can also build a library with certain features turned off by removing the -DTURTLE_ENABLE_TEXTURES -DTURTLE_ENABLE_SERIAL -DTURTLE_ENABLE_SOCKETS -DTURTLE_ENABLE_CAMERA flags. Libraries with reduced features will require less dependencies and lead to smaller binaries.
+You can also build a library with certain features turned off by removing the `-DTURTLE_ENABLE_TEXTURES`, `-DTURTLE_ENABLE_SERIAL`, `-DTURTLE_ENABLE_SOCKETS`, `-DTURTLE_ENABLE_CAMERA` flags. Libraries with reduced features will require less dependencies and lead to smaller binaries.
 
 | Feature | Libraries |
 |---------|-----------|
