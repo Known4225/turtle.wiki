@@ -40,7 +40,7 @@ You can now run `turtle.exe`, you should see this window appear:
 You probably won't need to build the library unless you edit the [turtle.h](https://github.com/Known4225/turtle/blob/main/turtle.h) file, but it can be done with these three commands:
 ```
 > cp turtle.h turtlelib.c
-> gcc turtlelib.c -c -L./Windows -lglfw3 -lopengl32 -lgdi32 -lglad -lole32 -luuid -lwsock32 -lWs2_32 -DTURTLE_IMPLEMENTATION -DOS_WINDOWS -O3 -o Windows/turtle.lib
+> gcc turtlelib.c -c -DTURTLE_IMPLEMENTATION -DTURTLE_ENABLE_TEXTURES -DTURTLE_ENABLE_SERIAL -DTURTLE_ENABLE_SOCKETS -DTURTLE_ENABLE_CAMERA -DOS_WINDOWS -O3 -o Windows/turtle.lib
 > rm turtlelib.c
 ```
 You can automate this process with `make winlib`
@@ -110,7 +110,7 @@ Now we'll build the [turtle.c](https://github.com/Known4225/turtle/blob/main/tur
 The first thing to do is build the static turtle library. This is done by using:
 ```
 $ cp turtle.h turtlelib.c
-$ gcc turtlelib.c -c -L./Linux -lglfw3 -lm -lX11 -lglad -lGL -lGLU -DTURTLE_IMPLEMENTATION -DOS_LINUX -O3 -o Linux/libturtle.a
+$ gcc turtlelib.c -c -DTURTLE_IMPLEMENTATION -DTURTLE_ENABLE_TEXTURES -DTURTLE_ENABLE_SERIAL -DTURTLE_ENABLE_SOCKETS -DTURTLE_ENABLE_CAMERA -DOS_LINUX -O3 -o Linux/libturtle.a
 $ rm turtlelib.c
 ```
 Alternatively, use `make lib` to automate these three commands. You'll also get some warnings when compiling, I just ignore them.
