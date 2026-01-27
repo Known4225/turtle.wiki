@@ -124,6 +124,10 @@ $ rm turtlelib.c
 ```
 Alternatively, use `make lib` to automate these three commands. You'll also get some warnings when compiling, I just ignore them.
 
+You can also build a library with certain features turned off by removing the `-DTURTLE_ENABLE_TEXTURES`, `-DTURTLE_ENABLE_SERIAL`, `-DTURTLE_ENABLE_SOCKETS`, `-DTURTLE_ENABLE_CAMERA` flags. Libraries with reduced features will require less dependencies and lead to smaller binaries.
+
+Serial and Camera support is not currently implemented for linux.
+
 Then build the example project with:
 ```
 $ gcc turtle.c -L./Linux -lturtle -lglfw3 -lm -lX11 -lglad -lGL -lGLU -DOS_LINUX -O3 -o turtle.o
