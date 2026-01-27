@@ -45,6 +45,15 @@ You probably won't need to build the library unless you edit the [turtle.h](http
 ```
 You can automate this process with `make winlib`
 
+You can also build a library with certain features turned off by removing the -DTURTLE_ENABLE_TEXTURES -DTURTLE_ENABLE_SERIAL -DTURTLE_ENABLE_SOCKETS -DTURTLE_ENABLE_CAMERA flags. Libraries with reduced features will require less dependencies and lead to smaller binaries.
+
+| Feature | Libraries |
+|---------|-----------|
+| Textures | No additional libraries |
+| Serial | No additional libraries |
+| Sockets | -lwsock32 -lWs2_32 |
+| Camera | -lMf -lMfplat -lmfreadwrite -lmfuuid |
+
 ## Library vs Source
 
 You can also build the project without building the library by removing the `-lturtle` flag from the project compilation command. If you do this you'll have to include the line `#define TURTLE_IMPLEMENTATION` above where you `#include "turtle.h"`. It will also cause the compilation to take longer, which is why using the library is the default method of building a project. There are no functional differences between building with the library or with source.
