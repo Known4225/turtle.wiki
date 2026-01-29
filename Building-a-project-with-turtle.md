@@ -1,4 +1,4 @@
-Turtle libraries are supported for windows and linux only. I unfortunately don't own a mac.
+Turtle libraries are supported for windows and linux only.
 - [Building for Windows](#building-for-windows)
 - [Building for Linux](#building-for-linux)
 
