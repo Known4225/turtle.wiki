@@ -78,9 +78,8 @@ int32_t item = (int32_t) newList -> data[0]; // get the 0th item of the list as 
 ```
 To get the length of a list, use
 ```C
-uint32_t listLength = newList -> length;
+int32_t listLength = newList -> length;
 ```
-Keep in mind that the length is a `uint32_t`, meaning the list has a maximum of `4294967295` items<sup>[[3]](#Appendix)</sup>.
 
 # All Functions
 Create a list:
@@ -174,11 +173,4 @@ list_print_type(newList);
 [0]: The list is not thread safe\
 [1]: Because casting to unions is not supported in [C89 or in C++](https://www.ibm.com/docs/en/xl-c-and-cpp-linux/16.1.1?topic=compatibility-cast-union-type), the list module, and therefore the entire turtle library, will not work with those standards.\
 [2]: Since the list is an array of unitypes, which are 8 bytes on most platforms, the total memory size of a list is roughly its `length * 9`\
-[3]: Be careful when doing arithmetic using the list length. For example this code:
-```C
-for (int32_t i = 0; i < list -> length - 1; i++) {
-    ...
-}
-```
-Will loop forever if the length of the list is 0.\
-[4]: Note that strict type checking is not done. If you try to find or remove an `int32_t` with value `5` it may find or remove a `uint16_t` with value `5`. Strict type checking is only enabled for strings, pointers, and lists-within-lists.
+[3]: Note that strict type checking is not done. If you try to find or remove an `int32_t` with value `5` it may find or remove a `uint16_t` with value `5`. Strict type checking is only enabled for strings, pointers, and lists-within-lists.
