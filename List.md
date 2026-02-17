@@ -134,7 +134,7 @@ Delete a range of items from the list:
 list_delete_range(newList, 2, 5); // deletes items 2, 3, and 4 from the list
 ```
 
-Find the index of an item in the list<sup>[[4]](#Appendix)</sup>:
+Find the index of an item in the list<sup>[[3]](#Appendix)</sup>:
 ```C
 list_find(newList, (unitype) "hello", 's'); // return first index of "hello" in the list
 list_find(newList, (unitype) "hello", LIST_TYPE_STRING); // return first index of "hello" in the list
@@ -148,7 +148,7 @@ list_count(newList, (unitype) 10.0, 'd'); // return the number of times 10.0 is 
 list_count(newList, (unitype) 10.0, LIST_TYPE_DOUBLE); // return the number of times 10.0 is in the list
 ```
 
-Find and remove first instance of an item in a list<sup>[[4]](#Appendix)</sup>:
+Find and remove first instance of an item in a list<sup>[[3]](#Appendix)</sup>:
 ```C
 list_remove(newList, (unitype) 256, 'i'); // removes the first instance of 256 in the list
 list_remove(newList, (unitype) 256, LIST_TYPE_INT32); // removes the first instance of 256 in the list
