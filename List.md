@@ -1,7 +1,7 @@
 ```C
 typedef struct {
-    uint32_t length;
-    uint32_t realLength;
+    int32_t length;
+    int32_t realLength;
     int8_t *type;
     unitype *data;
 } list_t;
