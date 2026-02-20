@@ -105,13 +105,9 @@ while (turtle.close == 0) {
 
 # Textures
 
-Turtle has some support for loading and displaying images, but texture features have to be explicitly enabled. If you're building with the library, you just have to swap out the `-lturtle` flag with `-lturtletextures`.
+Turtle has some support for loading and displaying images, but texture features have to be explicitly enabled. If you're building with the library, then textures are already enabled.
 
-```
-> gcc turtle.c -L./Windows -lturtletextures -lglfw3 -lopengl32 -lgdi32 -lglad -lole32 -luuid -lwsock32 -lWs2_32 -DOS_WINDOWS -O3 -o turtle.exe
-```
-
-If you're building from source instead, add `#define TURTLE_ENABLE_TEXTURES` next to the `#define TURTLE_IMPLEMENTATION` line in your code.
+If you're building from source instead, add `#define TURTLE_ENABLE_TEXTURES` above the `#define TURTLE_IMPLEMENTATION` line in your code.
 
 To load and display a texture, use the functions `turtleTextureLoad()` and `turtleTexture()`
 
