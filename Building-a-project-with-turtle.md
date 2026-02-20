@@ -27,7 +27,7 @@ Now we'll build the [turtle.c](https://github.com/Known4225/turtle/blob/main/tur
 
 This command will build the example project:
 ```
-> gcc turtle.c -L./Windows -lturtle -lglfw3 -lopengl32 -lgdi32 -lglad -lole32 -luuid -lwsock32 -lWs2_32 -DOS_WINDOWS -O3 -o turtle.exe
+> gcc turtle.c -L./Windows -lturtle -lglfw3 -lopengl32 -lgdi32 -lglad -lole32 -luuid -lwsock32 -lWs2_32 -lMf -lMfplat -lmfreadwrite -lmfuuid -DOS_WINDOWS -O3 -o turtle.exe
 ```
 You can instead type `make winrel` to automate this command.
 
