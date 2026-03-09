@@ -154,10 +154,42 @@ You can also build the project without building the library by removing the `-lt
 
 Build with library command:
 ```
-> gcc turtle.c -L./Linux -lturtle -lglfw3 -ldl -lm -lX11 -lglad -lGL -lGLU -lpthread -DOS_LINUX -O3 -o turtle.o
+$ gcc turtle.c -L./Linux -lturtle -lglfw3 -ldl -lm -lX11 -lglad -lGL -lGLU -lpthread -DOS_LINUX -O3 -o turtle.o
 ```
 
 Build with source command:
 ```
-> gcc turtle.c -L./Linux -lglfw3 -ldl -lm -lX11 -lglad -lGL -lGLU -lpthread -DOS_LINUX -O3 -o turtle.o
+$ gcc turtle.c -L./Linux -lglfw3 -ldl -lm -lX11 -lglad -lGL -lGLU -lpthread -DOS_LINUX -O3 -o turtle.o
+```
+
+# Building for Browser
+
+Applications using turtle can be compiled into a standalone html file that can run on any browser that supports [Webassembly](https://webassembly.org/) and [WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) (which is almost every modern browser).
+
+To do this, you'll need to download and install the [emcc compiler](https://emscripten.org/docs/getting_started/downloads.html)
+
+## Windows:
+```
+> git clone https://github.com/emscripten-core/emsdk.git
+> cd emsdk
+> emsdk install latest
+```
+Then add the following folders to your [PATH](https://stackoverflow.com/questions/44272416/add-a-folder-to-the-path-environment-variable-in-windows-10-with-screenshots):
+```
+<parent-folder>\emsdk
+<parent-folder>\emsdk\upstream\bin
+<parent-folder>\emsdk\upstream\emscripten
+```
+
+## Linux:
+```
+> git clone https://github.com/emscripten-core/emsdk.git
+> cd emsdk
+> ./emsdk install latest
+```
+Then add the following folders to your [PATH](https://unix.stackexchange.com/questions/26047/how-to-correctly-add-a-path-to-path)
+```
+<parent-folder>/emsdk
+<parent-folder>/emsdk/upstream/bin
+<parent-folder>/emsdk/upstream/emscripten
 ```
