@@ -183,3 +183,68 @@ There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR P
 
 Your version may vary, any version should work.
 
+If you are using windows, I would still recommend [getting w64devkit](#building-for-windows) in order to use commands like `make` and you'll also need `gcc` if you want to create singlefile standalone html files.
+
+## Emscripten
+
+The Emscripten compiler can take C code and turn it into webassembly that can run on the browser. There is also a [webassembly glfw port](https://github.com/pongasoft/emscripten-glfw) which can translate the glfw window library that turtle uses to a browser form. Note that not all turtle features work on browser.
+- Must osTools features will not work
+- Must compile with TURTLE_ENABLE_TEXTURES (fixed function pipeline like `glBegin` are not supported in WebGL)
+- Cannot compile using static library (must use TURTLE_IMPLEMENTATION macro in source)
+- Textures must be loaded with GL_RGBA (this is a bug that I can't figure out how to fix)
+- pthreads don't appear to work (despite [emcc saying they can](https://emscripten.org/docs/porting/pthreads.html), I have not been able to get them to work)
+
+The emcc compiler will by default generate three files. An html, js, and wasm file. This is preferred if you are hosting the application on a server, which has access to multiple files. However if you want a singlefile standalone html file you'll have to make some modifications. See [emscripten documentation](https://emscripten.org/docs/compiling/index.html) for more information.
+- [Three file output (for servers)](three-file-output)
+- [Singlefile standalone html](standalone-html)
+
+## Three file output
+
+Use this command to generate an html, js, and wasm file:
+```
+> emcc turtle.c --shell-file config/turtle_shell.html -sUSE_GLFW=3 -sMAX_WEBGL_VERSION=2 -sASYNCIFY -sINITIAL_MEMORY=1073741824 -DTURTLE_IMPLEMENTATION -DTURTLE_ENABLE_TEXTURES -DTURTLE_ENABLE_SERIAL -DTURTLE_ENABLE_SOCKETS -DTURTLE_ENABLE_CAMERA -DOS_BROWSER -o turtle.html -O3 --embed-file images
+```
+
+this command can be automated with `make htmlserver`
+
+Feel free to disable serial, sockets, and camera by removing the corresponding macros. None of those even work on browser, but you'll get linker errors if you use functions relating to them in the code.
+
+The shell file `turtle_shell.html` can also be edited to change the tab name and icon of the html file (it does not get propagated through GLFW, so names and icon given using `turtleCreateWindow()` and `turtleCreateWindowIcon()` will not work).
+
+If your code needs a file (for instance, loading a texture from an image file), you can embed the file into the wasm using the `--embed-file <filename>` flag. This can also be done with folders.
+
+If the option is available, using the three file solution is preferred as the project will be both smaller and faster than a standalone html. However you cannot simply run the html in your browser, it must be hosted on a server. You can create a locally hosted server with:
+```
+> emrun turtle.html
+```
+
+this command can be automated with `make runserver`.
+
+## Standalone html
+
+A single standalone html is ideal for distribution and allows you to run the project without any server (you can simply open the html in a browser and it will work).
+
+emcc provides an option for bundling the wasm into the js file, at the cost of a much larger file size. However there is no emcc option to bundle the js into the final html file - so I have created the script myself.
+
+Using `make html` will run the following commands:
+```
+> emcc turtle.c --shell-file config/turtle_shell.html -sUSE_GLFW=3 -sMAX_WEBGL_VERSION=2 -sASYNCIFY -sINITIAL_MEMORY=1073741824 -sWASM=0 -DTURTLE_IMPLEMENTATION -DTURTLE_ENABLE_TEXTURES -DTURTLE_ENABLE_SERIAL -DTURTLE_ENABLE_SOCKETS -DTURTLE_ENABLE_CAMERA -DOS_BROWSER -Oz -o turtle.html --embed-file images
+> gcc config/combine.c -o combine.exe
+> ./combine.exe turtle.html
+> rm combine.exe
+```
+
+This uses a program called `combine` to embed the javascript directly into the final html (through a `<script>` tag).
+
+Feel free to disable serial, sockets, and camera by removing the corresponding macros. None of those even work on browser, but you'll get linker errors if you use functions relating to them in the code.
+
+The shell file `turtle_shell.html` can also be edited to change the tab name and icon of the html file (it does not get propagated through GLFW, so names and icon given using `turtleCreateWindow()` and `turtleCreateWindowIcon()` will not work).
+
+If your code needs a file (for instance, loading a texture from an image file), you can embed the file into the wasm using the `--embed-file <filename>` flag. This can also be done with folders.
+
+Additionally, if you don't care to combine the javascript and html into one file you can just run
+```
+> emcc turtle.c --shell-file config/turtle_shell.html -sUSE_GLFW=3 -sMAX_WEBGL_VERSION=2 -sASYNCIFY -sINITIAL_MEMORY=1073741824 -sWASM=0 -DTURTLE_IMPLEMENTATION -DTURTLE_ENABLE_TEXTURES -DTURTLE_ENABLE_SERIAL -DTURTLE_ENABLE_SOCKETS -DTURTLE_ENABLE_CAMERA -DOS_BROWSER -Oz -o turtle.html --embed-file images
+```
+
+And you'll get an html and a js file. This html file can still run without a server (somehow), so if that's your only goal this is also an option.
