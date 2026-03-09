@@ -200,6 +200,8 @@ The emcc compiler will by default generate three files. An `.html`, `.js`, and `
 
 ## Three file output
 
+The three file solution is ideal for websites and servers.
+
 Use this command to generate an `.html`, `.js`, and `.wasm` file:
 ```
 > emcc turtle.c --shell-file config/turtle_shell.html -sUSE_GLFW=3 -sMAX_WEBGL_VERSION=2 -sASYNCIFY -sINITIAL_MEMORY=1073741824 -DTURTLE_IMPLEMENTATION -DTURTLE_ENABLE_TEXTURES -DTURTLE_ENABLE_SERIAL -DTURTLE_ENABLE_SOCKETS -DTURTLE_ENABLE_CAMERA -DOS_BROWSER -o turtle.html -O3 --embed-file images
