@@ -195,8 +195,8 @@ The Emscripten compiler can take C code and turn it into webassembly that can ru
 - pthreads don't appear to work (despite [emcc saying they can](https://emscripten.org/docs/porting/pthreads.html), I have not been able to get them to work)
 
 The emcc compiler will by default generate three files. An `.html`, `.js`, and `.wasm` file. This is preferred if you are hosting the application on a server, which has access to multiple files. However if you want a singlefile standalone html file you'll have to make some modifications. See [emscripten documentation](https://emscripten.org/docs/compiling/index.html) for more information.
-- [Three file output (for servers)](three-file-output)
-- [Singlefile standalone html](standalone-html)
+- [Three file output (for servers)](#three-file-output)
+- [Singlefile standalone html](#standalone-html)
 
 ## Three file output
 
