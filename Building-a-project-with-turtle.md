@@ -1,6 +1,7 @@
 Turtle libraries are supported for windows and linux only.
 - [Building for Windows](#building-for-windows)
 - [Building for Linux](#building-for-linux)
+- [Building for Browser](#building-for-browser)
 
 # Building for Windows
 
