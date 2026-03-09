@@ -171,3 +171,15 @@ To do this, you'll need to download and install the [emcc compiler](https://emsc
 | Windows | Linux |
 | ------- | ----- |
 | `> git clone https://github.com/emscripten-core/emsdk.git`<br>`> cd emsdk`<br>`> emsdk install latest`<br>Then add the following folders to your [PATH](https://stackoverflow.com/questions/44272416/add-a-folder-to-the-path-environment-variable-in-windows-10-with-screenshots):<br>`<parent-folder>\emsdk`<br>`<parent-folder>\emsdk\upstream\bin`<br>`<parent-folder>\emsdk\upstream\emscripten` | `$ git clone https://github.com/emscripten-core/emsdk.git`<br>`$ cd emsdk`<br>`$ ./emsdk install latest`<br>Then add the following folders to your [PATH](https://unix.stackexchange.com/questions/26047/how-to-correctly-add-a-path-to-path):<br>`<parent-folder>/emsdk`<br>`<parent-folder>/emsdk/upstream/bin`<br>`<parent-folder>/emsdk/upstream/emscripten`<br>
+
+Ensure that you have the `emcc` compiler by opening a terminal and typing `emcc --version`.
+```
+> emcc --version
+emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 5.0.2 (dc80f645ee70178c11666de0c3860d9e064d50e4)
+Copyright (C) 2026 the Emscripten authors (see AUTHORS.txt)
+This is free and open source software under the MIT license.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+
+Your version may vary, any version should work.
+
