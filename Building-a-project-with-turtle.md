@@ -168,18 +168,9 @@ Applications using turtle can be compiled into a standalone html file that can r
 
 To do this, you'll need to download and install the [emcc compiler](https://emscripten.org/docs/getting_started/downloads.html)
 
-## Windows:
-```
-> git clone https://github.com/emscripten-core/emsdk.git
-> cd emsdk
-> emsdk install latest
-```
-Then add the following folders to your [PATH](https://stackoverflow.com/questions/44272416/add-a-folder-to-the-path-environment-variable-in-windows-10-with-screenshots):
-```
-<parent-folder>\emsdk
-<parent-folder>\emsdk\upstream\bin
-<parent-folder>\emsdk\upstream\emscripten
-```
+| Windows | Linux |
+| ------- | ----- |
+| `> git clone https://github.com/emscripten-core/emsdk.git`<br>`> cd emsdk`<br>`> emsdk install latest`<br>Then add the following folders to your [PATH](https://stackoverflow.com/questions/44272416/add-a-folder-to-the-path-environment-variable-in-windows-10-with-screenshots):<br>`<parent-folder>\emsdk`<br>`<parent-folder>\emsdk\upstream\bin`<br>`<parent-folder>\emsdk\upstream\emscripten` |
 
 ## Linux:
 ```
@@ -193,3 +184,4 @@ Then add the following folders to your [PATH](https://unix.stackexchange.com/que
 <parent-folder>/emsdk/upstream/bin
 <parent-folder>/emsdk/upstream/emscripten
 ```
+
