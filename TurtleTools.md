@@ -568,7 +568,21 @@ The textbox does not yet support highlighting, copy pasting, or cursor changing.
 The reader comes in two forms: Variable and List readers
 
 | Variable | List |
-| ---------- | -------- |
+| -------- | ---- |
 | <img width="222" height="63" alt="Screenshot 2026-05-18 160133" src="https://github.com/user-attachments/assets/fcd3f03b-f99f-4a3c-808a-787b96c7fd42" /> | <img width="292" height="496" alt="Screenshot 2026-05-18 160109" src="https://github.com/user-attachments/assets/2b1a8021-d638-4c75-9345-e9a21dab5df6" /> |
 
+Design inspiration from [scratch](https://scratch.mit.edu).
 
+Creating a reader requires the following parameters:
+- A label (string) (can be NULL for no label)
+- A pointer to a variable of type `unitype`, which the reader will display
+- A character denoting the type of the unitype (use the [unitype list type enum](https://github.com/Known4225/turtle/wiki/List#basic-functionality))
+- X coordinate
+- Y coordinate
+- size (in coordinates)
+```C
+/* create a reader for an integer */
+tt_reader_t *variableReader = tt_readerInit("tick", (unitype *) &tick, 'l', -315, 155, 10);
+/* create a reader for a list */
+tt_reader_t *listReader = tt_readerInit("Sources", (unitype *) &sources, 'r', -315, 95, 10);
+```
