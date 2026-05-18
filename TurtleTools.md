@@ -582,7 +582,7 @@ Creating a reader requires the following parameters:
 - size (in coordinates)
 ```C
 /* create a reader for an integer */
-tt_reader_t *variableReader = tt_readerInit("tick", (unitype *) &tick, 'l', -315, 155, 10);
+tt_reader_t *variableReader = tt_readerInit("tick", (unitype *) &tick, 'i', -315, 155, 10);
 /* create a reader for a list */
 tt_reader_t *listReader = tt_readerInit("Sources", (unitype *) &sources, 'r', -315, 95, 10);
 ```
