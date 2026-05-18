@@ -227,4 +227,40 @@ osTools does not support DNS lookup.
 
 osTools for window also includes camera support for USB cameras.
 
+To find available cameras, use the function `osToolsCameraList()`. This function returns a list with the following information:
+- Camera Name
+- Camera Width
+- Camera Height
+- Camera Frames per Second
 
+For each camera found on the system. To clarify, to loop over the names of cameras on the system loop over every fourth element of this list.
+```C
+list_t *cameras = osToolsCameraList();
+for (int32_t i = 0; i < cameras -> length; i += 4) {
+    printf("%s\n", cameras -> data[i].s);
+}
+```
+
+To open a camera, call `osToolsCameraOpen(cameraName)`. Note that only one application can have a specific camera open at a time.
+```C
+list_t *cameras = osToolsCameraList();
+if (cameras -> length > 0) {
+    osToolsCameraOpen(camera -> data[0].s);
+    osToolsCameraClose(camera -> data[0].s);
+}
+```
+
+To receive data from a camera, use `osToolsCameraReceive(cameraName, buffer)`. The buffer must be at least the camera's width * height * 3 bytes big, since the data is formatted as RGB.
+
+```C
+list_t *cameras = osToolsCameraList();
+if (cameras -> length > 0) {
+    uint8_t *buffer = malloc(camera -> data[1].i * camera -> data[2].i * 3);
+    osToolsCameraOpen(camera -> data[0].s);
+    osToolsCameraReceive(camera -> data[0].s, buffer);
+    osToolsCameraClose(camera -> data[0].s);
+    ...
+}
+```
+
+Remember to call `osToolsCameraClose()` to allow other applications to use the camera while you aren't using it.
