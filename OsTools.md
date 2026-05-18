@@ -258,9 +258,7 @@ if (cameras -> length > 0) {
     uint8_t *buffer = malloc(camera -> data[1].i * camera -> data[2].i * 3);
     osToolsCameraOpen(camera -> data[0].s);
     osToolsCameraReceive(camera -> data[0].s, buffer);
-    osToolsCameraClose(camera -> data[0].s);
     ...
+    osToolsCameraClose(camera -> data[0].s);
 }
 ```
-
-Remember to call `osToolsCameraClose()` to allow other applications to use the camera while you aren't using it.
