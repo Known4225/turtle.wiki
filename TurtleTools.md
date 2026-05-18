@@ -9,6 +9,7 @@
 - [Contexts](#context)
 - [Dropdowns](#dropdown)
 - [Textboxes](#textbox)
+- [Readers](#reader)
 
 # Initialising
 
@@ -561,3 +562,13 @@ tt_textbox_t *textbox = textboxInit("Textbox", NULL, 128, -50, -110, 10, 100);
 To access the text from the textbox, read from the character array `textbox -> text`, which is a standard null-terminated C string.
 
 The textbox does not yet support highlighting, copy pasting, or cursor changing. I plan to add highlighting but the others are not planned as they would require [osTools](https://github.com/Known4225/turtle/wiki/OsTools) integration with turtleTools and I would like to keep those modules separate.
+
+# Reader
+
+The reader comes in two forms: Variable and List readers
+
+| Variable | List |
+| ---------- | -------- |
+| <img width="222" height="63" alt="Screenshot 2026-05-18 160133" src="https://github.com/user-attachments/assets/fcd3f03b-f99f-4a3c-808a-787b96c7fd42" /> | <img width="292" height="496" alt="Screenshot 2026-05-18 160109" src="https://github.com/user-attachments/assets/2b1a8021-d638-4c75-9345-e9a21dab5df6" /> |
+
+
