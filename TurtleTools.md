@@ -586,3 +586,5 @@ tt_reader_t *variableReader = tt_readerInit("tick", (unitype *) &tick, 'i', -315
 /* create a reader for a list */
 tt_reader_t *listReader = tt_readerInit("Sources", (unitype *) &sources, 'r', -315, 95, 10);
 ```
+
+The reader elements are unique in that they are intended to be used for debugging purposes, allowing the developer to see the value of a variable live while the program is running. To facilitate this, the reader elements are movable by dragging them around the screen, and the list reader can also be resized.
