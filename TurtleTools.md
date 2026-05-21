@@ -239,8 +239,6 @@ The turtleTools button comes in four forms:
 | ------- | ----------------- | ------ | ---- |
 | <img width="96" height="43" alt="image" src="https://github.com/user-attachments/assets/a6735477-47f6-4a55-b395-feb84316760e" /> | <img width="249" height="47" alt="image" src="https://github.com/user-attachments/assets/16f47780-7942-4171-b946-d508083ff7c4" /> | <img width="178" height="180" alt="image" src="https://github.com/user-attachments/assets/d1a97505-9bd3-43ff-851f-b69198a6ffd7" /> | <img width="154.5" height="31" alt="image" src="https://github.com/user-attachments/assets/949c88c3-546c-4116-af0e-13a660de99bd" /> |
 
-The button is always center-aligned, and there is currently no way to change this.
-
 Creating a button requires the following parameters:
 - A label (string) (can be NULL for no label)
 - A pointer to a variable of type `int8_t`, which is used as the output of the button
@@ -249,7 +247,7 @@ Creating a button requires the following parameters:
 - Size (in coordinates)
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
 ```
 
 To use the button, check the button variable every cycle in the main loop. The variable's value will be `1` when the button is being pressed and `0` otherwise. A typical application of a button is to run a function when it's clicked but not continuously if it's held down. The turtleTools button has a simple solution for both use cases of one-time presses and continuous functions. If you want to run a function only one time, simply use code like this:
@@ -283,30 +281,45 @@ typedef enum {
 When you create a button, it defaults to `TT_BUTTON_SHAPE_RECTANGLE`. To change the button shape, set the `shape` field of the button to a new form:
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
 button -> shape = TT_BUTTON_SHAPE_ROUNDED_RECTANGLE;
 ```
+
+You can also align the button to left, center, and right (default center):
+```C
+typedef enum {
+    TT_BUTTON_ALIGN_LEFT = 0,
+    TT_BUTTON_ALIGN_CENTER = 1,
+    TT_BUTTON_ALIGN_RIGHT = 2,
+} tt_button_align_t;
+```
+```C
+int8_t buttonVar = 0;
+tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
+button -> align = TT_BUTTON_ALIGN_LEFT;
+```
+
 
 You can also disable or hide the button without deleting it by setting the button's `enabled` field:
 
 Disable the functionality of the button:
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
 button -> enabled = TT_ELEMENT_NO_MOUSE;
 ```
 
 Hide the button:
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
 button -> enabled = TT_ELEMENT_HIDE;
 ```
 
 To delete a button, use `buttonFree()`:
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
+tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
 buttonFree(button);
 ```
 
@@ -316,17 +329,17 @@ The button's output can also be read from the button's `status` field. The butto
 
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = buttonInit("button", &buttonVar, 150, 20, 10);
-if (button -> status == 0) {
+tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
+if (button -> status == TT_STATUS_IDLE) {
     // button is idle
 }
-if (button -> status == -1) {
+if (button -> status == TT_STATUS_HOVER) {
     // mouse is touching button
 }
-if (button -> status == 2) {
+if (button -> status == TT_STATUS_CLICK_FIRST_TICK) {
     // button just got clicked
 }
-if (button -> status == 1) {
+if (button -> status == TT_STATUS_CLICK) {
     // button is being held down
 }
 ```
@@ -338,8 +351,6 @@ The turtleTools switch comes in four forms:
 | Default | Sideswipe | Checkbox | Xbox |
 | ------- | --------- | -------- | ---- |
 | <img width="117" height="87" alt="image" src="https://github.com/user-attachments/assets/41843fe1-c4cc-44e0-9772-d42e665f89fe" /> | <img width="281" height="52" alt="image" src="https://github.com/user-attachments/assets/15f337d7-fbd7-4a21-b01f-fe93617c17ea" /> | <img width="202" height="41" alt="image" src="https://github.com/user-attachments/assets/efe72f7b-4fc3-4570-956f-c03a5b4764dd" /> | <img width="130" height="40" alt="image" src="https://github.com/user-attachments/assets/18e12b8b-0b26-43ff-a468-04ac6750f478" /> |
-
-Default switch is center-aligned. The other forms are left-aligned. There is not currently a way to change this.
 
 Creating a switch requires the following parameters:
 - A label (string) (can be NULL for no label)
