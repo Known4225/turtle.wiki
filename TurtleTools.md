@@ -316,11 +316,11 @@ tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
 button -> enabled = TT_ELEMENT_HIDE;
 ```
 
-To delete a button, use `buttonFree()`:
+To delete a button, use `tt_buttonFree()`:
 ```C
 int8_t buttonVar = 0;
 tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
-buttonFree(button);
+tt_buttonFree(button);
 ```
 
 ## Additional Button Outputs
@@ -360,15 +360,15 @@ Creating a switch requires the following parameters:
 - Size (in coordinates)
 ```C
 int8_t switchVar = 0;
-tt_switch_t *switch = switchInit("Switch", &switchVar, 0, 30, 10);
+tt_switch_t *switch = tt_switchInit("Switch", &switchVar, 0, 30, 10);
 ```
 
 This will create a switch of the default style. To change the style to sideswipe, checkbox, or xbox, edit the switch's `style` field.
 ```C
 int8_t sideswipe = 0, checkbox = 1, xbox = 1;
-tt_switch_t *switch_sideswipe = switchInit("Side Swipe", &sideswipe, 5, 15, 10);
-tt_switch_t *switch_checkbox = switchInit("Checkbox", &checkbox, 0, 0, 10);
-tt_switch_t *switch_xbox = switchInit("Xbox", &xbox, 0, -15, 10);
+tt_switch_t *switch_sideswipe = tt_switchInit("Side Swipe", &sideswipe, 5, 15, 10);
+tt_switch_t *switch_checkbox = tt_switchInit("Checkbox", &checkbox, 0, 0, 10);
+tt_switch_t *switch_xbox = tt_switchInit("Xbox", &xbox, 0, -15, 10);
 switch_sideswipe -> style = TT_SWITCH_STYLE_SIDESWIPE_LEFT;
 switch_checkbox -> style = TT_SWITCH_STYLE_CHECKBOX;
 switch_xbox -> style = TT_SWITCH_STYLE_XBOX;
@@ -400,7 +400,7 @@ Creating a dial requires the following parameters:
 - Render Factor (scales the output variable for the display of the value of the dial)
 ```C
 double dialVar = 0.0;
-dialInit("Dial", &dialVar, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, 1);
+tt_dialInit("Dial", &dialVar, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, 1);
 ```
 
 The dial reflects the value of the variable parameter. If you change the value through code, the dial will update to reflect the new value. The value of the variable is also changed by the user interacting with the dial itself.
@@ -409,7 +409,7 @@ The dial has a full 360 degree range, where the minimum and maximum positions ar
 
 The scaling scheme of the dial determines the change in the variable to dial theta function. Linear scaling has a constant theta to value ratio, exponential scaling has a lower theta to value near zero and a higher one near the max, and logarithmic scaling has a higher theta to value near zero and a lower one near the max.
 
-The dial can also be right clicked to reset it to a default value which is the value of the variable when `dialInit()` was called.
+The dial can also be right clicked to reset it to a default value which is the value of the variable when `tt_dialInit()` was called.
 
 Despite the dial's minimum and maximum values being of the `double` type, the dial will always round this variable to the nearest whole number, and will snap the dial's angle accordingly. If you want to avoid snapping, you can use the `Render Factor` parameter, which multiplies the value of the variable parameter before displaying it. The displayed number will always be a whole number though. You can disable the displayed number by setting the `Render Factor` parameter to `0`, then if you want to you can write the text manually with a `turtleTextWriteString()` call:
 ```C
@@ -439,7 +439,7 @@ Creating a slider requires the following parameters:
 - Render Factor (scales the output variable for the display of the value of the slider)
 ```C
 double sliderVar = 0.0;
-sliderInit("Slider", &sliderVar, TT_SLIDER_HORIZONTAL, TT_SLIDER_ALIGN_CENTER, 0, 0, 10, 50, 0, 255, 1);
+tt_sliderInit("Slider", &sliderVar, TT_SLIDER_HORIZONTAL, TT_SLIDER_ALIGN_CENTER, 0, 0, 10, 50, 0, 255, 1);
 ```
 
 The slider works very similarly to the [dial](#dial). The value of the variable determines where along the length of the slider the dot resides. The slider also always rounds its variable to the nearest whole number and only displays whole numbers. Displaying of the numbers can be deactivated by setting the `Render Factor` parameter to `0`.
@@ -463,7 +463,7 @@ Creating a scrollbar requires the following parameters:
 - Bar Percentage (a value between 0 and 100 which determines the percentage of the total length taken by the scrollbar bar)
 ```C
 double scrollbarVarY = 0.0;
-scrollbarInit(&scrollbarVarY, TT_SCROLLBAR_VERTICAL, 310, 0, 10, 320, 33);
+tt_scrollbarInit(&scrollbarVarY, TT_SCROLLBAR_VERTICAL, 310, 0, 10, 320, 33);
 ```
 
 There's probably some formula to determine the `Bar Percentage` for typical scrollbars, but I don't know what it is so it's just a user-set parameter.
@@ -492,7 +492,7 @@ list_append(contextOptions, (unitype) "Context", 's');
 list_append(contextOptions, (unitype) "Dropdown", 's');
 list_append(contextOptions, (unitype) "Textbox", 's');
 int32_t contextVar = -1;
-tt_context_t *context = contextInit(contextOptions, &contextVar, 0, 0, 10);
+tt_context_t *context = tt_contextInit(contextOptions, &contextVar, 0, 0, 10);
 context -> enabled = TT_ELEMENT_HIDE;
 ...
 // in main loop
@@ -545,7 +545,7 @@ list_append(sources, (unitype) "SP932U", 's');
 list_append(sources, (unitype) "SP928", 's');
 list_append(sources, (unitype) "SP1203", 's');
 list_append(sources, (unitype) "SP-1550M", 's');
-dropdownInit("Source", sources, &sourceIndex, TT_DROPDOWN_ALIGN_LEFT, 0, 0, 10);
+tt_dropdownInit("Source", sources, &sourceIndex, TT_DROPDOWN_ALIGN_LEFT, 0, 0, 10);
 ```
 
 The dropdown allows the user to pick between the strings in the list parameter. The output of the user's selection is an index of the list in the variable parameter. The variable parameter can also be changed by the code to change which item of the dropdown is displayed.
@@ -567,7 +567,7 @@ Creating a dropdown requires the following parameters:
 - Size (in coordinates)
 - Length (in coordinates)
 ```C
-tt_textbox_t *textbox = textboxInit("Textbox", NULL, 128, -50, -110, 10, 100);
+tt_textbox_t *textbox = tt_textboxInit("Textbox", NULL, 128, -50, -110, 10, 100);
 ```
 
 To access the text from the textbox, read from the character array `textbox -> text`, which is a standard null-terminated C string.
