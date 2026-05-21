@@ -66,10 +66,10 @@ The top ribbon is this set of dropdowns that are common in editors.
 
 <img width="298" height="253" alt="image" src="https://github.com/user-attachments/assets/0c240aba-d26d-4c9c-94af-a7ae542a5eae" />
 
-To activate this element, use `ribbonInit()`:
+To activate this element, use `tt_ribbonInit()`:
 
 ```C
-ribbonInit("config/ribbonConfig.txt");
+tt_ribbonInit("config/ribbonConfig.txt");
 ```
 
 It requires a configuration file which looks like this:
@@ -78,7 +78,7 @@ File, New, Save, Save As..., Open
 Edit, Undo, Redo, Cut, Copy, Paste
 View, Change Theme, GLFW
 ```
-Each row corresponds to a column in the ribbon, with name of the column being the first item of the row. There is only support for one dropdown layer (for example, some applications let you do File -> Preferences -> Key Settings. turtleTools ribbon does not support that extra sideways layer). If the ribbon configuration file is not found or `NULL` is passed in to `ribbonInit()`, then a default ribbon configuration will be used which is identical to the above example.
+Each row corresponds to a column in the ribbon, with name of the column being the first item of the row. There is only support for one dropdown layer (for example, some applications let you do File -> Preferences -> Key Settings. turtleTools ribbon does not support that extra sideways layer). If the ribbon configuration file is not found or `NULL` is passed in to `tt_ribbonInit()`, then a default ribbon configuration will be used which is identical to the above example.
 
 In order to detect within the program when the user selects one of these options, there is an example function written in [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) called parseRibbonOutput:
 ```C
@@ -167,7 +167,7 @@ list_t *ribbonConfig = list_init();
 list_append(ribbonConfig, (unitype) "File, New, Save, Save As..., Open", 's');
 list_append(ribbonConfig, (unitype) "Edit, Undo, Redo, Cut, Copy, Paste", 's');
 list_append(ribbonConfig, (unitype) "View, Change Theme, GLFW", 's');
-ribbonInitList(ribbonConfig);
+tt_ribbonInitList(ribbonConfig);
 ```
 
 The list must contain only strings, each item in the list substitutes a line in a configuration file.
@@ -179,7 +179,7 @@ The list must contain only strings, each item in the list substitutes a line in 
 The turtleTools popup element is not a general purpose popup (those can be easily constructed using existing turtleTools elements), but is instead a special popup that automatically activates when the user presses the [X] to close the window. The popup also requires a configuration file to initialise.
 
 ```C
-popupInit("config/popupConfig.txt");
+tt_popupInit("config/popupConfig.txt");
 ```
 
 popupConfig.txt:
@@ -226,7 +226,7 @@ list_t *popupConfig = list_init();
 list_append(popupConfig, (unitype) "Are you sure you want to close?", 's');
 list_append(popupConfig, (unitype) "Cancel", 's');
 list_append(popupConfig, (unitype) "Close", 's');
-popupInitList(popupConfig);
+tt_popupInitList(popupConfig);
 ```
 
 The list must contain only strings, each item in the list substitutes a line in a configuration file.
