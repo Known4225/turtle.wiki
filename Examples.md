@@ -176,7 +176,7 @@ int main(int argc, char *argv[]) {
 
 int main(int argc, char *argv[]) {
     /* Initialise window */
-    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_MONITOR_WIDTH, TURTLE_WINDOW_MONITOR_HEIGHT, "draw mouse demo");
+    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "draw mouse demo");
     /* initialise turtle */
     turtleInit(window, -320, -180, 320, 180);
     /* initialise turtleText */
@@ -223,7 +223,7 @@ int main(int argc, char *argv[]) {
 
 int main(int argc, char *argv[]) {
     /* Initialise window */
-    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_MONITOR_WIDTH, TURTLE_WINDOW_MONITOR_HEIGHT, "dialog demo");
+    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "dialog demo");
     /* initialise turtle */
     turtleInit(window, -320, -180, 320, 180);
     /* initialise turtleText */
