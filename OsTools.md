@@ -233,7 +233,9 @@ To find available cameras, use the function `osToolsCameraList()`. This function
 - Camera Height
 - Camera Frames per Second
 
-For each camera found on the system. To clarify, to loop over the names of cameras on the system loop over every fourth element of this list.
+For each camera found on the system.
+
+To loop over the names of cameras on the system loop over every fourth element of this list.
 ```C
 list_t *cameras = osToolsCameraList();
 for (int32_t i = 0; i < cameras -> length; i += 4) {
