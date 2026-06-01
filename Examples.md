@@ -47,26 +47,10 @@ int main(int argc, char *argv[]) {
 #include <time.h>
 
 int main(int argc, char *argv[]) {
-    /* Initialise glfw */
-    if (!glfwInit()) {
-        return -1;
-    }
-    glfwWindowHint(GLFW_SAMPLES, 4); // MSAA (Anti-Aliasing) with 4 samples (must be done before window is created)
-
-    /* Create a windowed mode window and its OpenGL context */
-    const GLFWvidmode *monitorSize = glfwGetVideoMode(glfwGetPrimaryMonitor());
-    int32_t windowHeight = monitorSize -> height;
-    GLFWwindow *window = glfwCreateWindow(windowHeight * 16 / 9, windowHeight, "turtle demo", NULL, NULL);
-    if (!window) {
-        glfwTerminate();
-        return -1;
-    }
-    glfwMakeContextCurrent(window);
-    glfwSetWindowSizeLimits(window, windowHeight * 16 / 9 * 0.4, windowHeight * 0.4, windowHeight * 16 / 9, windowHeight);
-
+    /* Initialise window */
+    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "draw mouse demo");
     /* initialise turtle */
     turtleInit(window, -320, -180, 320, 180);
-    glfwSetWindowSize(window, windowHeight * 16 / 9 * 0.85, monitorSize -> height * 0.85); // doing it this way ensures the window spawns in the top left of the monitor and fixes resizing limits
 
     uint32_t tps = 60; // ticks per second (locked to fps in this case)
     uint64_t tick = 0; // count number of ticks since application started
@@ -104,26 +88,10 @@ int main(int argc, char *argv[]) {
 #include <time.h>
 
 int main(int argc, char *argv[]) {
-    /* Initialise glfw */
-    if (!glfwInit()) {
-        return -1;
-    }
-    glfwWindowHint(GLFW_SAMPLES, 4); // MSAA (Anti-Aliasing) with 4 samples (must be done before window is created)
-
-    /* Create a windowed mode window and its OpenGL context */
-    const GLFWvidmode *monitorSize = glfwGetVideoMode(glfwGetPrimaryMonitor());
-    int32_t windowHeight = monitorSize -> height;
-    GLFWwindow *window = glfwCreateWindow(windowHeight * 16 / 9, windowHeight, "turtle demo", NULL, NULL);
-    if (!window) {
-        glfwTerminate();
-        return -1;
-    }
-    glfwMakeContextCurrent(window);
-    glfwSetWindowSizeLimits(window, windowHeight * 16 / 9 * 0.4, windowHeight * 0.4, windowHeight * 16 / 9, windowHeight);
-
+    /* Initialise window */
+    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "draw mouse demo");
     /* initialise turtle */
     turtleInit(window, -320, -180, 320, 180);
-    glfwSetWindowSize(window, windowHeight * 16 / 9 * 0.85, monitorSize -> height * 0.85); // doing it this way ensures the window spawns in the top left of the monitor and fixes resizing limits
 
     uint32_t tps = 60; // ticks per second (locked to fps in this case)
     uint64_t tick = 0; // count number of ticks since application started
