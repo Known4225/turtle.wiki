@@ -238,33 +238,16 @@ int main(int argc, char *argv[]) {
 #include <time.h>
 
 int main(int argc, char *argv[]) {
-    /* Initialise glfw */
-    if (!glfwInit()) {
-        return -1;
-    }
-    glfwWindowHint(GLFW_SAMPLES, 4); // MSAA (Anti-Aliasing) with 4 samples (must be done before window is created)
-
-    /* Create a windowed mode window and its OpenGL context */
-    const GLFWvidmode *monitorSize = glfwGetVideoMode(glfwGetPrimaryMonitor());
-    int32_t windowHeight = monitorSize -> height;
-    GLFWwindow *window = glfwCreateWindow(windowHeight * 16 / 9, windowHeight, "turtle demo", NULL, NULL);
-    if (!window) {
-        glfwTerminate();
-        return -1;
-    }
-    glfwMakeContextCurrent(window);
-    glfwSetWindowSizeLimits(window, windowHeight * 16 / 9 * 0.4, windowHeight * 0.4, windowHeight * 16 / 9, windowHeight);
-
+    /* Initialise window */
+    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_MONITOR_WIDTH, TURTLE_WINDOW_MONITOR_HEIGHT, "dialog demo");
     /* initialise turtle */
     turtleInit(window, -320, -180, 320, 180);
-    glfwSetWindowSize(window, windowHeight * 16 / 9 * 0.85, monitorSize -> height * 0.85); // doing it this way ensures the window spawns in the top left of the monitor and fixes resizing limits
     /* initialise turtleText */
     turtleTextInit("config/roberto.tgl");
 
     uint32_t tps = 60; // ticks per second (locked to fps in this case)
     uint64_t tick = 0; // count number of ticks since application started
     clock_t start, end;
-
     char dialog[][128] = {
         "Hey it's nice to meet you",
         "This world is imperfect.",
@@ -274,27 +257,46 @@ int main(int argc, char *argv[]) {
         "and make it as beautiful as me!",
         "14 hours of gameplay later",
         "Lysanderoth! You were behind all this?",
-        "Yes it was I. My machinations lay undetected for years for I am a master of deception",
+        "Yes it was I. My machinations lay undetected for years\nfor I am a master of deception",
+    };
+    uint8_t color[][3] = {
+        140, 140, 255,
+        255, 80, 80,
+        140, 140, 255,
+        255, 80, 80,
+        140, 140, 255,
+        255, 80, 80,
+        160, 160, 160,
+        255, 40, 140,
+        255, 80, 80,
     };
     int32_t dialogLength = sizeof(dialog) / 128;
     int32_t dialogIndex = 0;
     int32_t mouseFlag = 0;
+    char text[8][128];
 
     while (turtle.close == 0) {
         start = clock();
         turtleClear(); // clear the screen
         turtlePenColor(60, 60, 60);
         turtleRectangle(-320, -110, 320, -180);
-        if (dialogIndex == 0 || dialogIndex == 2 || dialogIndex == 4) {
-            turtlePenColor(140, 140, 255);
-        } else if (dialogIndex == 6) {
-            turtlePenColor(160, 160, 160);
-        } else if (dialogIndex == 7) {
-            turtlePenColor(255, 40, 140);
-        } else {
-            turtlePenColor(255, 80, 80);
+        turtlePenColor(color[dialogIndex][0], color[dialogIndex][1], color[dialogIndex][2]);
+        int32_t lines = 0;
+        int32_t next = 0;
+        for (int32_t i = 0; i < strlen(dialog[dialogIndex]); i++) {
+            text[lines][next] = dialog[dialogIndex][i];
+            if (dialog[dialogIndex][i] == '\n') {
+                text[lines][next] = '\0';
+                lines++;
+                next = -1;
+            }
+            next++;
         }
-        turtleTextWriteString(dialog[dialogIndex], -305, -130, 12, 0);
+        text[lines][next] = '\0';
+        lines++;
+        for (int32_t i = 0; i < lines; i++) {
+            turtleTextWriteUnicode(text[i], -305, -130 - i * 20, 12, 0);
+        }
         if (turtleMouseDown()) {
             if (mouseFlag == 0) {
                 dialogIndex++;
