@@ -61,7 +61,7 @@ int main(int argc, char *argv[]) {
 
     while (turtle.close == 0) {
         start = clock();
-        turtleGetMouseCoords();
+        turtleGetMouseCoordinates();
         turtleGoto(turtle.mouseX, turtle.mouseY);
         if (turtleMouseDown()) {
             turtlePenDown();
