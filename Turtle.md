@@ -115,7 +115,7 @@ To load and display a texture, use the functions `turtleTextureLoad()` and `turt
 turtle_texture_t empvImage = turtleTextureLoad("images/EMPV.png");
 while (turtle.close == 0) {
     turtleClear(); // clear the screen
-    turtleTexture(empvImage, -144, -81, 144, 81, 0, 255, 255, 255); // draw texture
+    turtleTexture(empvImage, -144, -81, 144, 81, 0); // draw texture
     turtleUpdate(); // update the screen
     end = clock();
     while ((double) (end - start) / CLOCKS_PER_SEC < (1.0 / tps)) {
@@ -129,7 +129,7 @@ while (turtle.close == 0) {
 
 The `turtleTextureLoad` function uses [`stb_image`](https://github.com/nothings/stb) under the hood. This means that all image formats supported by `stb_image` should work.
 
-The `turtleTexture` function creates a rectangle image to map the texture on to. The texture will stretch to fit the dimensions of the rectangle. You can also rotate the texture with the `rot` parameter (0 is not rotated, angle is in degrees using a bearing system). The `color` parameters (r, g, and b) should be set to `255` to display the image normally. I'm honestly probably going to remove them because who wants to only render the red parts of an image.
+The `turtleTexture` function creates a rectangle image to map the texture on to. The texture will stretch to fit the dimensions of the rectangle. You can also rotate the texture with the `rot` parameter (0 is not rotated, angle is in degrees using a bearing system).
 
 You can also free a texture using `turtleTextureUnload()`
 
