@@ -127,7 +127,7 @@ while (turtle.close == 0) {
 
 <img width="768" height="446" alt="image" src="https://github.com/user-attachments/assets/c96c2cc1-c9fe-44e9-96f6-a710a03bf302" />
 
-The `turtleTextureLoad` function uses [`stb_image`](https://github.com/nothings/stb) under the hood. This means that all image formats supported by `stb_image` should work.
+The `turtleTextureLoad` function uses [`stb_image`](https://github.com/nothings/stb/blob/master/stb_image.h) under the hood. This means that all image formats supported by `stb_image` should work.
 
 The `turtleTexture` function creates a rectangle image to map the texture on to. The texture will stretch to fit the dimensions of the rectangle. You can also rotate the texture with the `rot` parameter (0 is not rotated, angle is in degrees using a bearing system).
 
