@@ -392,17 +392,23 @@ void init() {
 
 void render() {
     /* canvas */
-    // turtleTexture(self.transparentTexture, self.canvasX - self.canvasWidth / 2, self.canvasY + self.canvasHeight / 2, self.canvasX + self.canvasWidth / 2, self.canvasY - self.canvasHeight / 2, 0, 255, 255, 255);
-    turtleTexture(self.transparentTexture, (self.canvasX + self.editingX - self.canvasWidth / 2) * self.editingZoom, (self.canvasY + self.editingY + self.canvasHeight / 2) * self.editingZoom, (self.canvasX + self.editingX + self.canvasWidth / 2) * self.editingZoom, (self.canvasY + self.editingY - self.canvasHeight / 2) * self.editingZoom, 0, 255, 255, 255);
+    // turtleTexture(self.transparentTexture, self.canvasX - self.canvasWidth / 2, self.canvasY + self.canvasHeight / 2, self.canvasX + self.canvasWidth / 2, self.canvasY - self.canvasHeight / 2, 0);
+    turtleTexture(self.transparentTexture, (self.canvasX + self.editingX - self.canvasWidth / 2) * self.editingZoom, (self.canvasY + self.editingY + self.canvasHeight / 2) * self.editingZoom, (self.canvasX + self.editingX + self.canvasWidth / 2) * self.editingZoom, (self.canvasY + self.editingY - self.canvasHeight / 2) * self.editingZoom, 0);
     for (int32_t drawIndex = 0; drawIndex < self.draw -> length; drawIndex += DRAW_INDEX_NUMBER_OF_FIELDS) {
-        if (self.draw -> data[drawIndex + DRAW_INDEX_PEN_DOWN].i == 0) {
-            turtlePenUp();
-        }
-        turtleGoto((self.draw -> data[drawIndex + DRAW_INDEX_X].d + self.editingX + self.canvasX) * self.editingZoom, (self.draw -> data[drawIndex + DRAW_INDEX_Y].d + self.editingY + self.canvasY) * self.editingZoom);
-        turtlePenSize(self.draw -> data[drawIndex + DRAW_INDEX_SIZE].d * self.editingZoom);
-        turtlePenColorAlpha(self.draw -> data[drawIndex + DRAW_INDEX_RED].d, self.draw -> data[drawIndex + DRAW_INDEX_GREEN].d, self.draw -> data[drawIndex + DRAW_INDEX_BLUE].d, self.draw -> data[drawIndex + DRAW_INDEX_ALPHA].d);
-        if (self.draw -> data[drawIndex + DRAW_INDEX_PEN_DOWN].i) {
-            turtlePenDown();
+        if (self.draw -> data[drawIndex + DRAW_INDEX_PEN_DOWN].i == -1) {
+            /* draw texture */
+            turtleTexture(self.draw -> data[drawIndex + DRAW_INDEX_RED].i, self.draw -> data[drawIndex + DRAW_INDEX_ALPHA].d, self.draw -> data[drawIndex + DRAW_INDEX_SIZE].d, self.draw -> data[drawIndex + DRAW_INDEX_X].d, self.draw -> data[drawIndex + DRAW_INDEX_Y].d, 0);
+        } else {
+            /* draw annotations */
+            if (self.draw -> data[drawIndex + DRAW_INDEX_PEN_DOWN].i == 0) {
+                turtlePenUp();
+            }
+            turtleGoto((self.draw -> data[drawIndex + DRAW_INDEX_X].d + self.editingX + self.canvasX) * self.editingZoom, (self.draw -> data[drawIndex + DRAW_INDEX_Y].d + self.editingY + self.canvasY) * self.editingZoom);
+            turtlePenSize(self.draw -> data[drawIndex + DRAW_INDEX_SIZE].d * self.editingZoom);
+            turtlePenColorAlpha(self.draw -> data[drawIndex + DRAW_INDEX_RED].i, self.draw -> data[drawIndex + DRAW_INDEX_GREEN].i, self.draw -> data[drawIndex + DRAW_INDEX_BLUE].i, self.draw -> data[drawIndex + DRAW_INDEX_ALPHA].i);
+            if (self.draw -> data[drawIndex + DRAW_INDEX_PEN_DOWN].i) {
+                turtlePenDown();
+            }
         }
     }
     turtlePenUp();
@@ -537,9 +543,9 @@ void mouse() {
         if (self.keys[EDITOR_KEYS_LMB] == 0) {
             self.keys[EDITOR_KEYS_LMB] = 1;
             if (turtle.mouseX >= self.canvasX - self.canvasWidth / 2 && turtle.mouseX <= self.canvasX + self.canvasWidth / 2 && turtle.mouseY >= self.canvasY - self.canvasHeight / 2 && turtle.mouseY <= self.canvasY + self.canvasHeight / 2) {
-                list_append(self.draw, (unitype) self.redChannel -> value, 'i'); // DRAW_INDEX_RED
-                list_append(self.draw, (unitype) self.greenChannel -> value, 'i'); // DRAW_INDEX_GREEN
-                list_append(self.draw, (unitype) self.blueChannel -> value, 'i'); // DRAW_INDEX_BLUE
+                list_append(self.draw, (unitype) (uint8_t) self.redChannel -> value, 'i'); // DRAW_INDEX_RED
+                list_append(self.draw, (unitype) (uint8_t) self.greenChannel -> value, 'i'); // DRAW_INDEX_GREEN
+                list_append(self.draw, (unitype) (uint8_t) self.blueChannel -> value, 'i'); // DRAW_INDEX_BLUE
                 list_append(self.draw, (unitype) 0, 'i'); // DRAW_INDEX_ALPHA
                 list_append(self.draw, (unitype) self.sizeSlider -> value, 'd'); // DRAW_INDEX_SIZE
                 list_append(self.draw, (unitype) (turtle.mouseX / self.editingZoom - self.editingX - self.canvasX), 'd'); // DRAW_INDEX_X
@@ -549,10 +555,10 @@ void mouse() {
             }
         }
         if (self.drawing) {
-            list_append(self.draw, (unitype) self.redChannel -> value, 'd'); // DRAW_INDEX_RED
-            list_append(self.draw, (unitype) self.greenChannel -> value, 'd'); // DRAW_INDEX_GREEN
-            list_append(self.draw, (unitype) self.blueChannel -> value, 'd'); // DRAW_INDEX_BLUE
-            list_append(self.draw, (unitype) 0.0, 'd'); // DRAW_INDEX_ALPHA
+            list_append(self.draw, (unitype) (uint8_t) self.redChannel -> value, 'i'); // DRAW_INDEX_RED
+            list_append(self.draw, (unitype) (uint8_t) self.greenChannel -> value, 'i'); // DRAW_INDEX_GREEN
+            list_append(self.draw, (unitype) (uint8_t) self.blueChannel -> value, 'i'); // DRAW_INDEX_BLUE
+            list_append(self.draw, (unitype) 0, 'i'); // DRAW_INDEX_ALPHA
             list_append(self.draw, (unitype) self.sizeSlider -> value, 'd'); // DRAW_INDEX_SIZE
             list_append(self.draw, (unitype) (turtle.mouseX / self.editingZoom - self.editingX - self.canvasX), 'd'); // DRAW_INDEX_X
             list_append(self.draw, (unitype) (turtle.mouseY / self.editingZoom - self.editingY - self.canvasY), 'd'); // DRAW_INDEX_Y
@@ -608,6 +614,33 @@ void mouse() {
     }
 }
 
+int32_t loadImage(char *filename) {
+    turtle_texture_t texture = turtleTextureLoad(filename);
+    if (texture == -1) {
+        return -1;
+    }
+    turtleTexturePrint(texture);
+    int32_t width = turtleTextureGetWidth(texture);
+    int32_t height = turtleTextureGetHeight(texture);
+    double aspect = (double) width / height;
+    /* fit to screen */
+    double clampHeight;
+    if (aspect > self.canvasX / self.canvasY) {
+        clampHeight = self.canvasWidth / aspect / 2;
+    } else {
+        clampHeight = self.canvasHeight / 2;
+    }
+    list_append(self.draw, (unitype) texture, 'i'); // DRAW_INDEX_RED (special - texture handle)
+    list_append(self.draw, (unitype) width, 'i'); // DRAW_INDEX_GREEN (special - width)
+    list_append(self.draw, (unitype) height, 'i'); // DRAW_INDEX_BLUE (special - height)
+    list_append(self.draw, (unitype) (self.canvasX - clampHeight * aspect), 'd'); // DRAW_INDEX_ALPHA (special - x1)
+    list_append(self.draw, (unitype) (self.canvasY - clampHeight), 'd'); // DRAW_INDEX_SIZE (special - y1)
+    list_append(self.draw, (unitype) (self.canvasX + clampHeight * aspect), 'd'); // DRAW_INDEX_X (special - x2)
+    list_append(self.draw, (unitype) (self.canvasY + clampHeight), 'd'); // DRAW_INDEX_Y (special - y2)
+    list_append(self.draw, (unitype) -1, 'i'); // DRAW_INDEX_PEN_DOWN (special - signifier)
+    return 0;
+}
+
 void parseRibbonOutput() {
     if (tt_ribbon.output[0] == 0) {
         return;
@@ -616,6 +649,12 @@ void parseRibbonOutput() {
     if (tt_ribbon.output[1] == 0) { // File
         if (tt_ribbon.output[2] == 1) { // New
             list_clear(osToolsFileDialog.selectedFilenames);
+            for (int32_t drawIndex = 0; drawIndex < self.draw -> length; drawIndex += DRAW_INDEX_NUMBER_OF_FIELDS) {
+                if (self.draw -> data[drawIndex + DRAW_INDEX_PEN_DOWN].i == -1) {
+                    /* unload texture */
+                    turtleTextureUnload(self.draw -> data[drawIndex + DRAW_INDEX_RED].i);
+                }
+            }
             list_clear(self.draw);
             printf("New\n");
         }
@@ -636,9 +675,10 @@ void parseRibbonOutput() {
         }
         if (tt_ribbon.output[2] == 4) { // Open
             list_clear(osToolsFileDialog.selectedFilenames);
-            if (osToolsFileDialogOpen(OSTOOLS_FILE_DIALOG_MULTIPLE_SELECT, OSTOOLS_FILE_DIALOG_FILE, "", NULL) != -1) {
-                printf("Loaded data from: ");
-                list_print(osToolsFileDialog.selectedFilenames);
+            if (osToolsFileDialogOpen(OSTOOLS_FILE_DIALOG_SINGLE_SELECT, OSTOOLS_FILE_DIALOG_FILE, "", NULL) != -1) {
+                if (loadImage(osToolsFileDialog.selectedFilenames -> data[0].s)) {
+                    printf("Failed to load image %s\n", osToolsFileDialog.selectedFilenames -> data[0].s);
+                }
             }
         }
     }
@@ -667,7 +707,7 @@ void parseRibbonOutput() {
 
 int main(int argc, char *argv[]) {
     /* Initialise window */
-    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "draw mouse demo");
+    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "image editor demo");
     /* initialise turtle */
     turtleInit(window, -320, -180, 320, 180);
     /* initialise turtleText */
