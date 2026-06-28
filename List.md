@@ -43,29 +43,29 @@ To add items to the list, use `list_append()`. You'll need to cast your item to 
 ```C
 list_append(newList, (unitype) 0, 'i'); // adds 0 to the list as an integer
 ```
-Rather than remember which characters correspond to which types (some of which are very unintuitive), you can use elements from the `list_type_t` enum defined in [list.h](https://github.com/Known4225/turtle/blob/development/include/list.h):
+Rather than remember which characters correspond to which types (some of which are very unintuitive), you can use elements from the following enum defined in [list.h](https://github.com/Known4225/turtle/blob/development/include/list.h):
 ```C
-typedef enum {
-    LIST_TYPE_BOOL = 'b',
-    LIST_TYPE_CHAR = 'c',
-    LIST_TYPE_INT8 = 'e',
-    LIST_TYPE_UINT8 = 'b',
-    LIST_TYPE_INT16 = 'j',
-    LIST_TYPE_UINT16 = 'h',
-    LIST_TYPE_INT32 = 'i',
-    LIST_TYPE_UINT32 = 'u',
-    LIST_TYPE_INT64 = 'm',
-    LIST_TYPE_UINT64 = 'l',
-    LIST_TYPE_FLOAT = 'f',
-    LIST_TYPE_DOUBLE = 'd',
-    LIST_TYPE_STRING = 's',
-    LIST_TYPE_POINTER = 'p',
-    LIST_TYPE_LIST = 'r',
-} list_type_t;
+enum {
+    UNITYPE_BOOL = 'b',
+    UNITYPE_CHAR = 'c',
+    UNITYPE_INT8 = 'e',
+    UNITYPE_UINT8 = 'b',
+    UNITYPE_INT16 = 'j',
+    UNITYPE_UINT16 = 'h',
+    UNITYPE_INT32 = 'i',
+    UNITYPE_UINT32 = 'u',
+    UNITYPE_INT64 = 'm',
+    UNITYPE_UINT64 = 'l',
+    UNITYPE_FLOAT = 'f',
+    UNITYPE_DOUBLE = 'd',
+    UNITYPE_STRING = 's',
+    UNITYPE_POINTER = 'p',
+    UNITYPE_LIST = 'r',
+};
 ```
 I recommend using these in list functions, but they are equivalent to the raw characters:
 ```C
-list_append(newList, (unitype) 0, LIST_TYPE_INT32); // adds 0 to the list as an integer
+list_append(newList, (unitype) 0, UNITYPE_INT32); // adds 0 to the list as an integer
 ```
 
 To get items out of a list, use
@@ -90,7 +90,7 @@ list_t *newList = list_init(); // create a new list
 Append to list:
 ```C
 list_append(newList, (unitype) 5.0, 'd'); // adds 5 to the list as an double
-list_append(newList, (unitype) 5.0, LIST_TYPE_DOUBLE); // adds 5 to the list as an double
+list_append(newList, (unitype) 5.0, UNITYPE_DOUBLE); // adds 5 to the list as an double
 ```
 
 Print a list:
@@ -106,7 +106,7 @@ list_fprint_emb(fp, list);
 Insert to list:
 ```C
 list_insert(newList, 5, (unitype) "hello", 's'); // insert the string "hello" at position 5 of the list
-list_insert(newList, 5, (unitype) "hello", LIST_TYPE_STRING); // insert the string "hello" at position 5 of the list
+list_insert(newList, 5, (unitype) "hello", UNITYPE_STRING); // insert the string "hello" at position 5 of the list
 ```
 
 Clear the list:
@@ -137,21 +137,21 @@ list_delete_range(newList, 2, 5); // deletes items 2, 3, and 4 from the list
 Find the index of an item in the list<sup>[[3]](#Appendix)</sup>:
 ```C
 list_find(newList, (unitype) "hello", 's'); // return first index of "hello" in the list
-list_find(newList, (unitype) "hello", LIST_TYPE_STRING); // return first index of "hello" in the list
+list_find(newList, (unitype) "hello", UNITYPE_STRING); // return first index of "hello" in the list
 list_index(newList, (unitype) "hello", 's'); // return first index of "hello" in the list
-list_index(newList, (unitype) "hello", LIST_TYPE_STRING); // return first index of "hello" in the list
+list_index(newList, (unitype) "hello", UNITYPE_STRING); // return first index of "hello" in the list
 ```
 
 Count how many instances of a particular item in a list:
 ```C
 list_count(newList, (unitype) 10.0, 'd'); // return the number of times 10.0 is in the list
-list_count(newList, (unitype) 10.0, LIST_TYPE_DOUBLE); // return the number of times 10.0 is in the list
+list_count(newList, (unitype) 10.0, UNITYPE_DOUBLE); // return the number of times 10.0 is in the list
 ```
 
 Find and remove first instance of an item in a list<sup>[[3]](#Appendix)</sup>:
 ```C
 list_remove(newList, (unitype) 256, 'i'); // removes the first instance of 256 in the list
-list_remove(newList, (unitype) 256, LIST_TYPE_INT32); // removes the first instance of 256 in the list
+list_remove(newList, (unitype) 256, UNITYPE_INT32); // removes the first instance of 256 in the list
 ```
 
 Sort the list in place:
