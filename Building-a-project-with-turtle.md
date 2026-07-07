@@ -146,7 +146,7 @@ You should see a window appear:
 
 ## Editing the Project
 
-Changes to the turtle.c code will have to be recompiled to reflect changes in the application using `make rel`. But you won't have to recompile the library (`make lib`) unless you edit the `turtle.h` file.
+Changes to the `turtle.c` code will have to be recompiled to reflect changes in the application using `make rel`. But you won't have to recompile the library (`make lib`) unless you edit the `turtle.h` file.
 
 ## Library vs Source
 
