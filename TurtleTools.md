@@ -413,7 +413,7 @@ The scaling scheme of the dial determines the change in the variable to dial the
 The dial can also be right clicked to reset it to a default value which is the value of the variable when `tt_dialInit()` was called.
 
 The value of the dial is displayed according to the `Display` argument of the `tt_dialInit` function. This can be left as NULL for default display, which displays the value of the dial multiplied by the `Render Multiplier` as an integer. The `Display` argument allows this to be customised.
-```
+```C
 tt_dialInit("Dial", NULL, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, "%.1fmm", 1);
 ```
 
