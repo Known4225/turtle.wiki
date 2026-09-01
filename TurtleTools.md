@@ -386,7 +386,7 @@ The dial comes in two styles.
 
 | Default | Speedometer |
 | ------- | ----------- |
-| <img width="82" height="108" alt="image" src="https://github.com/user-attachments/assets/eb83972e-ee03-4638-8ca5-60fd1e47efcc" /> | <img width="110" height="116" alt="image" src="https://github.com/user-attachments/assets/62cc6a02-7a73-4d32-b85b-1cf91df1d451" /> |
+| <img width="97" height="101" alt="image" src="https://github.com/user-attachments/assets/a694a9a2-5692-4b2f-b80c-a2782454dc33" /> | <img width="110" height="116" alt="image" src="https://github.com/user-attachments/assets/62cc6a02-7a73-4d32-b85b-1cf91df1d451" /> |
 
 Creating a dial requires the following parameters:
 - A label (string) (can be NULL for no label)
