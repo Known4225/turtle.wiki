@@ -384,8 +384,8 @@ Additionally, setting the value of the variable to `0` in the program by any mea
 
 The dial comes in two styles.
 
-| Default |
-| ------- |
+| Default | Speedometer |
+| ------- | ----------- |
 | <img width="82" height="108" alt="image" src="https://github.com/user-attachments/assets/eb83972e-ee03-4638-8ca5-60fd1e47efcc" /> | <img width="110" height="116" alt="image" src="https://github.com/user-attachments/assets/62cc6a02-7a73-4d32-b85b-1cf91df1d451" /> |
 
 Creating a dial requires the following parameters:
