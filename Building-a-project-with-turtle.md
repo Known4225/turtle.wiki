@@ -188,7 +188,7 @@ If you are using windows, I would still recommend [getting w64devkit](#building-
 ## Emscripten
 
 The Emscripten compiler can take C code and turn it into webassembly that can run on the browser. There is also a [webassembly glfw port](https://github.com/pongasoft/emscripten-glfw) which can translate the glfw window library that turtle uses to a browser form. Note that not all turtle features work on browser.
-- Must osTools features will not work
+- Most osTools features will not work
 - Must compile with TURTLE_ENABLE_TEXTURES (fixed function pipeline like `glBegin` are not supported in WebGL)
 - Cannot compile using static library (must use TURTLE_IMPLEMENTATION macro in source)
 - Textures must be loaded with GL_RGBA (this is a bug that I can't figure out how to fix)
