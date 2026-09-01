@@ -34,7 +34,7 @@ You can instead type `make winrel` to automate this command.
 
 You can now run `turtle.exe`, you should see this window appear:
 
-<img width="768" height="447" alt="image" src="https://github.com/user-attachments/assets/5b0b874b-d479-4fb8-bdc4-75991a22fcb7" />
+<img width="1631" height="932" alt="image" src="https://github.com/user-attachments/assets/4bc6831c-b1ae-4bc4-afca-24046c8abe9a" />
 
 ## Building the Library
 
@@ -142,7 +142,7 @@ $ ./turtle.o
 
 You should see a window appear:
 
-<img width="768" height="444" alt="image" src="https://github.com/user-attachments/assets/5f27eb0e-e03a-472d-9a0a-04b8cd123aee" />
+<img width="1480" height="859" alt="image" src="https://github.com/user-attachments/assets/4dd68c8a-7cc3-4790-8d5b-47f67997abb2" />
 
 ## Editing the Project
 
