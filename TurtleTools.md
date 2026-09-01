@@ -350,7 +350,7 @@ The turtleTools switch comes in four forms:
 
 | Default | Sideswipe | Checkbox | Xbox |
 | ------- | --------- | -------- | ---- |
-| <img width="117" height="87" alt="image" src="https://github.com/user-attachments/assets/41843fe1-c4cc-44e0-9772-d42e665f89fe" /> | <img width="281" height="52" alt="image" src="https://github.com/user-attachments/assets/15f337d7-fbd7-4a21-b01f-fe93617c17ea" /> | <img width="202" height="41" alt="image" src="https://github.com/user-attachments/assets/efe72f7b-4fc3-4570-956f-c03a5b4764dd" /> | <img width="130" height="40" alt="image" src="https://github.com/user-attachments/assets/18e12b8b-0b26-43ff-a468-04ac6750f478" /> |
+| <img width="117" height="87" alt="image" src="https://github.com/user-attachments/assets/41843fe1-c4cc-44e0-9772-d42e665f89fe" /> | <img width="250" height="46" alt="image" src="https://github.com/user-attachments/assets/614ad6ec-ce89-4dbf-9f79-0c718bdd98bb" /> | <img width="202" height="41" alt="image" src="https://github.com/user-attachments/assets/efe72f7b-4fc3-4570-956f-c03a5b4764dd" /> | <img width="130" height="40" alt="image" src="https://github.com/user-attachments/assets/18e12b8b-0b26-43ff-a468-04ac6750f478" /> |
 
 Creating a switch requires the following parameters:
 - A label (string) (can be NULL for no label)
@@ -386,7 +386,7 @@ The dial comes in two styles.
 
 | Default |
 | ------- |
-| <img width="82" height="108" alt="image" src="https://github.com/user-attachments/assets/eb83972e-ee03-4638-8ca5-60fd1e47efcc" /> |
+| <img width="82" height="108" alt="image" src="https://github.com/user-attachments/assets/eb83972e-ee03-4638-8ca5-60fd1e47efcc" /> | <img width="110" height="116" alt="image" src="https://github.com/user-attachments/assets/62cc6a02-7a73-4d32-b85b-1cf91df1d451" /> |
 
 Creating a dial requires the following parameters:
 - A label (string) (can be NULL for no label)
