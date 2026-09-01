@@ -476,6 +476,10 @@ By default the scrollbar doesn't do anything except change the value of the outp
 
 The context menu is a unique element. It works like a static standalone dropdown and it's typically used as a menu that pops up by right clicking a space or element.
 
+| Default |
+| ------- |
+| <img width="171" height="382" alt="image" src="https://github.com/user-attachments/assets/a8b9f99d-4a26-4f8b-b5f5-1775bb82ed47" /> |
+
 Creating a context requires the following parameters:
 - A list of options (a [list](https://github.com/Known4225/turtle/wiki/List) of all strings)
 - A pointer to a variable of type `int32_t`, which is used as the output of the context (can be NULL)
@@ -528,7 +532,7 @@ The dropdown has only one style
 
 | Default |
 | ------- |
-| <img width="176" height="300" alt="image" src="https://github.com/user-attachments/assets/1a2985b3-a097-40a1-a714-382c7bf15aea" /> |
+| <img width="176" height="326" alt="image" src="https://github.com/user-attachments/assets/1fb62a98-d528-4773-a195-218052cc7bdc" /> |
 
 Creating a dropdown requires the following parameters:
 - A label (string) (can be NULL for no label)
