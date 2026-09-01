@@ -382,7 +382,7 @@ Additionally, setting the value of the variable to `0` in the program by any mea
 
 # Dial
 
-There is only one style for the dial.
+The dial comes in two styles.
 
 | Default |
 | ------- |
@@ -390,17 +390,18 @@ There is only one style for the dial.
 
 Creating a dial requires the following parameters:
 - A label (string) (can be NULL for no label)
-- A pointer to a variable of type `double`, which is used as the output of the dial (can be NULL)
+- A pointer to a variable of type `int32_t`, which is used as the output of the dial (can be NULL)
 - A scaling scheme, either `TT_DIAL_LINEAR`, `TT_DIAL_LOG`, or `TT_DIAL_EXP`
 - X coordinate (center)
 - Y coordinate (center)
 - Size (in coordinates)
 - Lower bound (minimum value of the variable)
 - Upper bound (maximum value of the variable)
-- Render Factor (scales the output variable for the display of the value of the dial)
+- Display (printf format, can be NULL)
+- Render Multiplier (scales the output variable for the display of the value of the dial)
 ```C
 double dialVar = 0.0;
-tt_dialInit("Dial", &dialVar, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, 1);
+tt_dialInit("Dial", &dialVar, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, NULL, 1);
 ```
 
 The dial reflects the value of the variable parameter. If you change the value through code, the dial will update to reflect the new value. The value of the variable is also changed by the user interacting with the dial itself.
@@ -411,11 +412,12 @@ The scaling scheme of the dial determines the change in the variable to dial the
 
 The dial can also be right clicked to reset it to a default value which is the value of the variable when `tt_dialInit()` was called.
 
-Despite the dial's minimum and maximum values being of the `double` type, the dial will always round this variable to the nearest whole number, and will snap the dial's angle accordingly. If you want to avoid snapping, you can use the `Render Factor` parameter, which multiplies the value of the variable parameter before displaying it. The displayed number will always be a whole number though. You can disable the displayed number by setting the `Render Factor` parameter to `0`, then if you want to you can write the text manually with a `turtleTextWriteString()` call:
-```C
-/* this line of code renders the dial's variable (divided by 1000) with two decimal places */
-turtleTextWriteStringf(dial -> x + dial -> size + 3, dial -> y, dial -> size / 2.5, 0, "%.2lf", *(dialp -> variable) / 1000);
+The value of the dial is displayed according to the `Display` argument of the `tt_dialInit` function. This can be left as NULL for default display, which displays the value of the dial multiplied by the `Render Multiplier` as an integer. The `Display` argument allows this to be customised.
 ```
+tt_dialInit("Dial", NULL, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, "%.1fmm", 1);
+```
+
+To turn off the display, input `0` to the `Render Multiplier`.
 
 # Slider
 
