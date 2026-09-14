@@ -32,7 +32,7 @@ typedef union {
     list_t *list;
 } unitype;
 ```
-Note that the list uses stdint types like `uint32_t` rather than the standard C types like `unsigned int`. This is because standard C int types can have different sizes on different platforms.
+Note that the list uses stdint types like `uint32_t` rather than the standard C types like `unsigned int`. This is because standard C int types can have [different sizes on different platforms](https://stackoverflow.com/questions/14256695/why-does-sizeofint-vary-across-different-operating-systems).
 
 # Basic Functionality
 
