@@ -1,5 +1,7 @@
 ```C
 typedef struct {
+    _Atomic volatile int8_t lock;
+    int32_t ID;
     int32_t length;
     int32_t realLength;
     int8_t *type;
@@ -11,16 +13,16 @@ The list module or unitype list is a simple resizable array that can hold a vari
 
 ```C
 typedef union {
-    signed char ch;
+    char ch;
     bool bo;
     int8_t c;
     uint8_t b;
-    int16_t h;
+    int16_t hi;
     uint16_t hu;
     int32_t i;
     uint32_t u;
     int64_t li;
-    uint64_t l;
+    uint64_t lu;
     float f;
     double d; // i will stand by it. d should be double
     double lf;
