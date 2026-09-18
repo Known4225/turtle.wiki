@@ -48,35 +48,34 @@ int main(int argc, char *argv[]) {
 
 int main(int argc, char *argv[]) {
     /* Initialise window */
-    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "draw mouse demo");
+    GLFWwindow *window = turtle_create_window(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "draw mouse demo");
     /* initialise turtle */
-    turtleInit(window, -320, -180, 320, 180);
+    turtle_init(window, -320, -180, 320, 180);
 
     uint32_t tps = 60; // ticks per second (locked to fps in this case)
     uint64_t tick = 0; // count number of ticks since application started
     clock_t start, end;
 
-    turtlePenColor(0, 0, 0); // set color to black
-    turtlePenSize(10); // set size to 10
+    turtle_pen_color(0, 0, 0); // set color to black
+    turtle_pen_size(10); // set size to 10
 
     while (turtle.close == 0) {
         start = clock();
-        turtleGetMouseCoordinates();
-        turtleGoto(turtle.mouseX, turtle.mouseY);
-        if (turtleMouseDown()) {
-            turtlePenDown();
+        turtle_get_mouse_coordinates();
+        turtle_goto(turtle.mouseX, turtle.mouseY);
+        if (turtle_mouse_down()) {
+            turtle_pen_down();
         } else {
-            turtlePenUp();
+            turtle_pen_up();
         }
-        turtleUpdate(); // update the screen
+        turtle_update(); // update the screen
         end = clock();
         while ((double) (end - start) / CLOCKS_PER_SEC < (1.0 / tps)) {
             end = clock();
         }
         tick++;
     }
-    turtleFree();
-    glfwTerminate();
+    turtle_free();
 }
 ```
 
@@ -89,47 +88,46 @@ int main(int argc, char *argv[]) {
 
 int main(int argc, char *argv[]) {
     /* Initialise window */
-    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "controls demo");
+    GLFWwindow *window = turtle_create_window(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "controls demo");
     /* initialise turtle */
-    turtleInit(window, -320, -180, 320, 180);
+    turtle_init(window, -320, -180, 320, 180);
 
     uint32_t tps = 60; // ticks per second (locked to fps in this case)
     uint64_t tick = 0; // count number of ticks since application started
     clock_t start, end;
 
-    turtlePenColor(0, 0, 0); // set color to black
-    turtlePenSize(50); // set size to 10
+    turtle_pen_color(0, 0, 0); // set color to black
+    turtle_pen_size(50); // set size to 10
     double ballX = 0;
     double ballY = 0;
     double ballSpeed = 5.0;
 
     while (turtle.close == 0) {
         start = clock();
-        if (turtleKeyPressed(GLFW_KEY_UP)) {
+        if (turtle_key_pressed(GLFW_KEY_UP)) {
             ballY += ballSpeed;
         }
-        if (turtleKeyPressed(GLFW_KEY_DOWN)) {
+        if (turtle_key_pressed(GLFW_KEY_DOWN)) {
             ballY -= ballSpeed;
         }
-        if (turtleKeyPressed(GLFW_KEY_RIGHT)) {
+        if (turtle_key_pressed(GLFW_KEY_RIGHT)) {
             ballX += ballSpeed;
         }
-        if (turtleKeyPressed(GLFW_KEY_LEFT)) {
+        if (turtle_key_pressed(GLFW_KEY_LEFT)) {
             ballX -= ballSpeed;
         }
-        turtleClear(); // clear the screen
-        turtleGoto(ballX, ballY);
-        turtlePenDown();
-        turtlePenUp();
-        turtleUpdate(); // update the screen
+        turtle_clear(); // clear the screen
+        turtle_goto(ballX, ballY);
+        turtle_pen_down();
+        turtle_pen_up();
+        turtle_update(); // update the screen
         end = clock();
         while ((double) (end - start) / CLOCKS_PER_SEC < (1.0 / tps)) {
             end = clock();
         }
         tick++;
     }
-    turtleFree();
-    glfwTerminate();
+    turtle_free();
 }
 ```
 
