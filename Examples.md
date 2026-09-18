@@ -144,41 +144,40 @@ int main(int argc, char *argv[]) {
 
 int main(int argc, char *argv[]) {
     /* Initialise window */
-    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "draw mouse demo");
+    GLFWwindow *window = turtle_create_window(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "draw mouse demo");
     /* initialise turtle */
-    turtleInit(window, -320, -180, 320, 180);
-    /* initialise turtleText */
-    turtleTextInit("config/roberto.tgl");
+    turtle_init(window, -320, -180, 320, 180);
+    /* initialise turtle_text */
+    turtle_text_init("config/roberto.tgl");
 
     uint32_t tps = 60; // ticks per second (locked to fps in this case)
     uint64_t tick = 0; // count number of ticks since application started
     clock_t start, end;
 
-    turtlePenColor(0, 0, 0);
-    turtlePenSize(0.5);
+    turtle_pen_color(0, 0, 0);
+    turtle_pen_size(0.5);
 
     while (turtle.close == 0) {
         start = clock();
-        turtleClear(); // clear the screen
-        turtleGetMouseCoordinates();
-        turtleGoto(turtle.mouseX - 3, turtle.mouseY);
-        turtlePenDown();
-        turtleGoto(turtle.mouseX + 3, turtle.mouseY);
-        turtlePenUp();
-        turtleGoto(turtle.mouseX, turtle.mouseY - 3);
-        turtlePenDown();
-        turtleGoto(turtle.mouseX, turtle.mouseY + 3);
-        turtlePenUp();
-        turtleTextWriteStringf(turtle.mouseX + 2, turtle.mouseY + 6, 5, 0, "%.2lf, %.2lf", turtle.mouseX, turtle.mouseY);
-        turtleUpdate(); // update the screen
+        turtle_clear(); // clear the screen
+        turtle_get_mouse_coordinates();
+        turtle_goto(turtle.mouseX - 3, turtle.mouseY);
+        turtle_pen_down();
+        turtle_goto(turtle.mouseX + 3, turtle.mouseY);
+        turtle_pen_up();
+        turtle_goto(turtle.mouseX, turtle.mouseY - 3);
+        turtle_pen_down();
+        turtle_goto(turtle.mouseX, turtle.mouseY + 3);
+        turtle_pen_up();
+        turtle_text_write_stringf(turtle.mouseX + 2, turtle.mouseY + 6, 5, 0, "%.2lf, %.2lf", turtle.mouseX, turtle.mouseY);
+        turtle_update(); // update the screen
         end = clock();
         while ((double) (end - start) / CLOCKS_PER_SEC < (1.0 / tps)) {
             end = clock();
         }
         tick++;
     }
-    turtleFree();
-    glfwTerminate();
+    turtle_free();
 }
 ```
 
@@ -191,11 +190,11 @@ int main(int argc, char *argv[]) {
 
 int main(int argc, char *argv[]) {
     /* Initialise window */
-    GLFWwindow *window = turtleCreateWindow(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "dialog demo");
+    GLFWwindow *window = turtle_create_window(TURTLE_WINDOW_DEFAULT_WIDTH, TURTLE_WINDOW_DEFAULT_HEIGHT, "dialog demo");
     /* initialise turtle */
-    turtleInit(window, -320, -180, 320, 180);
-    /* initialise turtleText */
-    turtleTextInit("config/roberto.tgl");
+    turtle_init(window, -320, -180, 320, 180);
+    /* initialise turtle_text */
+    turtle_text_init("config/roberto.tgl");
 
     uint32_t tps = 60; // ticks per second (locked to fps in this case)
     uint64_t tick = 0; // count number of ticks since application started
@@ -229,10 +228,10 @@ int main(int argc, char *argv[]) {
 
     while (turtle.close == 0) {
         start = clock();
-        turtleClear(); // clear the screen
-        turtlePenColor(60, 60, 60);
-        turtleRectangle(-320, -110, 320, -180);
-        turtlePenColor(color[dialogIndex][0], color[dialogIndex][1], color[dialogIndex][2]);
+        turtle_clear(); // clear the screen
+        turtle_pen_color(60, 60, 60);
+        turtle_rectangle(-320, -110, 320, -180);
+        turtle_pen_color(color[dialogIndex][0], color[dialogIndex][1], color[dialogIndex][2]);
         int32_t lines = 0;
         int32_t next = 0;
         for (int32_t i = 0; i < strlen(dialog[dialogIndex]); i++) {
@@ -247,9 +246,9 @@ int main(int argc, char *argv[]) {
         text[lines][next] = '\0';
         lines++;
         for (int32_t i = 0; i < lines; i++) {
-            turtleTextWriteUnicode(text[i], -305, -130 - i * 20, 12, 0);
+            turtle_text_write_unicode(text[i], -305, -130 - i * 20, 12, 0);
         }
-        if (turtleMouseDown()) {
+        if (turtle_mouse_down()) {
             if (mouseFlag == 0) {
                 dialogIndex++;
                 mouseFlag = 1;
@@ -260,15 +259,14 @@ int main(int argc, char *argv[]) {
         } else {
             mouseFlag = 0;
         }
-        turtleUpdate(); // update the screen
+        turtle_update(); // update the screen
         end = clock();
         while ((double) (end - start) / CLOCKS_PER_SEC < (1.0 / tps)) {
             end = clock();
         }
         tick++;
     }
-    turtleFree();
-    glfwTerminate();
+    turtle_free();
 }
 ```
 
@@ -277,7 +275,7 @@ int main(int argc, char *argv[]) {
 ## Image Editor
 
 ```C
-// #define TURTLE_IMPLEMENTATION // exclude this line if compiling with -lturtle
+#define TURTLE_IMPLEMENTATION // exclude this line if compiling with -lturtle
 #include "turtle.h"
 #include <time.h>
 
