@@ -9,15 +9,15 @@ See [this](https://github.com/Known4225/turtle/wiki/Building-a-project-with-turt
 - Modules
   - [list](https://github.com/Known4225/turtle/wiki/List)
   - [turtle](https://github.com/Known4225/turtle/wiki/Turtle)
-  - [turtleText](https://github.com/Known4225/turtle/wiki/TurtleText)
-  - [turtleTools](https://github.com/Known4225/turtle/wiki/TurtleTools)
-  - [osTools](https://github.com/Known4225/turtle/wiki/OsTools)
+  - [turtle_text](https://github.com/Known4225/turtle/wiki/TurtleText)
+  - [turtle_tools](https://github.com/Known4225/turtle/wiki/TurtleTools)
+  - [os_tools](https://github.com/Known4225/turtle/wiki/OsTools)
 - [Examples](https://github.com/Known4225/turtle/wiki/Examples)
-  - [List examples](https://github.com/Known4225/turtle/wiki/Examples#list-examples)
-  - [Turtle examples](https://github.com/Known4225/turtle/wiki/Examples#turtle-examples)
-  - [TurtleText examples](https://github.com/Known4225/turtle/wiki/Examples#turtletext-examples)
-  - [TurtleTools examples](https://github.com/Known4225/turtle/wiki/Examples#turtletools-examples)
-  - [OsTools examples](https://github.com/Known4225/turtle/wiki/Examples#ostools-examples)
+  - [list examples](https://github.com/Known4225/turtle/wiki/Examples#list-examples)
+  - [turtle examples](https://github.com/Known4225/turtle/wiki/Examples#turtle-examples)
+  - [turtle_text examples](https://github.com/Known4225/turtle/wiki/Examples#turtletext-examples)
+  - [turtle_tools examples](https://github.com/Known4225/turtle/wiki/Examples#turtletools-examples)
+  - [os_tools examples](https://github.com/Known4225/turtle/wiki/Examples#ostools-examples)
 
 # Projects using Turtle
 
