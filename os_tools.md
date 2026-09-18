@@ -1,14 +1,14 @@
-The [osTools](https://github.com/Known4225/turtle/blob/development/include/osTools.h) module is orthogonal to the capabilities of the turtle graphics engine. That means that you don't have to initialise turtle for this module to work although it does require a GLFW window for clipboard and cursor functions.
+The [os_tools](https://github.com/Known4225/turtle/blob/development/include/os_tools.h) module is orthogonal to the capabilities of the turtle graphics engine. That means that you don't have to initialise turtle for this module to work although it does require a GLFW window for clipboard and cursor functions.
 
 # Initialising
 
-To initialise osTools, pass the `argv[0]` from your main function (which contains the name of your program as well as path information if the program was executed from a directory outside of where it lives) and a GLFW window:
+To initialise os_tools, pass the `argv[0]` from your main function (which contains the name of your program as well as path information if the program was executed from a directory outside of where it lives) and a GLFW window:
 
 ```C
-osToolsInit(argv[0], window);
+os_tools_init(argv[0], window);
 ```
 
-All osTools utilities require the module to be initialised prior to use.
+All os_tools utilities require the module to be initialised prior to use.
 
 See the [turtle article](https://github.com/Known4225/turtle/wiki/Turtle#creating-a-window) for window creating instructions.
 
