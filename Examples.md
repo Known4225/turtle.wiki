@@ -1,10 +1,10 @@
 This page contains the full source code for examples using turtle's features. See [this](https://github.com/Known4225/turtle/wiki/Building-a-project-with-turtle) page to learn how to build and run a project.
 
-- [List examples](#list-examples)
-- [Turtle examples](#turtle-examples)
-- [TurtleText examples](#turtletext-examples)
-- [TurtleTools examples](#turtletools-examples)
-- [OsTools examples](#ostools-examples)
+- [list examples](#list-examples)
+- [turtle examples](#turtle-examples)
+- [turtle_text examples](#turtle-text-examples)
+- [turtle_tools examples](#turtle-tools-examples)
+- [os_tools examples](#os-tools-examples)
 
 # List Examples
 
@@ -133,7 +133,7 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-# TurtleText Examples
+# Turtle Text Examples
 
 ## Draw Mouse Coordinates
 
@@ -270,7 +270,7 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-# TurtleTools Examples
+# Turtle Tools Examples
 
 ## Image Editor
 
@@ -751,4 +751,4 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-# OsTools Examples
+# Os Tools Examples
