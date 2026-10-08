@@ -94,7 +94,7 @@ turtle_main_loop();
 
 A unicode variant of writing text called `turtleTextWriteUnicode()` exists to allow non-ASCII characters to be written.
 ```C
-turtleTextWriteUnicode(u8"çöp", 0, 0, 20, 50);
+turtle_text_write_unicode(u8"çöp", 0, 0, 20, 50);
 ```
 
 <img width="133" height="86" alt="image" src="https://github.com/user-attachments/assets/eb8cdd3d-c6c3-4b0b-b0df-f06984f9c318" />
@@ -103,7 +103,7 @@ There is also a formatted variant of both the turtleTextWriteString and turtleTe
 
 ```C
 int32_t iter = 10;
-turtleTextWriteStringf(0, 0, 20, 50, "iter %d", iter);
+turtle_text_write_stringf(0, 0, 20, 50, "iter %d", iter);
 ```
 
 <img width="242" height="73" alt="image" src="https://github.com/user-attachments/assets/00acbc3d-10ed-470c-a34b-0d135731afe5" />
@@ -111,7 +111,7 @@ turtleTextWriteStringf(0, 0, 20, 50, "iter %d", iter);
 And there's a unicode version
 ```C
 int32_t microseconds = 1500;
-turtleTextWriteUnicodef(0, 0, 20, 50, u8"%dμs", microseconds);
+turtle_text_write_unicodef(0, 0, 20, 50, u8"%dμs", microseconds);
 ```
 
 <img width="248" height="88" alt="image" src="https://github.com/user-attachments/assets/9ef14218-21cc-4e0a-b549-2e2b44d34fa5" />
@@ -120,21 +120,21 @@ All of these versions also have a separate function that allows rotation:
 
 ```C
 /* Write a string to the screen (with rotation) */
-void turtleTextWriteStringRotated(const char *str, double x, double y, double size, double align, double rotate);
+void turtle_text_write_string_rotated(const char *str, double x, double y, double size, double align, double rotate);
 
 /* Write a formatted string to the screen (with rotation) */
-void turtleTextWriteStringfRotated(double x, double y, double size, double align, double rotate, const char *str, ...);
+void turtle_text_write_stringf_rotated(double x, double y, double size, double align, double rotate, const char *str, ...);
 
 /* Write a utf8-string to the screen (with rotation) */
-void turtleTextWriteUnicodeRotated(const char *str, double x, double y, double size, double align, double rotate);
+void turtle_text_write_unicode_rotated(const char *str, double x, double y, double size, double align, double rotate);
 
 /* Write a formatted utf8-string to the screen (with rotation) */
-void turtleTextWriteUnicodefRotated(double x, double y, double size, double align, double rotate, const char *str, ...);
+void turtle_text_write_unicodef_rotated(double x, double y, double size, double align, double rotate, const char *str, ...);
 ```
 
 Note that this rotation is a bearing angle in degrees, with `0` being not rotated, `90` being rotated clockwise by 90 degrees, and etc.
 
-If you simply want all the features all the time, feel free to use the `turtleTextWriteUnicodefRotated()` function exclusively. The limited options provide minor performance benefits for applications that don't need rotation, unicode, or special formatting.
+If you simply want all the features all the time, feel free to use the `turtle_text_write_unicodef_rotated()` function exclusively. The limited options provide minor performance benefits for applications that don't need rotation, unicode, or special formatting.
 
 # All Functions
 
