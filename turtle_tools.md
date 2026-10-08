@@ -1,4 +1,4 @@
-[Turtle Tools](https://github.com/Known4225/turtle/blob/development/include/turtleTools.h) builds on turtle and turtleText to create pre-built UI elements which would be tedious to implement manually. The library is developed on-demand in that whenever I need some kind of interface element for one of my projects, I add it to turtleTools. The current list of elements include:
+[Turtle Tools](https://github.com/Known4225/turtle/blob/development/include/turtle_tools.h) builds on turtle and turtleText to create pre-built UI elements which would be tedious to implement manually. The library is developed on-demand in that whenever I need some kind of interface element for one of my projects, I add it to turtle_tools. The current list of elements include:
 - [Top ribbon](#ribbon) (only one)
 - [Exit popup](#popup) (only one)
 - [Buttons](#button)
@@ -13,11 +13,11 @@
 
 # Initialising
 
-Unlike turtle and turtleText, turtleTools doesn't have to be explicitly initialised. Instead each of the different components must be individually initialised. Each element has different requirements for what it needs.
+Unlike turtle and turtleText, turtle_tools doesn't have to be explicitly initialised. Instead each of the different components must be individually initialised. Each element has different requirements for what it needs.
 
 # Updating
 
-turtleTools also has its own update function which must be called before `turtleUpdate()`. `turtleToolsUpdate()` will update all of the buttons, switches, and textboxes on the screen every tick. You'll also need to get the mouse coordinates and clear the screen at the start of the loop for this module to work correctly. So the basic loop will look like this:
+turtle_tools also has its own update function which must be called before `turtleUpdate()`. `turtle_tools_update()` will update all of the buttons, switches, and textboxes on the screen every tick. You'll also need to get the mouse coordinates and clear the screen at the start of the loop for this module to work correctly. So the basic loop will look like this:
 ```C
 while (turtle.popup_close == 0) {
     start = clock();
@@ -180,7 +180,7 @@ The list must contain only strings, each item in the list substitutes a line in 
 
 <img width="403" height="120" alt="image" src="https://github.com/user-attachments/assets/37a6902b-5ad8-40ff-8db2-25eedba0abd6" />
 
-The turtleTools popup element is not a general purpose popup (those can be easily constructed using existing turtleTools elements), but is instead a special popup that automatically activates when the user presses the [X] to close the window. The popup also requires a configuration file to initialise.
+The turtle_tools popup element is not a general purpose popup (those can be easily constructed using existing turtle_tools elements), but is instead a special popup that automatically activates when the user presses the [X] to close the window. The popup also requires a configuration file to initialise.
 
 ```C
 tt_popupInit("config/popupConfig.txt");
@@ -237,7 +237,7 @@ The list must contain only strings, each item in the list substitutes a line in 
 
 # Button
 
-The turtleTools button comes in four forms:
+The button comes in four forms:
 
 | Default | Rounded Rectangle | Circle | Text |
 | ------- | ----------------- | ------ | ---- |
@@ -254,7 +254,7 @@ int8_t buttonVar = 0;
 tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
 ```
 
-To use the button, check the button variable every cycle in the main loop. The variable's value will be `1` when the button is being pressed and `0` otherwise. A typical application of a button is to run a function when it's clicked but not continuously if it's held down. The turtleTools button has a simple solution for both use cases of one-time presses and continuous functions. If you want to run a function only one time, simply use code like this:
+To use the button, check the button variable every cycle in the main loop. The variable's value will be `1` when the button is being pressed and `0` otherwise. A typical application of a button is to run a function when it's clicked but not continuously if it's held down. The turtle_tools button has a simple solution for both use cases of one-time presses and continuous functions. If you want to run a function only one time, simply use code like this:
 ```C
 if (buttonVar) {
     printf("button clicked\n");
@@ -350,7 +350,7 @@ if (button -> status == TT_STATUS_CLICK) {
 
 # Switch
 
-The turtleTools switch comes in four forms:
+The switch comes in four forms:
 
 | Default | Sideswipe | Checkbox | Xbox |
 | ------- | --------- | -------- | ---- |
@@ -582,7 +582,7 @@ tt_textbox_t *textbox = tt_textboxInit("Textbox", NULL, 128, -50, -110, 10, 100)
 
 To access the text from the textbox, read from the character array `textbox -> text`, which is a standard null-terminated C string.
 
-The textbox does not yet support highlighting, copy pasting, or cursor changing. I plan to add highlighting but the others are not planned as they would require [osTools](https://github.com/Known4225/turtle/wiki/OsTools) integration with turtleTools and I would like to keep those modules separate.
+The textbox does not yet support highlighting, copy pasting, or cursor changing. I plan to add highlighting but the others are not planned as they would require [osTools](https://github.com/Known4225/turtle/wiki/OsTools) integration with turtle_tools and I would like to keep those modules separate.
 
 # Reader
 
