@@ -1,4 +1,4 @@
-[TurtleText](https://github.com/Known4225/turtle/blob/development/include/turtleText.h) is an extension to turtle that adds a simple way to write text to the screen. It turns out that text rendering in graphics can get [quite complicated](https://learnopengl.com/In-Practice/Text-Rendering) but keep in mind that turtleText comes with many limitations including:
+[turtle_text](https://github.com/Known4225/turtle/blob/development/include/turtle_text.h) is an extension to turtle that adds a simple way to write text to the screen. It turns out that text rendering in graphics can get [quite complicated](https://learnopengl.com/In-Practice/Text-Rendering) but keep in mind that turtle_text comes with many limitations including:
 - Simplified font format incompatible with standard font file formats
 - Only 430 characters currently supported across the latin, cyrillic, and greek alphabets as well as numbers and some symbols (not a hard limit, but a limit of how many characters that I have personally created)
 - No support for variable stroke-width within a character, this makes creating a font like Times New Roman impossible
@@ -7,24 +7,24 @@
 
 That said, for simple applications and tools, this library has proved sufficient.
 
-To initialise turtleText you have to first initialse [turtle](https://github.com/Known4225/turtle/wiki/Turtle). Once that's done you can initialise turtleText with `turtleTextInit()`:
+To initialise turtle_text you have to first initialse [turtle](https://github.com/Known4225/turtle/wiki/Turtle). Once that's done you can initialise turtle_text with `turtle_text_init()`:
 
 ```C
-/* initialise turtleText */
-turtleTextInit("config/roberto.tgl");
+/* initialise turtle_text */
+turtle_text_init("config/roberto.tgl");
 ```
 
 We'll need to supply this function a path to a `.tgl` font file. Now this isn't a file type that you'll ever see in the wild. This is a font file with a special format used only by this library (it's called tgl for textGL, the old name for this library). I have created two fonts which are located in the [config folder](https://github.com/Known4225/turtle/tree/main/config) of the repository. These fonts are `roberto.tgl`, a font based on google's [roboto](https://fonts.google.com/specimen/Roboto), and `robertoMono.tgl` which is based on [roboto mono](https://fonts.google.com/specimen/Roboto+Mono).
 
-You can also initialise turtleText with `NULL`, which will load turtleText's internal copy of `roberto.tgl`. This means that binaries created with turtle are portable and don't depend on this font file being present to render text (if you use any font other than `roberto.tgl`, then you'll need that file to exist at runtime otherwise the font will revert to roberto).
+You can also initialise turtle_text with `NULL`, which will load turtle_text's internal copy of `roberto.tgl`. This means that binaries created with turtle are portable and don't depend on this font file being present to render text (if you use any font other than `roberto.tgl`, then you'll need that file to exist at runtime otherwise the font will revert to roberto).
 
-There are two main functions of turtleText. `turtleTextWriteString` and `turtleTextGetStringLength`
+There are two main functions of turtle_text. `turtle_text_write_string` and `turtle_text_get_string_length`
 
 # Writing Text
 
 Lets write to the screen:
 ```C
-turtleTextWriteString("Hello World", 0, 0, 20, 50); // write "Hello World" to the center of the screen with a size of 20
+turtle_text_write_string("Hello World", 0, 0, 20, 50); // write "Hello World" to the center of the screen with a size of 20
 ```
 
 <img width="418" height="71" alt="image" src="https://github.com/user-attachments/assets/2b5150a6-0386-4951-90ff-532cb4af2fd7" />
@@ -38,54 +38,54 @@ The arguments of this function are the
 
 Lets analyse exactly where the text is written to, I'll draw a dot at `(0, 0)`:
 ```C
-turtlePenColor(0, 0, 0);
-turtleTextWriteString("Hello World", 0, 0, 20, 50); // write "Hello World" to the center of the screen with a size of 20
-turtleGoto(0, 0);
-turtlePenSize(3);
-turtlePenColor(255, 0, 0);
-turtlePenDown();
-turtlePenUp();
-turtleMainLoop();
+turtle_pen_color(0, 0, 0);
+turtle_text_write_string("Hello World", 0, 0, 20, 50); // write "Hello World" to the center of the screen with a size of 20
+turtle_goto(0, 0);
+turtle_pen_size(3);
+turtle_pen_color(255, 0, 0);
+turtle_pen_down();
+turtle_pen_up();
+turtle_main_loop();
 ```
 
 <img width="420" height="77" alt="image" src="https://github.com/user-attachments/assets/f37bfd0b-3d13-49b1-9e32-ebdd40ef50e1" />
 
 Note that the height that the text is drawn at is centered at the specified height. This is true for any alignment:
 ```C
-turtlePenColor(0, 0, 0);
-turtleTextWriteString("Hello World", 0, 0, 20, 0);
-turtleGoto(0, 0);
-turtlePenSize(3);
-turtlePenColor(255, 0, 0);
-turtlePenDown();
-turtlePenUp();
-turtleMainLoop();
+turtle_pen_color(0, 0, 0);
+turtle_text_write_string("Hello World", 0, 0, 20, 0);
+turtle_goto(0, 0);
+turtle_pen_size(3);
+turtle_pen_color(255, 0, 0);
+turtle_pen_down();
+turtle_pen_up();
+turtle_main_loop();
 ```
 
 <img width="418" height="70" alt="image" src="https://github.com/user-attachments/assets/40cb22ab-5ca8-4bb1-815c-cc10798007e5" />
 
-The other core feature of turtleText is getting the length, in coordinates, of the a string of text. All you need for this function is the string and the size.
+The other core feature of turtle_text is getting the length, in coordinates, of the a string of text. All you need for this function is the string and the size.
 
 ```C
-double renderLength = turtleTextGetStringLength("Hello World", 20);
+double renderLength = turtle_text_get_string_length("Hello World", 20);
 printf("%lf\n", renderLength);
 ```
 
 This is useful for sizing elements dynamically as text changes
 ```C
-turtlePenColor(0, 0, 0);
-turtleTextWriteString("Hello World", 0, 0, 20, 50);
-double renderLength = turtleTextGetStringLength("Hello World", 20);
-turtleGoto(-renderLength / 2 - 2, -11);
-turtlePenSize(1);
-turtlePenColor(255, 0, 0);
-turtlePenDown();
-turtleGoto(renderLength / 2 + 2, -11);
-turtleGoto(renderLength / 2 + 2, 11);
-turtleGoto(-renderLength / 2 - 2, 11);
-turtleGoto(-renderLength / 2 - 2, -11);
-turtlePenUp();
-turtleMainLoop();
+turtle_pen_color(0, 0, 0);
+turtle_text_write_string("Hello World", 0, 0, 20, 50);
+double renderLength = turtle_text_get_string_length("Hello World", 20);
+turtle_goto(-renderLength / 2 - 2, -11);
+turtle_pen_size(1);
+turtle_pen_color(255, 0, 0);
+turtle_pen_down();
+turtle_goto(renderLength / 2 + 2, -11);
+turtle_goto(renderLength / 2 + 2, 11);
+turtle_goto(-renderLength / 2 - 2, 11);
+turtle_goto(-renderLength / 2 - 2, -11);
+turtle_pen_up();
+turtle_main_loop();
 ```
 
 <img width="435" height="86" alt="image" src="https://github.com/user-attachments/assets/fe229b40-0c33-4222-9b52-d6037d37dc2b" />
