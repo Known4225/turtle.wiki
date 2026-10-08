@@ -414,9 +414,9 @@ The dial has a full 360 degree range, where the minimum and maximum positions ar
 
 The scaling scheme of the dial determines the change in the variable to dial theta function. Linear scaling has a constant theta to value ratio, exponential scaling has a lower theta to value near zero and a higher one near the max, and logarithmic scaling has a higher theta to value near zero and a lower one near the max.
 
-The dial can also be right clicked to reset it to a default value which is the value of the variable when `tt_dialInit()` was called.
+The dial can also be right clicked to reset it to a default value which is the value of the variable when `turtle_tools_dial_init()` was called.
 
-The value of the dial is displayed according to the `Display` argument of the `tt_dialInit` function. This can be left as NULL for default display, which displays the value of the dial multiplied by the `Render Multiplier` as an integer. The `Display` argument allows this to be customised.
+The value of the dial is displayed according to the `Display` argument of the `turtle_tools_dial_init` function. This can be left as NULL for default display, which displays the value of the dial multiplied by the `Render Multiplier` as an integer. The `Display` argument allows this to be customised.
 ```C
 turtle_tools_dial_init("Dial", NULL, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, "%.1fmm", 1);
 ```
