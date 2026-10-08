@@ -171,7 +171,7 @@ list_t *ribbonConfig = list_init();
 list_append(ribbonConfig, (unitype) "File, New, Save, Save As..., Open", 's');
 list_append(ribbonConfig, (unitype) "Edit, Undo, Redo, Cut, Copy, Paste", 's');
 list_append(ribbonConfig, (unitype) "View, Change Theme, GLFW", 's');
-tt_ribbonInitList(ribbonConfig);
+turtle_tools_ribbon_init_list(ribbonConfig);
 ```
 
 The list must contain only strings, each item in the list substitutes a line in a configuration file.
@@ -183,7 +183,7 @@ The list must contain only strings, each item in the list substitutes a line in 
 The turtle_tools popup element is not a general purpose popup (those can be easily constructed using existing turtle_tools elements), but is instead a special popup that automatically activates when the user presses the [X] to close the window. The popup also requires a configuration file to initialise.
 
 ```C
-tt_popupInit("config/popupConfig.txt");
+turtle_tools_popup_init("config/popupConfig.txt");
 ```
 
 popupConfig.txt:
@@ -203,16 +203,16 @@ Close
 
 Like the ribbon, the popup has a parsing function to call arbitrary code when the options are selected. See [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) for the example.
 ```C
-void parsePopupOutput(GLFWwindow *window) {
-    if (tt_popup.output[0] == 0) {
+void parse_popup_output(GLFWwindow *window) {
+    if (turtleToolsPopup.output[0] == 0) {
         return;
     }
-    tt_popup.output[0] = 0; // untoggle
-    if (tt_popup.output[1] == 0) { // cancel
+    turtleToolsPopup.output[0] = 0; // untoggle
+    if (turtleToolsPopup.output[1] == 0) { // cancel
         turtle.close = 0;
         glfwSetWindowShouldClose(window, 0);
     }
-    if (tt_popup.output[1] == 1) { // close
+    if (turtleToolsPopup.output[1] == 1) { // close
         turtle.popupClose = 1;
     }
 }
@@ -230,7 +230,7 @@ list_t *popupConfig = list_init();
 list_append(popupConfig, (unitype) "Are you sure you want to close?", 's');
 list_append(popupConfig, (unitype) "Cancel", 's');
 list_append(popupConfig, (unitype) "Close", 's');
-tt_popupInitList(popupConfig);
+turtle_tools_popup_init_list(popupConfig);
 ```
 
 The list must contain only strings, each item in the list substitutes a line in a configuration file.
@@ -251,7 +251,7 @@ Creating a button requires the following parameters:
 - Size (in coordinates)
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
+turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
 ```
 
 To use the button, check the button variable every cycle in the main loop. The variable's value will be `1` when the button is being pressed and `0` otherwise. A typical application of a button is to run a function when it's clicked but not continuously if it's held down. The turtle_tools button has a simple solution for both use cases of one-time presses and continuous functions. If you want to run a function only one time, simply use code like this:
@@ -280,12 +280,12 @@ typedef enum {
     TT_BUTTON_SHAPE_ROUNDED_RECTANGLE = 1,
     TT_BUTTON_SHAPE_CIRCLE = 2,
     TT_BUTTON_SHAPE_TEXT = 3,
-} tt_button_shape_t;
+} turtle_tools_button_shape_t;
 ```
 When you create a button, it defaults to `TT_BUTTON_SHAPE_RECTANGLE`. To change the button shape, set the `shape` field of the button to a new form:
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
+turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
 button -> shape = TT_BUTTON_SHAPE_ROUNDED_RECTANGLE;
 ```
 
@@ -299,7 +299,7 @@ typedef enum {
 ```
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
+turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
 button -> align = TT_BUTTON_ALIGN_LEFT;
 ```
 
@@ -309,22 +309,22 @@ You can also disable or hide the button without deleting it by setting the butto
 Disable the functionality of the button:
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
+turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
 button -> enabled = TT_ELEMENT_NO_MOUSE;
 ```
 
 Hide the button:
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
+turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
 button -> enabled = TT_ELEMENT_HIDE;
 ```
 
-To delete a button, use `tt_buttonFree()`:
+To delete a button, use `turtle_tools_button_free()`:
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
-tt_buttonFree(button);
+turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
+turtle_tools_button_free(button);
 ```
 
 ## Additional Button Outputs
@@ -333,7 +333,7 @@ The button's output can also be read from the button's `status` field. The butto
 
 ```C
 int8_t buttonVar = 0;
-tt_button_t *button = tt_buttonInit("button", &buttonVar, 150, 20, 10);
+turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
 if (button -> status == TT_STATUS_IDLE) {
     // button is idle
 }
@@ -364,15 +364,15 @@ Creating a switch requires the following parameters:
 - Size (in coordinates)
 ```C
 int8_t switchVar = 0;
-tt_switch_t *switch = tt_switchInit("Switch", &switchVar, 0, 30, 10);
+turtle_tools_switch_t *switch = turtle_tools_switch_init("Switch", &switchVar, 0, 30, 10);
 ```
 
 This will create a switch of the default style. To change the style to sideswipe, checkbox, or xbox, edit the switch's `style` field.
 ```C
 int8_t sideswipe = 0, checkbox = 1, xbox = 1;
-tt_switch_t *switch_sideswipe = tt_switchInit("Side Swipe", &sideswipe, 5, 15, 10);
-tt_switch_t *switch_checkbox = tt_switchInit("Checkbox", &checkbox, 0, 0, 10);
-tt_switch_t *switch_xbox = tt_switchInit("Xbox", &xbox, 0, -15, 10);
+turtle_tools_switch_t *switch_sideswipe = turtle_tools_switch_init("Side Swipe", &sideswipe, 5, 15, 10);
+turtle_tools_switch_t *switch_checkbox = turtle_tools_switch_init("Checkbox", &checkbox, 0, 0, 10);
+turtle_tools_switch_t *switch_xbox = turtle_tools_switch_init("Xbox", &xbox, 0, -15, 10);
 switch_sideswipe -> style = TT_SWITCH_STYLE_SIDESWIPE_LEFT;
 switch_checkbox -> style = TT_SWITCH_STYLE_CHECKBOX;
 switch_xbox -> style = TT_SWITCH_STYLE_XBOX;
@@ -405,7 +405,7 @@ Creating a dial requires the following parameters:
 - Render Multiplier (scales the output variable for the display of the value of the dial)
 ```C
 double dialVar = 0.0;
-tt_dialInit("Dial", &dialVar, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, NULL, 1);
+turtle_tools_dial_init("Dial", &dialVar, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, NULL, 1);
 ```
 
 The dial reflects the value of the variable parameter. If you change the value through code, the dial will update to reflect the new value. The value of the variable is also changed by the user interacting with the dial itself.
@@ -418,7 +418,7 @@ The dial can also be right clicked to reset it to a default value which is the v
 
 The value of the dial is displayed according to the `Display` argument of the `tt_dialInit` function. This can be left as NULL for default display, which displays the value of the dial multiplied by the `Render Multiplier` as an integer. The `Display` argument allows this to be customised.
 ```C
-tt_dialInit("Dial", NULL, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, "%.1fmm", 1);
+turtle_tools_dial_init("Dial", NULL, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, "%.1fmm", 1);
 ```
 
 To turn off the display, input `0` to the `Render Multiplier`.
@@ -445,7 +445,7 @@ Creating a slider requires the following parameters:
 - Render Factor (scales the output variable for the display of the value of the slider)
 ```C
 double sliderVar = 0.0;
-tt_sliderInit("Slider", &sliderVar, TT_SLIDER_HORIZONTAL, TT_SLIDER_ALIGN_CENTER, 0, 0, 10, 50, 0, 255, 1);
+turtle_tools_slider_init("Slider", &sliderVar, TT_SLIDER_HORIZONTAL, TT_SLIDER_ALIGN_CENTER, 0, 0, 10, 50, 0, 255, 1);
 ```
 
 The slider works very similarly to the [dial](#dial). The value of the variable determines where along the length of the slider the dot resides. The slider also always rounds its variable to the nearest whole number and only displays whole numbers. Displaying of the numbers can be deactivated by setting the `Render Factor` parameter to `0`.
@@ -469,7 +469,7 @@ Creating a scrollbar requires the following parameters:
 - Bar Percentage (a value between 0 and 100 which determines the percentage of the total length taken by the scrollbar bar)
 ```C
 double scrollbarVarY = 0.0;
-tt_scrollbarInit(&scrollbarVarY, TT_SCROLLBAR_VERTICAL, 310, 0, 10, 320, 33);
+turtle_tools_scrollbar_init(&scrollbarVarY, TT_SCROLLBAR_VERTICAL, 310, 0, 10, 320, 33);
 ```
 
 There's probably some formula to determine the `Bar Percentage` for typical scrollbars, but I don't know what it is so it's just a user-set parameter.
@@ -502,7 +502,7 @@ list_append(contextOptions, (unitype) "Context", 's');
 list_append(contextOptions, (unitype) "Dropdown", 's');
 list_append(contextOptions, (unitype) "Textbox", 's');
 int32_t contextVar = -1;
-tt_context_t *context = tt_contextInit(contextOptions, &contextVar, 0, 0, 10);
+turtle_tools_context_t *context = turtle_tools_context_init(contextOptions, &contextVar, 0, 0, 10);
 context -> enabled = TT_ELEMENT_HIDE;
 ...
 // in main loop
@@ -555,7 +555,7 @@ list_append(sources, (unitype) "SP932U", 's');
 list_append(sources, (unitype) "SP928", 's');
 list_append(sources, (unitype) "SP1203", 's');
 list_append(sources, (unitype) "SP-1550M", 's');
-tt_dropdownInit("Source", sources, &sourceIndex, TT_DROPDOWN_ALIGN_LEFT, 0, 0, 10);
+turtle_tools_dropdown_init("Source", sources, &sourceIndex, TT_DROPDOWN_ALIGN_LEFT, 0, 0, 10);
 ```
 
 The dropdown allows the user to pick between the strings in the list parameter. The output of the user's selection is an index of the list in the variable parameter. The variable parameter can also be changed by the code to change which item of the dropdown is displayed.
@@ -577,7 +577,7 @@ Creating a dropdown requires the following parameters:
 - Size (in coordinates)
 - Length (in coordinates)
 ```C
-tt_textbox_t *textbox = tt_textboxInit("Textbox", NULL, 128, -50, -110, 10, 100);
+turtle_tools_textbox_t *textbox = turtle_tools_textbox_init("Textbox", NULL, 128, -50, -110, 10, 100);
 ```
 
 To access the text from the textbox, read from the character array `textbox -> text`, which is a standard null-terminated C string.
@@ -603,9 +603,9 @@ Creating a reader requires the following parameters:
 - size (in coordinates)
 ```C
 /* create a reader for an integer */
-tt_reader_t *variableReader = tt_readerInit("tick", (unitype *) &tick, 'i', -315, 155, 10);
+turtle_tools_reader_t *variableReader = turtle_tools_reader_init("tick", (unitype *) &tick, 'i', -315, 155, 10);
 /* create a reader for a list */
-tt_reader_t *listReader = tt_readerInit("Sources", (unitype *) &sources, 'r', -315, 95, 10);
+turtle_tools_reader_t *listReader = turtle_tools_reader_init("Sources", (unitype *) &sources, 'r', -315, 95, 10);
 ```
 
 The reader elements are unique in that they are intended to be used for debugging purposes, allowing the developer to see the value of a variable live while the program is running. To facilitate this, the reader elements are movable by dragging them around the screen, and the list reader can also be resized.
