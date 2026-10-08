@@ -19,13 +19,13 @@ Unlike turtle and turtleText, turtleTools doesn't have to be explicitly initiali
 
 turtleTools also has its own update function which must be called before `turtleUpdate()`. `turtleToolsUpdate()` will update all of the buttons, switches, and textboxes on the screen every tick. You'll also need to get the mouse coordinates and clear the screen at the start of the loop for this module to work correctly. So the basic loop will look like this:
 ```C
-while (turtle.popupClose == 0) {
+while (turtle.popup_close == 0) {
     start = clock();
-    turtleGetMouseCoords(); // required for mouse functionality of turtleTools
-    turtleClear(); // clear the screen
+    turtle_get_mouse_coordinates(); // required for mouse functionality of turtle_tools
+    turtle_clear(); // clear the screen
     ...
-    turtleToolsUpdate(); // update turtleTools
-    turtleUpdate(); // update the screen
+    turtle_tools_update(); // update turtle_tools
+    turtle_update(); // update the screen
     end = clock();
     while ((double) (end - start) / CLOCKS_PER_SEC < (1.0 / tps)) {
         end = clock();
@@ -33,17 +33,17 @@ while (turtle.popupClose == 0) {
 }
 ```
 
-See the [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) included example for more details on how turtleTools is used.
+See the [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) included example for more details on how turtle_tools is used.
 
 # Themes
 
-turtleTools has themes! (write later)
+turtle_tools has themes! (write later)
 
 # Color
 
-The default colors of an element is defined by the turtleTools theme. It will change if the theme is changed.
+The default colors of an element is defined by the turtle_tools theme. It will change if the theme is changed.
 
-To change the colors of an element, override the color indices in the element's `color` field. A table of default colors can be found in [turtleTools.c](https://github.com/Known4225/turtle/blob/development/source/turtleTools.c):
+To change the colors of an element, override the color indices in the element's `color` field. A table of default colors can be found in [turtle_tools.c](https://github.com/Known4225/turtle/blob/development/source/turtle_tools.c):
 
 ```C
 int32_t turtleToolsColorDefault[] = {
@@ -78,79 +78,83 @@ File, New, Save, Save As..., Open
 Edit, Undo, Redo, Cut, Copy, Paste
 View, Change Theme, GLFW
 ```
-Each row corresponds to a column in the ribbon, with name of the column being the first item of the row. There is only support for one dropdown layer (for example, some applications let you do File -> Preferences -> Key Settings. turtleTools ribbon does not support that extra sideways layer). If the ribbon configuration file is not found or `NULL` is passed in to `tt_ribbonInit()`, then a default ribbon configuration will be used which is identical to the above example.
+Each row corresponds to a column in the ribbon, with name of the column being the first item of the row. There is only support for one dropdown layer (for example, some applications let you do File -> Preferences -> Key Settings. turtle_tools ribbon does not support that extra sideways layer). If the ribbon configuration file is not found or `NULL` is passed in to `turtle_tools_ribbon_init()`, then a default ribbon configuration will be used which is identical to the above example.
 
 In order to detect within the program when the user selects one of these options, there is an example function written in [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) called parseRibbonOutput:
 ```C
-void parseRibbonOutput() {
-    if (tt_ribbon.output[0] == 0) {
+void parse_ribbon_output() {
+    if (turtleToolsRibbon.output[0] == 0) {
         return;
     }
-    tt_ribbon.output[0] = 0;
-    if (tt_ribbon.output[1] == 0) { // File
-        if (tt_ribbon.output[2] == 1) { // New
+    turtleToolsRibbon.output[0] = 0;
+    if (turtleToolsRibbon.output[1] == 0) { // File
+        if (turtleToolsRibbon.output[2] == 1) { // New
+            list_clear(osToolsFileDialog.selectedFilenames);
             printf("New\n");
         }
-        if (tt_ribbon.output[2] == 2) { // Save
-            if (strcmp(osToolsFileDialog.selectedFilename, "null") == 0) {
-                if (osToolsFileDialogPrompt(1, "") != -1) {
-                    printf("Saved to: %s\n", osToolsFileDialog.selectedFilename);
+        if (turtleToolsRibbon.output[2] == 2) { // Save
+            if (osToolsFileDialog.selectedFilenames -> length == 0) {
+                if (os_tools_file_dialog_save(OSTOOLS_FILE_DIALOG_FILE, "Save.txt", NULL) != -1) {
+                    printf("Saved to: %s\n", osToolsFileDialog.selectedFilenames -> data[0].s);
                 }
             } else {
-                printf("Saved to: %s\n", osToolsFileDialog.selectedFilename);
+                printf("Saved to: %s\n", osToolsFileDialog.selectedFilenames -> data[0].s);
             }
         }
-        if (tt_ribbon.output[2] == 3) { // Save As...
-            if (osToolsFileDialogPrompt(1, "") != -1) {
-                printf("Saved to: %s\n", osToolsFileDialog.selectedFilename);
+        if (turtleToolsRibbon.output[2] == 3) { // Save As...
+            list_clear(osToolsFileDialog.selectedFilenames);
+            if (os_tools_file_dialog_save(OSTOOLS_FILE_DIALOG_FILE, "Save.txt", NULL) != -1) {
+                printf("Saved to: %s\n", osToolsFileDialog.selectedFilenames -> data[0].s);
             }
         }
-        if (tt_ribbon.output[2] == 4) { // Open
-            if (osToolsFileDialogPrompt(0, "") != -1) {
-                printf("Loaded data from: %s\n", osToolsFileDialog.selectedFilename);
+        if (turtleToolsRibbon.output[2] == 4) { // Open
+            list_clear(osToolsFileDialog.selectedFilenames);
+            if (os_tools_file_dialog_open(OSTOOLS_FILE_DIALOG_MULTIPLE_SELECT, OSTOOLS_FILE_DIALOG_FILE, "", NULL) != -1) {
+                printf("Loaded data from: ");
+                list_print(osToolsFileDialog.selectedFilenames);
             }
         }
     }
-    if (tt_ribbon.output[1] == 1) { // Edit
-        if (tt_ribbon.output[2] == 1) { // Undo
+    if (turtleToolsRibbon.output[1] == 1) { // Edit
+        if (turtleToolsRibbon.output[2] == 1) { // Undo
             printf("Undo\n");
         }
-        if (tt_ribbon.output[2] == 2) { // Redo
+        if (turtleToolsRibbon.output[2] == 2) { // Redo
             printf("Redo\n");
         }
-        if (tt_ribbon.output[2] == 3) { // Cut
-            osToolsClipboardSetText("test123");
+        if (turtleToolsRibbon.output[2] == 3) { // Cut
+            os_tools_clipboard_set_text("test123");
             printf("Cut \"test123\" to clipboard!\n");
         }
-        if (tt_ribbon.output[2] == 4) { // Copy
-            osToolsClipboardSetText("test345");
+        if (turtleToolsRibbon.output[2] == 4) { // Copy
+            os_tools_clipboard_set_text("test345");
             printf("Copied \"test345\" to clipboard!\n");
         }
-        if (tt_ribbon.output[2] == 5) { // Paste
-            osToolsClipboardGetText();
+        if (turtleToolsRibbon.output[2] == 5) { // Paste
+            os_tools_clipboard_get_text();
             printf("Pasted \"%s\" from clipboard!\n", osToolsClipboard.text);
         }
     }
-    if (tt_ribbon.output[1] == 2) { // View
-        if (tt_ribbon.output[2] == 1) { // Change theme
+    if (turtleToolsRibbon.output[1] == 2) { // View
+        if (turtleToolsRibbon.output[2] == 1) { // Change theme
             printf("Change theme\n");
-            if (tt_theme == TT_THEME_DARK) {
-                turtleBgColor(36, 30, 32);
-                turtleToolsSetTheme(TT_THEME_COLT);
-            } else if (tt_theme == TT_THEME_COLT) {
-                turtleBgColor(212, 201, 190);
-                turtleToolsSetTheme(TT_THEME_NAVY);
-            } else if (tt_theme == TT_THEME_NAVY) {
-                turtleBgColor(255, 255, 255);
-                turtleToolsSetTheme(TT_THEME_LIGHT);
-            } else if (tt_theme == TT_THEME_LIGHT) {
-                turtleBgColor(30, 30, 30);
-                turtleToolsSetTheme(TT_THEME_DARK);
+            if (turtleToolsTheme == TT_THEME_DARK) {
+                turtle_background_color(36, 30, 32);
+                turtle_tools_set_theme(TT_THEME_COLT);
+            } else if (turtleToolsTheme == TT_THEME_COLT) {
+                turtle_background_color(212, 201, 190);
+                turtle_tools_set_theme(TT_THEME_NAVY);
+            } else if (turtleToolsTheme == TT_THEME_NAVY) {
+                turtle_background_color(255, 255, 255);
+                turtle_tools_set_theme(TT_THEME_LIGHT);
+            } else if (turtleToolsTheme == TT_THEME_LIGHT) {
+                turtle_background_color(30, 30, 30);
+                turtle_tools_set_theme(TT_THEME_DARK);
             }
-        } 
-        if (tt_ribbon.output[2] == 2) { // GLFW
+        }
+        if (turtleToolsRibbon.output[2] == 2) { // GLFW
             printf("GLFW settings\n");
-        } 
+        }
     }
 }
 ```
