@@ -66,10 +66,10 @@ The top ribbon is this set of dropdowns that are common in editors.
 
 <img width="298" height="253" alt="image" src="https://github.com/user-attachments/assets/0c240aba-d26d-4c9c-94af-a7ae542a5eae" />
 
-To activate this element, use `tt_ribbonInit()`:
+To activate this element, use `turtle_tools_ribbon_init()`:
 
 ```C
-tt_ribbonInit("config/ribbonConfig.txt");
+turtle_tools_ribbon_init("config/ribbonConfig.txt");
 ```
 
 It requires a configuration file which looks like this:
