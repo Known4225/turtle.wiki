@@ -138,3 +138,62 @@ If you simply want all the features all the time, feel free to use the `turtle_t
 
 # All Functions
 
+Write a string to the screen
+```C
+void turtle_text_write_string(const char *str, double x, double y, double size, double align);
+```
+
+Write a formatted string to the screen (max of 2048 characters)
+```C
+void turtle_text_write_stringf(double x, double y, double size, double align, const char *str, ...);
+```
+
+Write a string to the screen (with rotation)
+```C
+void turtle_text_write_string_rotated(const char *str, double x, double y, double size, double align, double rotate);
+```
+
+Write a formatted string to the screen (with rotation) (max of 2048 characters)
+```C
+void turtle_text_write_stringf_rotated(double x, double y, double size, double align, double rotate, const char *str, ...);
+```
+
+Write a utf8-string to the screen
+```C
+void turtle_text_write_unicode(const char *str, double x, double y, double size, double align);
+```
+
+Write a formatted utf8-string to the screen (max of 2048 characters)
+```C
+void turtle_text_write_unicodef(double x, double y, double size, double align, const char *str, ...);
+```
+
+Write a utf8-string to the screen (with rotation)
+```C
+void turtle_text_write_unicode_rotated(const char *str, double x, double y, double size, double align, double rotate);
+```
+
+Write a formatted utf8-string to the screen (with rotation) (max of 2048 characters)
+```C
+void turtle_text_write_unicodef_rotated(double x, double y, double size, double align, double rotate, const char *str, ...);
+```
+
+Gets the length of a formatted string in coordinates on the screen
+```C
+double turtle_text_get_string_length(const char *str, double size);
+```
+
+Gets the length of a string in coordinates on the screen (max of 2048 characters)
+```C
+double turtle_text_get_string_lengthf(double size, const char *str, ...);
+```
+
+Gets the length of a formatted utf8-string in coordinates on the screen
+```C
+double turtle_text_get_unicode_length(const char *str, double size);
+```
+
+Gets the length of a utf8-string in coordinates on the screen (max of 2048 characters)
+```C
+double turtle_text_get_unicode_lengthf(double size, const char *str, ...);
+```
