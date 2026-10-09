@@ -77,13 +77,13 @@ Believe it or not, you now have the ability to draw anything.
 
 # Mouse and keyboard
 
-Turtle also supports mouse and keyboard input through a very simple interface. Call the function `turtleGetMouseCoords()` to get the mouse coordinates in variables `turtle.mouseX` and `turtle.mouseY`.
+Turtle also supports mouse and keyboard input through a very simple interface. Call the function `turtle_get_mouse_coordinates()` to get the mouse coordinates in variables `turtle.mouseX` and `turtle.mouseY`.
 
 ```C
 while (turtle.close == 0) {
-    turtleGetMouseCoords();
+    turtle_get_mouse_coordinates();
     printf("%lf %lf\n", turtle.mouseX, turtle.mouseY);
-    turtleUpdate();
+    turtle_update();
 }
 ```
 
@@ -125,7 +125,7 @@ Turtle has some support for loading and displaying images, but texture features 
 
 If you're building from source instead, add `#define TURTLE_ENABLE_TEXTURES` above the `#define TURTLE_IMPLEMENTATION` line in your code.
 
-To load and display a texture, use the functions `turtleTextureLoad()` and `turtleTexture()`
+To load and display a texture, use the functions `turtle_texture_load()` and `turtle_texture()`
 
 ```C
 turtle_texture_t empvImage = turtle_texture_load("images/EMPV.png");
@@ -361,6 +361,36 @@ Place quadrilateral:
 ```C
 void turtle_quad(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4);
 void turtle_quad_color(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4, uint8_t r, uint8_t g, uint8_t b, uint8_t a);
+```
+
+Load texture:
+```C
+/* load a png, jpg, or bmp to GPU memory as a texture */
+turtle_texture_t turtle_texture_load(char *filename);
+
+/* load data from an array - supported encodings: GL_RGB, GL_RGBA, GL_BGR, GL_BGRA, GL_RED, GL_GREEN, GL_BLUE, GL_ALPHA */
+turtle_texture_t turtle_texture_load_array(uint8_t *array, uint32_t width, uint32_t height, uint32_t encoding);
+```
+
+Unload texture:
+```C
+int32_t turtle_texture_unload(turtle_texture_t texture);
+int32_t turtle_texture_unload_all();
+```
+
+Place texture:
+```C
+void turtle_texture(turtle_texture_t texture, double x1, double y1, double x2, double y2, double rot);
+void turtle_texture_color(turtle_texture_t texture, double x1, double y1, double x2, double y2, double rot, uint8_t r, uint8_t g, uint8_t b);
+```
+
+Replace texture data:
+```C
+/* replace a texture with new data from a png, jpg, or bmp */
+int32_t turtle_texture_replace(turtle_texture_t texture, char *filename);
+
+/* replace a texture with new data from an array - supported encodings: GL_RGB, GL_RGBA, GL_BGR, GL_BGRA, GL_RED, GL_GREEN, GL_BLUE, GL_ALPHA */
+int32_t turtle_texture_replace_array(turtle_texture_t texture, uint8_t *array, uint32_t width, uint32_t height, uint32_t encoding);
 ```
 
 Set the circle precision (how many sides a circle with diameter in coordinates equal to the mathematical constant `e`, sides of a rendered circle scales with the logarithm of the diameter):
