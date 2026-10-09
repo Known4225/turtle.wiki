@@ -197,3 +197,8 @@ Gets the length of a utf8-string in coordinates on the screen (max of 2048 chara
 ```C
 double turtle_text_get_unicode_lengthf(double size, const char *str, ...);
 ```
+
+Cut the text of a string such that it will fit in a coordinate size width (0 - left truncate, 1 - right truncate)
+```C
+void turtle_text_truncate_string(char *str, double size, double width, int8_t leftRight);
+```
