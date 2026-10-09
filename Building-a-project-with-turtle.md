@@ -1,4 +1,4 @@
-Turtle libraries are supported for windows and linux only.
+Turtle libraries are supported for windows and linux only. There is also a browser option using [emscripten](https://emscripten.org/) to compile to webassembly.
 - [Building for Windows](#building-for-windows)
 - [Building for Linux](#building-for-linux)
 - [Building for Browser](#building-for-browser)
