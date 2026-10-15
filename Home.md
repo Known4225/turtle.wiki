@@ -21,7 +21,7 @@ See [this](https://github.com/Known4225/turtle/wiki/Building-a-project-with-turt
 
 # Projects using Turtle
 
-| <img width="768" height="432" alt="EMPV" src="https://github.com/user-attachments/assets/48d8ed81-2df8-403c-ad80-83047ebfa6a2" /> <br> [EMPV](https://github.com/Severson-Group/EMPV) - A live data plotter and analyser |
+| <img width="768" height="432" alt="EMPV" src="https://github.com/user-attachments/assets/116b3f9e-2b48-4b9e-9d7f-3c09853f8038" /> <br> [gooniverse](https://github.com/Known4225/Gooniverse) - Character map from "A Visit From the Goon Squad" and "The Candy House" by Jennifer Egan |
 |:--:|
 
 | <img width="768" height="432" alt="EMPV" src="https://github.com/user-attachments/assets/9e148955-5ec8-4502-bcb9-597690e93792" /> <br> [EMPV](https://github.com/Severson-Group/EMPV) - A live data plotter and analyser |
