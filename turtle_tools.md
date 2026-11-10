@@ -237,7 +237,7 @@ The list must contain only strings, each item in the list substitutes a line in 
 
 # Button
 
-The button comes in four forms:
+The button comes in four styles:
 
 | Default | Rounded Rectangle | Circle | Text |
 | ------- | ----------------- | ------ | ---- |
@@ -282,7 +282,7 @@ typedef enum {
     TT_BUTTON_STYLE_TEXT = 3,
 } turtle_tools_button_style_t;
 ```
-When you create a button, it defaults to `TT_BUTTON_STYLE_RECTANGLE`. To change the button style, set the `style` field of the button to a new form:
+When you create a button, it defaults to `TT_BUTTON_STYLE_RECTANGLE`. To change the button style, set the `style` field of the button:
 ```C
 int8_t buttonVar = 0;
 turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
@@ -350,7 +350,7 @@ if (button -> status == TT_STATUS_CLICK) {
 
 # Switch
 
-The switch comes in four forms:
+The switch comes in four styles:
 
 | Default | Sideswipe | Checkbox | Xbox |
 | ------- | --------- | -------- | ---- |
@@ -425,7 +425,7 @@ To turn off the display, input `0` to the `Render Multiplier`.
 
 # Slider
 
-The slider comes in two main forms: horizontal and vertical
+The slider has two types: horizontal and vertical
 
 | Horizontal | Vertical |
 | ---------- | -------- |
@@ -434,7 +434,7 @@ The slider comes in two main forms: horizontal and vertical
 Creating a slider requires the following parameters:
 - A label (string) (can be NULL for no label)
 - A pointer to a variable of type `double`, which is used as the output of the slider (can be NULL)
-- A slider type of either `TT_SLIDER_HORIZONTAL` or `TT_SLIDER_VERTICAL`
+- A slider type of either `TT_SLIDER_TYPE_HORIZONTAL` or `TT_SLIDER_TYPE_VERTICAL`
 - An alignment of either `TT_SLIDER_ALIGN_LEFT`, `TT_SLIDER_ALIGN_CENTER`, or `TT_SLIDER_ALIGN_RIGHT`
 - X coordinate
 - Y coordinate
@@ -445,7 +445,7 @@ Creating a slider requires the following parameters:
 - Render Factor (scales the output variable for the display of the value of the slider)
 ```C
 double sliderVar = 0.0;
-turtle_tools_slider_init("Slider", &sliderVar, TT_SLIDER_HORIZONTAL, TT_SLIDER_ALIGN_CENTER, 0, 0, 10, 50, 0, 255, 1);
+turtle_tools_slider_init("Slider", &sliderVar, TT_SLIDER_TYPE_HORIZONTAL, TT_SLIDER_ALIGN_CENTER, 0, 0, 10, 50, 0, 255, 1);
 ```
 
 The slider works very similarly to the [dial](#dial). The value of the variable determines where along the length of the slider the dot resides. The slider also always rounds its variable to the nearest whole number and only displays whole numbers. Displaying of the numbers can be deactivated by setting the `Render Factor` parameter to `0`.
