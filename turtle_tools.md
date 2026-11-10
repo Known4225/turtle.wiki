@@ -273,20 +273,20 @@ In general, writing to the buttonVar won't allow you to "phantom" click the butt
 
 ## Additional Button Options
 
-There are four distinct button shapes that any given button can morph between. Those shapes are:
+There are four distinct button styles that any given button can morph between. Those styles are:
 ```C
 typedef enum {
-    TT_BUTTON_SHAPE_RECTANGLE = 0,
-    TT_BUTTON_SHAPE_ROUNDED_RECTANGLE = 1,
-    TT_BUTTON_SHAPE_CIRCLE = 2,
-    TT_BUTTON_SHAPE_TEXT = 3,
-} turtle_tools_button_shape_t;
+    TT_BUTTON_STYLE_RECTANGLE = 0,
+    TT_BUTTON_STYLE_ROUNDED_RECTANGLE = 1,
+    TT_BUTTON_STYLE_CIRCLE = 2,
+    TT_BUTTON_STYLE_TEXT = 3,
+} turtle_tools_button_style_t;
 ```
-When you create a button, it defaults to `TT_BUTTON_SHAPE_RECTANGLE`. To change the button shape, set the `shape` field of the button to a new form:
+When you create a button, it defaults to `TT_BUTTON_STYLE_RECTANGLE`. To change the button style, set the `style` field of the button to a new form:
 ```C
 int8_t buttonVar = 0;
 turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
-button -> shape = TT_BUTTON_SHAPE_ROUNDED_RECTANGLE;
+button -> style = TT_BUTTON_STYLE_ROUNDED_RECTANGLE;
 ```
 
 You can also align the button to left, center, and right (default center):
