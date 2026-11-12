@@ -7,11 +7,11 @@
 See [this](https://github.com/Known4225/turtle/wiki/Building-a-project-with-turtle) page to learn how to build a project with turtle.
 
 - Modules
-  - [list](https://github.com/Known4225/turtle/wiki/List)
-  - [turtle](https://github.com/Known4225/turtle/wiki/Turtle)
-  - [turtle_text](https://github.com/Known4225/turtle/wiki/TurtleText)
-  - [turtle_tools](https://github.com/Known4225/turtle/wiki/TurtleTools)
-  - [os_tools](https://github.com/Known4225/turtle/wiki/OsTools)
+  - [list](https://github.com/Known4225/turtle/wiki/list)
+  - [turtle](https://github.com/Known4225/turtle/wiki/turtle)
+  - [turtle_text](https://github.com/Known4225/turtle/wiki/turtle_text)
+  - [turtle_tools](https://github.com/Known4225/turtle/wiki/turtle_tools)
+  - [os_tools](https://github.com/Known4225/turtle/wiki/os_tools)
 - [Examples](https://github.com/Known4225/turtle/wiki/Examples)
   - [list examples](https://github.com/Known4225/turtle/wiki/Examples#list-examples)
   - [turtle examples](https://github.com/Known4225/turtle/wiki/Examples#turtle-examples)
