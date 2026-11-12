@@ -360,9 +360,10 @@ Additionally, setting the value of the variable to `0` in the program by any mea
 
 The dial comes in two styles.
 
-| Default | Speedometer |
-| ------- | ----------- |
-| <img width="97" height="101" alt="image" src="https://github.com/user-attachments/assets/a694a9a2-5692-4b2f-b80c-a2782454dc33" /> | <img width="110" height="116" alt="image" src="https://github.com/user-attachments/assets/62cc6a02-7a73-4d32-b85b-1cf91df1d451" /> |
+| Default | Speedometer | Speedometer Center |
+| ------- | ----------- | ------------------ |
+| <img width="97" height="101" alt="image" src="https://github.com/user-attachments/assets/a694a9a2-5692-4b2f-b80c-a2782454dc33" /> | <img width="110" height="116" alt="image" src="https://github.com/user-attachments/assets/62cc6a02-7a73-4d32-b85b-1cf91df1d451" /> | 
+<img width="76" height="82" alt="image" src="https://github.com/user-attachments/assets/d8c91aff-dd32-40c5-8001-e1e242de2446" /> |
 
 Creating a dial requires the following parameters:
 - A label (string) (can be NULL for no label)
