@@ -1,6 +1,6 @@
 [Turtle Tools](https://github.com/Known4225/turtle/blob/development/include/turtle_tools.h) builds on turtle and turtleText to create pre-built UI elements which would be tedious to implement manually. The library is developed on-demand in that whenever I need some kind of interface element for one of my projects, I add it to turtle_tools. The current list of elements include:
 - [Top ribbon](#ribbon) (only one)
-- [Exit popup](#popup) (only one)
+- [Popup](#popup)
 - [Buttons](#button)
 - [Switches](#switch)
 - [Dials](#dial)
@@ -180,60 +180,27 @@ The list must contain only strings, each item in the list substitutes a line in 
 
 <img width="403" height="120" alt="image" src="https://github.com/user-attachments/assets/37a6902b-5ad8-40ff-8db2-25eedba0abd6" />
 
-The turtle_tools popup element is not a general purpose popup (those can be easily constructed using existing turtle_tools elements), but is instead a special popup that automatically activates when the user presses the [X] to close the window. The popup also requires a configuration file to initialise.
+The turtle_tools popup element is very simple. It displays a message on the screen and gives the user a number of options in the form of buttons. To create a popup, you must supply two lists of strings with the message and options. Each item in the message list is a line of the popup's message, and each item in the options list is a button. You'll also need an X, Y, and size coordinate values.
 
 ```C
-turtle_tools_popup_init("config/popupConfig.txt");
+popupMessage = list_init();
+list_append(popupMessage, (unitype) "Are you sure you want to close?", 's');
+list_t *popupOptions = list_init();
+list_append(popupOptions, (unitype) "Cancel", 's');
+list_append(popupOptions, (unitype) "Close", 's');
+turtle_tools_popup_t *popup = turtle_tools_popup_init(popupMessage, popupOptions, 0, 0, 10);
 ```
 
-popupConfig.txt:
-```
-Are you sure you want to close?
-Cancel
-Close
-```
+The popup output can be read using `popup->index`. The index reflects the index of the option that the user has clicked. It is `-1` before the user has clicked any option.
 
-You can have an arbitrary number of options - I typically use three with this configuration for editors that have saving features:
-```
-Warning: Unsaved changes
-Save
-Cancel
-Close
-```
-
-Like the ribbon, the popup has a parsing function to call arbitrary code when the options are selected. See [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) for the example.
 ```C
-void parse_popup_output(GLFWwindow *window) {
-    if (turtleToolsPopup.output[0] == 0) {
-        return;
-    }
-    turtleToolsPopup.output[0] = 0; // untoggle
-    if (turtleToolsPopup.output[1] == 0) { // cancel
-        turtle.close = 0;
-        glfwSetWindowShouldClose(window, 0);
-    }
-    if (turtleToolsPopup.output[1] == 1) { // close
-        turtle.popupClose = 1;
-    }
+if (popup -> index == 0) { // Cancel
+    ...
+}
+if (popup -> index == 1) { // Close
+    ...
 }
 ```
-
-One more thing to note: when creating your main loop, using `while (turtle.close)` will break out of the loop when the [X] is clicked. If you want the popup to intercept this break, use `while (turtle.popupClose)` and then bind one of your popup buttons to toggle `turtle.popupClose` to 1, like in the example above.
-
-## Alternate initialisation
-
-If the configuration file is not found, the program will use a default popup configuration which is identical to the `popupConfig.txt` example.
-
-For more portable executables that don't rely on extra configuration files, the popup can also be initialised with a list from within the program
-```C
-list_t *popupConfig = list_init();
-list_append(popupConfig, (unitype) "Are you sure you want to close?", 's');
-list_append(popupConfig, (unitype) "Cancel", 's');
-list_append(popupConfig, (unitype) "Close", 's');
-turtle_tools_popup_init_list(popupConfig);
-```
-
-The list must contain only strings, each item in the list substitutes a line in a configuration file.
 
 # Button
 
