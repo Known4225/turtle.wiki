@@ -403,6 +403,11 @@ The slider has two types: horizontal and vertical
 | ---------- | -------- |
 | <img width="182" height="103" alt="image" src="https://github.com/user-attachments/assets/8f4d500b-cde3-423b-a48a-a3dca87aa3bc" /> | <img width="133" height="247" alt="image" src="https://github.com/user-attachments/assets/466fcc6a-a7e9-40b8-a74d-e3bbf125449b" /> |
 
+The slider also has the "sideswipe" and "compact" options for the respective types
+| Sideswipe | Compact |
+| --------- | ------- |
+| <img width="400" height="60" alt="image" src="https://github.com/user-attachments/assets/e00a77a9-1edd-4869-97e5-98bcd468cd68" /> | <img width="79" height="319" alt="image" src="https://github.com/user-attachments/assets/ea45647a-174e-434f-8209-ecfae2c15ab1" /> | 
+
 Creating a slider requires the following parameters:
 - A label (string) (can be NULL for no label)
 - A pointer to a variable of type `double`, which is used as the output of the slider (can be NULL)
