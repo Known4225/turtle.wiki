@@ -322,11 +322,11 @@ if (button -> status == TT_STATUS_CLICK) {
 
 # Switch
 
-The switch comes in four styles:
+The switch comes in five styles:
 
-| Default | Sideswipe | Checkbox | Xbox |
-| ------- | --------- | -------- | ---- |
-| <img width="107" height="84" alt="image" src="https://github.com/user-attachments/assets/055f9495-cd18-4900-96ba-42840f94aa10" /> | <img width="250" height="46" alt="image" src="https://github.com/user-attachments/assets/614ad6ec-ce89-4dbf-9f79-0c718bdd98bb" /> | <img width="202" height="41" alt="image" src="https://github.com/user-attachments/assets/efe72f7b-4fc3-4570-956f-c03a5b4764dd" /> | <img width="130" height="40" alt="image" src="https://github.com/user-attachments/assets/18e12b8b-0b26-43ff-a468-04ac6750f478" /> |
+| Default | Sideswipe | Checkbox | Xbox | Triangle |
+| ------- | --------- | -------- | ---- | -------- |
+| <img width="107" height="84" alt="image" src="https://github.com/user-attachments/assets/055f9495-cd18-4900-96ba-42840f94aa10" /> | <img width="250" height="46" alt="image" src="https://github.com/user-attachments/assets/614ad6ec-ce89-4dbf-9f79-0c718bdd98bb" /> | <img width="202" height="41" alt="image" src="https://github.com/user-attachments/assets/efe72f7b-4fc3-4570-956f-c03a5b4764dd" /> | <img width="130" height="40" alt="image" src="https://github.com/user-attachments/assets/18e12b8b-0b26-43ff-a468-04ac6750f478" /> | <img width="156" height="44" alt="image" src="https://github.com/user-attachments/assets/10881389-9df2-41e5-aea2-f9206e44c881" /> |
 
 Creating a switch requires the following parameters:
 - A label (string) (can be NULL for no label)
