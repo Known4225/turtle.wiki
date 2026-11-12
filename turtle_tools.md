@@ -264,12 +264,12 @@ typedef enum {
     TT_BUTTON_ALIGN_RIGHT = 2,
 } tt_button_align_t;
 ```
+
 ```C
 int8_t buttonVar = 0;
 turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
 button -> align = TT_BUTTON_ALIGN_LEFT;
 ```
-
 
 You can also disable or hide the button without deleting it by setting the button's `enabled` field:
 
@@ -285,6 +285,11 @@ Hide the button:
 int8_t buttonVar = 0;
 turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
 button -> enabled = TT_ELEMENT_HIDE;
+```
+
+Re-enable the button:
+```C
+button -> enabled = TT_ELEMENT_ENABLED;
 ```
 
 To delete a button, use `turtle_tools_button_free()`:
