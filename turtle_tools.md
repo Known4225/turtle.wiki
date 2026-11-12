@@ -17,7 +17,7 @@ Unlike turtle and turtleText, turtle_tools doesn't have to be explicitly initial
 
 # Updating
 
-turtle_tools also has its own update function which must be called before `turtleUpdate()`. `turtle_tools_update()` will update all of the buttons, switches, and textboxes on the screen every tick. You'll also need to get the mouse coordinates and clear the screen at the start of the loop for this module to work correctly. So the basic loop will look like this:
+turtle_tools also has its own update function which must be called before `turtle_update()`. `turtle_tools_update()` will update all of the buttons, switches, and textboxes on the screen every tick. You'll also need to get the mouse coordinates and clear the screen at the start of the loop for this module to work correctly. So the basic loop will look like this:
 ```C
 while (turtle.popup_close == 0) {
     start = clock();
