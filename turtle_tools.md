@@ -211,8 +211,8 @@ The button comes in four styles:
 | <img width="96" height="43" alt="image" src="https://github.com/user-attachments/assets/a6735477-47f6-4a55-b395-feb84316760e" /> | <img width="249" height="47" alt="image" src="https://github.com/user-attachments/assets/16f47780-7942-4171-b946-d508083ff7c4" /> | <img width="178" height="180" alt="image" src="https://github.com/user-attachments/assets/d1a97505-9bd3-43ff-851f-b69198a6ffd7" /> | <img width="154.5" height="31" alt="image" src="https://github.com/user-attachments/assets/949c88c3-546c-4116-af0e-13a660de99bd" /> |
 
 Creating a button requires the following parameters:
-- A label (string) (can be NULL for no label)
-- A pointer to a variable of type `int8_t`, which is used as the output of the button (can be NULL)
+- A label (string) (can be `NULL` for no label)
+- A pointer to a variable of type `int8_t`, which is used as the output of the button (can be `NULL`)
 - X coordinate (center)
 - Y coordinate (center)
 - Size (in coordinates)
@@ -329,8 +329,8 @@ The switch comes in five styles:
 | <img width="80" height="63" alt="image" src="https://github.com/user-attachments/assets/055f9495-cd18-4900-96ba-42840f94aa10" /> | <img width="187" height="34" alt="image" src="https://github.com/user-attachments/assets/614ad6ec-ce89-4dbf-9f79-0c718bdd98bb" /> | <img width="151" height="30" alt="image" src="https://github.com/user-attachments/assets/efe72f7b-4fc3-4570-956f-c03a5b4764dd" /> | <img width="97" height="30" alt="image" src="https://github.com/user-attachments/assets/18e12b8b-0b26-43ff-a468-04ac6750f478" /> | <img width="117" height="33" alt="image" src="https://github.com/user-attachments/assets/10881389-9df2-41e5-aea2-f9206e44c881" /> |
 
 Creating a switch requires the following parameters:
-- A label (string) (can be NULL for no label)
-- A pointer to a variable of type `int8_t`, which is used as the output of the switch (can be NULL)
+- A label (string) (can be `NULL` for no label)
+- A pointer to a variable of type `int8_t`, which is used as the output of the switch (can be `NULL`)
 - X coordinate
 - Y coordinate
 - Size (in coordinates)
@@ -365,15 +365,15 @@ The dial comes in two styles.
 | <img width="97" height="101" alt="image" src="https://github.com/user-attachments/assets/a694a9a2-5692-4b2f-b80c-a2782454dc33" /> | <img width="110" height="116" alt="image" src="https://github.com/user-attachments/assets/62cc6a02-7a73-4d32-b85b-1cf91df1d451" /> | <img width="74" height="90" alt="image" src="https://github.com/user-attachments/assets/44831f69-645f-420c-9fe4-5a67b44d4ebd" /> |
 
 Creating a dial requires the following parameters:
-- A label (string) (can be NULL for no label)
-- A pointer to a variable of type `int32_t`, which is used as the output of the dial (can be NULL)
+- A label (string) (can be `NULL` for no label)
+- A pointer to a variable of type `int32_t`, which is used as the output of the dial (can be `NULL`)
 - A scaling scheme, either `TT_DIAL_LINEAR`, `TT_DIAL_LOG`, or `TT_DIAL_EXP`
 - X coordinate (center)
 - Y coordinate (center)
 - Size (in coordinates)
 - Lower bound (minimum value of the variable)
 - Upper bound (maximum value of the variable)
-- Display (printf format, can be NULL)
+- Display (printf format, can be `NULL`)
 - Render Multiplier (scales the output variable for the display of the value of the dial)
 ```C
 double dialVar = 0.0;
@@ -388,7 +388,7 @@ The scaling scheme of the dial determines the change in the variable to dial the
 
 The dial can also be right clicked to reset it to a default value which is the value of the variable when `turtle_tools_dial_init()` was called.
 
-The value of the dial is displayed according to the `Display` argument of the `turtle_tools_dial_init` function. This can be left as NULL for default display, which displays the value of the dial multiplied by the `Render Multiplier` as an integer. The `Display` argument allows this to be customised.
+The value of the dial is displayed according to the `Display` argument of the `turtle_tools_dial_init` function. This can be left as `NULL` for default display, which displays the value of the dial multiplied by the `Render Multiplier` as an integer. The `Display` argument allows this to be customised.
 ```C
 turtle_tools_dial_init("Dial", NULL, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, "%.1fmm", 1);
 ```
@@ -409,8 +409,8 @@ The slider also has the "sideswipe" and "compact" options for the respective typ
 | <img width="400" height="60" alt="image" src="https://github.com/user-attachments/assets/e00a77a9-1edd-4869-97e5-98bcd468cd68" /> | <img width="79" height="319" alt="image" src="https://github.com/user-attachments/assets/ea45647a-174e-434f-8209-ecfae2c15ab1" /> | 
 
 Creating a slider requires the following parameters:
-- A label (string) (can be NULL for no label)
-- A pointer to a variable of type `double`, which is used as the output of the slider (can be NULL)
+- A label (string) (can be `NULL` for no label)
+- A pointer to a variable of type `double`, which is used as the output of the slider (can be `NULL`)
 - A slider type of either `TT_SLIDER_TYPE_HORIZONTAL` or `TT_SLIDER_TYPE_VERTICAL`
 - An alignment of either `TT_SLIDER_ALIGN_LEFT`, `TT_SLIDER_ALIGN_CENTER`, or `TT_SLIDER_ALIGN_RIGHT`
 - X coordinate
@@ -438,7 +438,7 @@ The scrollbar can be though of as a special type of slider where the slider dot 
 | <img width="798.5" height="18.5" alt="image" src="https://github.com/user-attachments/assets/c3fe5da4-f446-406b-9e1e-ccee7cae4d13" /> | <img width="17.5" height="471" alt="image" src="https://github.com/user-attachments/assets/04a3305c-52f3-4f39-8d5a-f0c6767c9b6d" /> |
 
 Creating a scrollbar requires the following parameters:
-- A pointer to a variable of type `double`, which is used as the output of the scrollbar (can be NULL)
+- A pointer to a variable of type `double`, which is used as the output of the scrollbar (can be `NULL`)
 - X coordinate
 - Y coordinate
 - Size (in coordinates)
@@ -463,7 +463,7 @@ The context menu is a unique element. It works like a static standalone dropdown
 
 Creating a context requires the following parameters:
 - A list of options (a [list](https://github.com/Known4225/turtle/wiki/List) of all strings)
-- A pointer to a variable of type `int32_t`, which is used as the output of the context (can be NULL)
+- A pointer to a variable of type `int32_t`, which is used as the output of the context (can be `NULL`)
 - X coordinate
 - Y coordinate
 - size (in coordinates)
@@ -516,9 +516,9 @@ The dropdown has only one style
 | <img width="176" height="326" alt="image" src="https://github.com/user-attachments/assets/1fb62a98-d528-4773-a195-218052cc7bdc" /> |
 
 Creating a dropdown requires the following parameters:
-- A label (string) (can be NULL for no label)
+- A label (string) (can be `NULL` for no label)
 - A list of options (a [list](https://github.com/Known4225/turtle/wiki/List) of all strings)
-- A pointer to a variable of type `int32_t`, which is used as the output of the dropdown (can be NULL)
+- A pointer to a variable of type `int32_t`, which is used as the output of the dropdown (can be `NULL`)
 - An alignment of either `TT_DROPDOWN_ALIGN_LEFT`, `TT_DROPDOWN_ALIGN_CENTER`, or `TT_DROPDOWN_ALIGN_RIGHT`
 - X coordinate
 - Y coordinate
@@ -546,8 +546,8 @@ The textbox comes in one style
 | <img width="290" height="62" alt="image" src="https://github.com/user-attachments/assets/8191364e-b7bf-4ba8-b2da-5ce021879b70" /> |
 
 Creating a dropdown requires the following parameters:
-- A label (string) (can be NULL for no label)
-- A buffer for the text (can be NULL for automatic malloc), must exceed maximum number of characters
+- A label (string) (can be `NULL` for no label)
+- A buffer for the text (can be `NULL` for automatic malloc), must exceed maximum number of characters
 - A maximum number of characters allowed in the textbox
 - X coordinate
 - Y coordinate
@@ -572,7 +572,7 @@ The reader comes in two forms: Variable and List readers
 Design inspiration from [scratch](https://scratch.mit.edu).
 
 Creating a reader requires the following parameters:
-- A label (string) (can be NULL for no label)
+- A label (string) (can be `NULL` for no label)
 - A pointer to a variable of type `unitype`, which the reader will display
 - A character denoting the type of the unitype (use the [unitype list type enum](https://github.com/Known4225/turtle/wiki/List#basic-functionality))
 - X coordinate
