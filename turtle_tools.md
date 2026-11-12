@@ -221,7 +221,7 @@ int8_t buttonVar = 0;
 turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
 ```
 
-To use the button, check the button variable every cycle in the main loop. The variable's value will be `1` when the button is being pressed and `0` otherwise. A typical application of a button is to run a function when it's clicked but not continuously if it's held down. The turtle_tools button has a simple solution for both use cases of one-time presses and continuous functions. If you want to run a function only one time, simply use code like this:
+To use the button, check the button variable every cycle in the main loop. The variable's value will be `1` when the button is being pressed and `0` otherwise. A typical application of a button is to run a function when it's clicked but not continuously if it's held down. The turtle_tools button has a simple solution for both use cases of one-time presses and continuous functions. If you want to run a function only one time, use code like this:
 ```C
 if (buttonVar) {
     printf("button clicked\n");
