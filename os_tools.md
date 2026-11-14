@@ -243,9 +243,9 @@ for (int32_t i = 0; i < cameras -> length; i += 4) {
 }
 ```
 
-To open a camera, call `osToolsCameraOpen(cameraName)`. Note that only one application can have a specific camera open at a time.
+To open a camera, call `os_tools_camera_open(cameraName)`. Note that only one application can have a specific camera open at a time.
 ```C
-list_t *cameras = osToolsCameraList();
+list_t *cameras = os_tools_camera_list();
 if (cameras -> length > 0) {
     os_tools_camera_open(camera -> data[0].s);
     os_tools_camera_close(camera -> data[0].s);
