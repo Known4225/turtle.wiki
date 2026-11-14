@@ -358,7 +358,7 @@ Additionally, setting the value of the variable to `0` in the program by any mea
 
 # Dial
 
-The dial comes in two styles.
+The dial comes in three styles.
 
 | Default | Speedometer | Center |
 | ------- | ----------- | ------ |
@@ -379,6 +379,13 @@ Creating a dial requires the following parameters:
 double dialVar = 0.0;
 turtle_tools_dial_init("Dial", &dialVar, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, NULL, 1);
 ```
+
+To change the style of the dial, edit the `style` field of the dial:
+```C
+turtle_tools_dial_t *dial = turtle_tools_dial_init("Dial", NULL, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, NULL, 1);
+dial -> style = TT_DIAL_STYLE_SPEEDOMETER; // TT_DIAL_STYLE_SPEEDOMETER_CENTER
+```
+Note that the "Speedometer Center" style only really works if the dial's label is extremely short. Otherwise it will spill over the edge of the dial.
 
 The dial reflects the value of the variable parameter. If you change the value through code, the dial will update to reflect the new value. The value of the variable is also changed by the user interacting with the dial itself.
 
@@ -415,7 +422,7 @@ The slider has two types: horizontal and vertical
 | ---------- | -------- |
 | <img width="182" height="103" alt="image" src="https://github.com/user-attachments/assets/8f4d500b-cde3-423b-a48a-a3dca87aa3bc" /> | <img width="133" height="247" alt="image" src="https://github.com/user-attachments/assets/466fcc6a-a7e9-40b8-a74d-e3bbf125449b" /> |
 
-The slider also has the "sideswipe" and "compact" options for the respective types
+The slider also has the "sideswipe" and "compact" styles for the respective types
 | Sideswipe | Compact |
 | --------- | ------- |
 | <img width="400" height="60" alt="image" src="https://github.com/user-attachments/assets/e00a77a9-1edd-4869-97e5-98bcd468cd68" /> | <img width="79" height="319" alt="image" src="https://github.com/user-attachments/assets/ea45647a-174e-434f-8209-ecfae2c15ab1" /> | 
@@ -435,6 +442,12 @@ Creating a slider requires the following parameters:
 ```C
 double sliderVar = 0.0;
 turtle_tools_slider_init("Slider", &sliderVar, TT_SLIDER_TYPE_HORIZONTAL, TT_SLIDER_ALIGN_CENTER, 0, 0, 10, 50, 0, 255, 1);
+```
+
+To change to the sideswipe or compact styles, edit the `style` field of the slider:
+```C
+turtle_tools_slider_t *slider = turtle_tools_slider_init("Slider", &sliderVar, TT_SLIDER_TYPE_HORIZONTAL, TT_SLIDER_ALIGN_CENTER, 0, 0, 10, 50, 0, 255, 1);
+slider -> style = TT_SLIDER_STYLE_SIDESWIPE; // TT_SLIDER_STYLE_COMPACT
 ```
 
 The slider works very similarly to the [dial](#dial). The value of the variable determines where along the length of the slider the dot resides. The slider also always rounds its variable to the nearest whole number and only displays whole numbers. Displaying of the numbers can be deactivated by setting the `Render Factor` parameter to `0`.
