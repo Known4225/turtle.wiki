@@ -59,7 +59,25 @@ int32_t turtleToolsColorDefault[] = {
 };
 ```
 
-FINISH THIS SECTION
+For example, if you want to change a button's colours:
+```C
+turtle_tools_button_t *button = turtle_tools_button_init("button", NULL, 0, 0, 10);
+button -> color[TT_COLOR_SLOT_BUTTON_TEXT] = TT_COLOR_BLACK;
+button -> color[TT_COLOR_SLOT_BUTTON] = TT_COLOR_ORANGE;
+button -> color[TT_COLOR_SLOT_BUTTON_SELECT] = TT_COLOR_ORANGE_ALTERNATE;
+button -> color[TT_COLOR_SLOT_BUTTON_SELECTED_TEXT] = TT_COLOR_BLACK;
+button -> color[TT_COLOR_SLOT_BUTTON_CLICKED] = TT_COLOR_RED;
+```
+
+You can also create custom colours if you want to specify the RGB values of a color.
+
+```C
+turtle_tools_button_t *button = turtle_tools_button_init("button", NULL, 0, 0, 10);
+turtle_tools_override_color(TT_COLOR_CUSTOM_0, 222, 124, 33);
+button -> color[TT_COLOR_SLOT_BUTTON] = TT_COLOR_CUSTOM_0;
+```
+
+Themed colours like `TT_COLOR_BACKGROUND`, `TT_COLOR_TEXT`, and `TT_COLOR_COMPONENT` will change if you change the turtle_tools theme (using `turtle_tools_set_theme()`). Colours like `TT_COLOR_CYAN`, `TT_COLOR_MAGENTA`, and `TT_COLOR_YELLOW` as well as any custom colours under `TT_COLOR_CUSTOM_0` through `TT_COLOR_CUSTOM_63` are not changed when the theme is changed. For a full list of colours and for the names of element colour slots, see [turtle_tools.h](https://github.com/Known4225/turtle/blob/development/include/turtle_tools.h) (lines 119 and 240)
 
 # Ribbon
 The top ribbon is this set of dropdowns that are common in editors.
