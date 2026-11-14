@@ -211,7 +211,7 @@ this command can be automated with `make htmlserver`
 
 Feel free to disable serial, sockets, and camera by removing the corresponding macros. None of those even work on browser, but you'll get linker errors if you use functions relating to them in the code.
 
-The shell file `turtle_shell.html` can also be edited to change the tab name and icon of the html file (it does not get propagated through GLFW, so names and icon given using `turtleCreateWindow()` and `turtleCreateWindowIcon()` will not work).
+The shell file `turtle_shell.html` can also be edited to change the tab name and icon of the html file (it does not get propagated through GLFW, so names and icon given using `turtle_create_window()` and `turtle_create_window_icon()` will not work).
 
 If your code needs a file (for instance, loading a texture from an image file), you can embed the file into the wasm using the `--embed-file <filename>` flag. This can also be done with folders.
 
@@ -240,7 +240,7 @@ This uses a program called `combine` to embed the javascript directly into the f
 
 Feel free to disable serial, sockets, and camera by removing the corresponding macros. None of those even work on browser, but you'll get linker errors if you use functions relating to them in the code.
 
-The shell file `turtle_shell.html` can also be edited to change the tab name and icon of the html file (it does not get propagated through GLFW, so names and icon given using `turtleCreateWindow()` and `turtleCreateWindowIcon()` will not work).
+The shell file `turtle_shell.html` can also be edited to change the tab name and icon of the html file (it does not get propagated through GLFW, so names and icon given using `turtle_create_window()` and `turtle_create_window_icon()` will not work).
 
 If your code needs a file (for instance, loading a texture from an image file), you can embed the file into the wasm using the `--embed-file <filename>` flag. This can also be done with folders.
 
