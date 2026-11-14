@@ -21,7 +21,7 @@ turtle_tools also has its own update function which must be called before `turtl
 ```C
 while (turtle.popup_close == 0) {
     start = clock();
-    turtle_get_mouse_coordinates(); // required for mouse functionality of turtle_tools
+    turtle_get_mouse_coordinates(NULL, NULL); // required for mouse functionality of turtle_tools
     turtle_clear(); // clear the screen
     ...
     turtle_tools_update(); // update turtle_tools
