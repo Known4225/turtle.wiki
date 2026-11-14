@@ -386,7 +386,11 @@ The dial has a full 360 degree range, where the minimum and maximum positions ar
 
 The scaling scheme of the dial determines the change in the variable to dial theta function. Linear scaling has a constant theta to value ratio, exponential scaling has a lower theta to value near zero and a higher one near the max, and logarithmic scaling has a higher theta to value near zero and a lower one near the max.
 
-The dial can also be right clicked to reset it to a default value which is the value of the variable when `turtle_tools_dial_init()` was called.
+The dial can also be right clicked to reset it to a default value which is the value of the variable when `turtle_tools_dial_init()` was called. You can also override the default value of the dial with the `defaultValue` field:
+```C
+turtle_tools_dial_t *dial = turtle_tools_dial_init("Dial", NULL, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, NULL, 1);
+dial -> defaultValue = 500;
+```
 
 The value of the dial is displayed according to the `Display` argument of the `turtle_tools_dial_init` function. This can be left as `NULL` for default display, which displays the value of the dial multiplied by the `Render Multiplier` as an integer. The `Display` argument allows this to be customised.
 ```C
@@ -394,6 +398,14 @@ turtle_tools_dial_init("Dial", NULL, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, "%.1fmm"
 ```
 
 To turn off the display, input `0` to the `Render Multiplier`.
+
+## Integrated Textbox
+
+If you want your dial's value to be precisely editable by the user, you can turn on the dial's integrated textbox:
+```C
+turtle_tools_dial_t *dial = turtle_tools_dial_init("Dial", NULL, TT_DIAL_LINEAR, 0, 0, 10, 0, 1000, "%.1fmm", 1);
+dial -> textbox = 1;
+```
 
 # Slider
 
@@ -427,7 +439,19 @@ turtle_tools_slider_init("Slider", &sliderVar, TT_SLIDER_TYPE_HORIZONTAL, TT_SLI
 
 The slider works very similarly to the [dial](#dial). The value of the variable determines where along the length of the slider the dot resides. The slider also always rounds its variable to the nearest whole number and only displays whole numbers. Displaying of the numbers can be deactivated by setting the `Render Factor` parameter to `0`.
 
-The slider can also be right clicked to reset the value to the value given to it on initialisation.
+The slider can also be right clicked to reset it to a default value which is the value of the variable when `turtle_tools_slider_init()` was called. You can also override the default value of the slider with the `defaultValue` field:
+```C
+turtle_tools_slider_t *slider = turtle_tools_slider_init("Slider", &sliderVar, TT_SLIDER_TYPE_HORIZONTAL, TT_SLIDER_ALIGN_CENTER, 0, 0, 10, 50, 0, 255, 1);
+slider -> defaultValue = 128;
+```
+
+## Integrated Textbox
+
+If you want your slider's value to be precisely editable by the user, you can turn on the slider's integrated textbox:
+```C
+turtle_tools_slider_t *slider = turtle_tools_slider_init("Slider", &sliderVar, TT_SLIDER_TYPE_HORIZONTAL, TT_SLIDER_ALIGN_CENTER, 0, 0, 10, 50, 0, 255, 1);
+slider -> textbox = 1;
+```
 
 # Scrollbar
 
