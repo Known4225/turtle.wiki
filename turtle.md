@@ -77,11 +77,11 @@ Believe it or not, you now have the ability to draw anything.
 
 # Mouse and keyboard
 
-Turtle also supports mouse and keyboard input through a very simple interface. Call the function `turtle_get_mouse_coordinates()` to get the mouse coordinates in variables `turtle.mouseX` and `turtle.mouseY`.
+Turtle also supports mouse and keyboard input through a very simple interface. Call the function `turtle_get_mouse_coordinates(NULL, NULL)` to get the mouse coordinates in variables `turtle.mouseX` and `turtle.mouseY`.
 
 ```C
 while (turtle.close == 0) {
-    turtle_get_mouse_coordinates();
+    turtle_get_mouse_coordinates(NULL, NULL);
     printf("%lf %lf\n", turtle.mouseX, turtle.mouseY);
     turtle_update();
 }
@@ -171,7 +171,7 @@ turtle_pen_size(10); // set size to 10
 
 while (turtle.close == 0) {
     start = clock();
-    turtle_get_mouse_coordinates();
+    turtle_get_mouse_coordinates(NULL, NULL);
     turtle_goto(turtle.mouseX, turtle.mouseY);
     if (turtle_mouse_left()) {
         turtle_pen_down();
@@ -304,9 +304,9 @@ Set the pen shape ("circle", "square", "triangle", "none", or "connected"):
 void turtle_pen_shape(char *selection);
 ```
 
-Get the mouse coordinates (returns to `turtle.mouseX` and `turtle.mouseY`):
+Get the mouse coordinates (returns to `turtle.mouseX` and `turtle.mouseY` as well as *mouseX and *mouseY):
 ```C
-void turtle_get_mouse_coordinates();
+void turtle_get_mouse_coordinates(double *mouseX, double *mouseY);
 ```
 
 Detect left mouse button (returns `0` if not clicked, returns non-zero if clicked):
