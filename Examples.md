@@ -1,3 +1,5 @@
+For an example of all of turtle's features, see the [turtle example project in the repository](https://github.com/Known4225/turtle/blob/main/turtle.c).
+
 This page contains the full source code for examples using turtle's features. See [this](https://github.com/Known4225/turtle/wiki/Building-a-project-with-turtle) page to learn how to build and run a project.
 
 - [list examples](#list-examples)
