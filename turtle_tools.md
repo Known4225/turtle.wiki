@@ -43,7 +43,7 @@ turtle_tools has themes! (write later)
 
 The default colors of an element is defined by the turtle_tools theme. It will change if the theme is changed.
 
-To change the colors of an element, override the color indices in the element's `color` field. A table of default colors can be found in [turtle_tools.c](https://github.com/Known4225/turtle/blob/development/source/turtle_tools.c):
+To change the colors of an element, override the color indices in the element's `color` field. A table of default colors can be found in [turtle_tools.c](https://github.com/Known4225/turtle/blob/development/source/turtle_tools.c) (line 30):
 
 ```C
 int32_t turtleToolsColorDefault[] = {
