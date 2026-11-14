@@ -194,11 +194,17 @@ turtle_tools_popup_t *popup = turtle_tools_popup_init(popupMessage, popupOptions
 The popup output can be read using `popup->index`. The index reflects the index of the option that the user has clicked. It is `-1` before the user has clicked any option.
 
 ```C
-if (popup -> index == 0) { // Cancel
+/* in main loop */
+if (popup -> index >= 0) {
+    if (popup -> index == 0) { // Cancel
+        ...
+    }
+    if (popup -> index == 1) { // Close
+        ...
+    }
     ...
-}
-if (popup -> index == 1) { // Close
-    ...
+    popup -> enabled = TT_ELEMENT_HIDE;
+    popup -> index = -1;
 }
 ```
 
@@ -538,6 +544,7 @@ if (contextVar >= 0) {
         /* "Switch" selected */
     }
     ...
+    context -> enabled = TT_ELEMENT_HIDE;
     contextVar = -1;
 }
 ```
