@@ -80,7 +80,7 @@ View, Change Theme, GLFW
 ```
 Each row corresponds to a column in the ribbon, with name of the column being the first item of the row. There is only support for one dropdown layer (for example, some applications let you do File -> Preferences -> Key Settings. turtle_tools ribbon does not support that extra sideways layer). If the ribbon configuration file is not found or `NULL` is passed in to `turtle_tools_ribbon_init()`, then a default ribbon configuration will be used which is identical to the above example.
 
-In order to detect within the program when the user selects one of these options, there is an example function written in [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) called parseRibbonOutput:
+In order to detect within the program when the user selects one of these options, there is an example function written in [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) called parse_ribbon_output:
 ```C
 void parse_ribbon_output() {
     if (turtleToolsRibbon.output[0] == 0) {
