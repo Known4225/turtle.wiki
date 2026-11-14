@@ -37,7 +37,25 @@ See the [turtle.c](https://github.com/Known4225/turtle/blob/main/turtle.c) inclu
 
 # Themes
 
-turtle_tools has themes! (write later)
+There are four pre-built themes for turtle_tools which will change the colours of turtle_tools UI elements. To select a theme, use the `turtle_tools_set_theme()` function.
+
+```C
+turtle_tools_set_theme(TT_THEME_LIGHT);
+turtle_tools_set_theme(TT_THEME_DARK);
+turtle_tools_set_theme(TT_THEME_NAVY);
+turtle_tools_set_theme(TT_THEME_COLT);
+```
+
+## Custom Themes
+
+You can customise any single colour from a theme by using the `turtle_tools_override_color()` function.
+```C
+turtle_tools_override_color(TT_COLOR_BACKGROUND, 66, 63, 59);
+turtle_tools_override_color(TT_COLOR_TEXT, 189, 200, 203);
+turtle_tools_override_color(TT_COLOR_COMPONENT, 93, 82, 73);
+turtle_tools_override_color(TT_COLOR_TERTIARY, 241, 245, 200);
+```
+For a full list of colours, see [turtle_tools.h](https://github.com/Known4225/turtle/blob/development/include/turtle_tools.h) (line 119).
 
 # Color
 
@@ -157,16 +175,12 @@ void parse_ribbon_output() {
         if (turtleToolsRibbon.output[2] == 1) { // Change theme
             printf("Change theme\n");
             if (turtleToolsTheme == TT_THEME_DARK) {
-                turtle_background_color(36, 30, 32);
                 turtle_tools_set_theme(TT_THEME_COLT);
             } else if (turtleToolsTheme == TT_THEME_COLT) {
-                turtle_background_color(212, 201, 190);
                 turtle_tools_set_theme(TT_THEME_NAVY);
             } else if (turtleToolsTheme == TT_THEME_NAVY) {
-                turtle_background_color(255, 255, 255);
                 turtle_tools_set_theme(TT_THEME_LIGHT);
             } else if (turtleToolsTheme == TT_THEME_LIGHT) {
-                turtle_background_color(30, 30, 30);
                 turtle_tools_set_theme(TT_THEME_DARK);
             }
         }
