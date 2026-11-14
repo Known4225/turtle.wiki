@@ -307,16 +307,16 @@ The button's output can also be read from the button's `status` field. The butto
 int8_t buttonVar = 0;
 turtle_tools_button_t *button = turtle_tools_button_init("button", &buttonVar, 150, 20, 10);
 if (button -> status == TT_STATUS_IDLE) {
-    // button is idle
+    /* button is idle */
 }
 if (button -> status == TT_STATUS_HOVER) {
-    // mouse is touching button
+    /* mouse is touching button */
 }
 if (button -> status == TT_STATUS_CLICK_FIRST_TICK) {
-    // button just got clicked
+    /* button just got clicked */
 }
 if (button -> status == TT_STATUS_CLICK) {
-    // button is being held down
+    /* button is being held down */
 }
 ```
 
@@ -519,7 +519,7 @@ int32_t contextVar = -1;
 turtle_tools_context_t *context = turtle_tools_context_init(contextOptions, &contextVar, 0, 0, 10);
 context -> enabled = TT_ELEMENT_HIDE;
 ...
-// in main loop
+/* in main loop */
 if (turtleMouseRight()) {
     if (keys[1] == 0) {
         keys[1] = 1;
@@ -532,10 +532,10 @@ if (turtleMouseRight()) {
 }
 if (contextVar >= 0) {
     if (contextVar == 0) {
-        // "Button" selected
+        /* "Button" selected */
     }
     if (contextVar == 0) {
-        // "Switch" selected
+        /* "Switch" selected */
     }
     ...
     contextVar = -1;
